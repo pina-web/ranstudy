@@ -12,6 +12,7 @@
 <title>듣기 수행평가 쉽게 외우기 (11/30)</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
+  button,.blank,select,label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(29,78,216,.2);cursor:pointer}
   body{background:#fff;color:#222;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:21px;line-height:1.6;padding-bottom:120px}
   header{padding:18px 16px 10px;border-bottom:3px solid #1d4ed8}
   header h1{font-size:25px;color:#1d4ed8}
@@ -257,9 +258,10 @@ const VOCAB = [
 ];
 
 // ===== 소리 =====
-const synth = window.speechSynthesis;
+const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
 let enVoice=null, koVoice=null, stopFlag=false;
 function pickVoices(){
+  if(!synth) return;
   const vs = synth.getVoices();
   enVoice = vs.find(v=>/en[-_]US/i.test(v.lang) && /Samantha|Google|Natural|Aria|Jenny/i.test(v.name)) || vs.find(v=>/en[-_]US/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
   koVoice = vs.find(v=>/ko/i.test(v.lang)) || null;
@@ -276,6 +278,7 @@ function sayOne(text, lang){
       au.onended=res; au.onerror=res; au.onpause=res;
       au.play().catch(res); return;
     }
+    if(!synth || typeof SpeechSynthesisUtterance==='undefined'){ res(); return; }
     const u = new SpeechSynthesisUtterance(text.replace(/p\.m\./g,"p.m"));
     if(lang==='ko'){ u.lang='ko-KR'; if(koVoice) u.voice=koVoice; u.rate=1; }
     else { u.lang='en-US'; if(enVoice) u.voice=enVoice; u.rate=rate()*0.85; }
@@ -293,7 +296,7 @@ async function say(en, ko, times=1){
     if(i<times-1) await wait(900);
   }
 }
-function stopAll(){ stopFlag=true; synth.cancel(); if(curAudio){curAudio.pause();curAudio=null;} document.querySelectorAll('.card.now').forEach(c=>c.classList.remove('now')); }
+function stopAll(){ stopFlag=true; try{ if(synth) synth.cancel(); }catch(e){} if(curAudio){curAudio.pause();curAudio=null;} document.querySelectorAll('.card.now').forEach(c=>c.classList.remove('now')); }
 async function playAll(id){
   stopAll(); await wait(100); stopFlag=false;
   const data = id==='dlg'?DLG:PSG;
@@ -320,6 +323,15 @@ async function chunkPlay(id,i){
 }
 
 // ===== 그리기 =====
+const SAYS=[];
+function reg(en,ko,times){ SAYS.push([en,ko||null,times||1]); return SAYS.length-1; }
+// 모든 버튼 터치를 한 곳에서 처리 (안드로이드 포함)
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]');
+  if(b){ const s=SAYS[+b.dataset.s]; if(s) say(s[0],s[1],s[2]); return; }
+  const bl=e.target.closest('.blank');
+  if(bl){ bl.classList.toggle('show'); }
+});
 const esc = s=>s.replace(/"/g,'&quot;');
 function renderLines(id,data){
   document.getElementById(id).innerHTML = data.map((d,i)=>`
@@ -328,8 +340,8 @@ function renderLines(id,data){
       <div class="ko">${d.ko}</div>
       <div class="chunks">${d.ch.map(c=>`<span class="chunk"><b>${c[0]}</b><small>${c[1]}</small></span>`).join('')}</div>
       <div class="btns">
-        <button class="btn" onclick='say(${JSON.stringify(d.en)},${JSON.stringify(d.ko)})'>🔊 듣기</button>
-        <button class="btn g" onclick='say(${JSON.stringify(d.en)},${JSON.stringify(d.ko)},3)'>🔁 3번 듣기</button>
+        <button class="btn" data-s="${reg(d.en,d.ko,1)}">🔊 듣기</button>
+        <button class="btn g" data-s="${reg(d.en,d.ko,3)}">🔁 3번 듣기</button>
         <button class="btn o" onclick="chunkPlay('${id}',${i})">🗣 끊어서 따라하기</button>
       </div>
     </div>`).join('');
@@ -340,9 +352,9 @@ function renderBlanks(id,bogiId,data){
   const words=[];
   document.getElementById(id).innerHTML = data.map(d=>{
     const full=d.t.replace(/\[\[|\]\]/g,'');
-    const html=d.t.replace(/\[\[(.+?)\]\]/g,(m,w)=>{words.push(w);return `<span class="blank" onclick="this.classList.toggle('show')">${w}</span>`;});
+    const html=d.t.replace(/\[\[(.+?)\]\]/g,(m,w)=>{words.push(w);return `<span class="blank">${w}</span>`;});
     return `<div class="card"><div class="en" style="font-size:23px;line-height:2"><span class="who ${d.who==='B'?'b':''}">${d.who}</span>${html}</div>
-      <div class="btns"><button class="btn" onclick='say(${JSON.stringify(full)})'>🔊 듣기</button></div></div>`;
+      <div class="btns"><button class="btn" data-s="${reg(full)}">🔊 듣기</button></div></div>`;
   }).join('');
   const sh=[...words].sort(()=>Math.random()-.5);
   document.getElementById(bogiId).innerHTML='<b style="width:100%">보기</b>'+sh.map(w=>`<span>${w}</span>`).join('');
@@ -352,10 +364,10 @@ function toggleBlanks(on){document.querySelectorAll('.blank').forEach(b=>b.class
 
 document.getElementById('wordList').innerHTML = WORDS.map(w=>`
   <div class="card"><div class="en">${w.no}번</div>
-  <div class="btns">${w.opts.map((o,i)=>`<button class="btn" style="font-size:22px" onclick='say(${JSON.stringify(w.en[i])})'>${['①','②','③'][i]} ${o}${w.ko?' ('+w.ko[i]+')':' ('+w.en[i]+')'} 🔊</button>`).join('')}</div></div>`).join('');
+  <div class="btns">${w.opts.map((o,i)=>`<button class="btn" style="font-size:22px" data-s="${reg(w.en[i])}">${['①','②','③'][i]} ${o}${w.ko?' ('+w.ko[i]+')':' ('+w.en[i]+')'} 🔊</button>`).join('')}</div></div>`).join('');
 
 document.getElementById('vocab').innerHTML = VOCAB.map(v=>`
-  <tr><td><button class="sbtn" onclick='say(${JSON.stringify(v[0])})'>🔊</button></td>
+  <tr><td><button class="sbtn" data-s="${reg(v[0])}">🔊</button></td>
   <td class="e">${v[0]}</td><td>${v[1]}<br><span class="p" style="color:#999;font-size:16px">${v[2]}</span></td></tr>`).join('');
 
 // ===== 듣고 맞히기 =====
