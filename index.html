@@ -94,7 +94,7 @@ input.blank{font-size:22px;width:130px}
 label{font-size:17px!important}
 
 /* ===== 과목 선택 + 한국사 ===== */
-.subjbar{display:flex;gap:8px;margin:4px 0 6px}
+.subjbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
 .subjbar button{flex:1;border:2px solid #222;background:#fff;border-radius:14px;padding:12px 6px;font-size:19px;font-weight:800;font-family:inherit;color:#222}
 .subjbar button.on{background:#222;color:#fff}
 .hubtitle{text-align:center;font-size:15px;color:#888;margin:2px 0 8px}
@@ -158,12 +158,62 @@ summary{font-size:17px;font-weight:700;color:#1d3fa8;cursor:pointer;padding:6px 
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;color:#999}
 .flow span{color:#222;border-radius:12px;padding:8px 12px;text-align:center;font-size:16px;line-height:1.35}
 .flow span b{font-size:18px}
+
+/* ===== 과학 ===== */
+#sub-sci .snav button.on{background:#00897b;border-color:#00897b}
+.flow.big span{font-size:18px;padding:10px 13px}
+.sys4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sys4 div{border-radius:14px;padding:12px;font-size:16px;line-height:1.5}
+.sys4 b{font-size:19px}.sys4 small{color:#777}
+.center-cell{margin-top:10px;background:#fffde7;border:2px dashed #fbc02d;border-radius:14px;padding:12px;text-align:center;font-size:18px;line-height:1.5}
+.dtab{width:100%;border-collapse:separate;border-spacing:4px;font-size:17px;text-align:center}
+.dtab th{font-size:15px;color:#888}
+.dtab td{background:#fafafa;border-radius:10px;padding:8px 4px}
+.dtab td.wat{background:#e3f2fd;color:#1e63c6}.dtab td.oil{background:#fff8e1;color:#a66b00}
+.organ{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed #eee;padding:9px 0;font-size:17px;line-height:1.5}
+.organ span{flex:0 0 96px;font-weight:800;font-size:18px}
+svg.circ{width:100%;max-width:380px;display:block;margin:0 auto}
+svg.circ text{font-family:inherit}
+.gas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gas div{background:#f5f9ff;border-radius:12px;padding:12px;text-align:center;font-size:17px}
+.gas big{font-size:28px;font-weight:900}
+.step3{display:grid;gap:8px}
+.step3 div{border-radius:14px;padding:12px;font-size:18px;line-height:1.5}
+.tq{cursor:pointer}.tq.open .kwhide{display:none}.tq.open .kwshow{display:block}
+/* ===== 중국어 ===== */
+#sub-chn .snav button.on{background:#d32f2f;border-color:#d32f2f}
+#sub-chn .prog i{background:linear-gradient(90deg,#ff7043,#d32f2f)}
+.t1{color:#e53935}.t2{color:#fb8c00}.t3{color:#2e9d4a}.t4{color:#1e63c6}.t0{color:#9e9e9e}
+.tone4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbox{border:3px solid;border-radius:16px;padding:12px;text-align:center;cursor:pointer;background:#fff;font-size:16px}
+.tnum{display:inline-block;color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:16px}
+.tbig{font-size:38px;font-weight:900;line-height:1.2;margin-top:4px}
+.thz{font-size:22px;font-weight:800}.thz small{font-size:14px;color:#888}
+.thow{font-size:15px;margin-top:4px}.tcue{font-size:14px;color:#555;margin-top:2px}.tplay{font-size:13px;color:#aaa;margin-top:6px}
+.tmap{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tmap div{background:#fafafa;border-radius:12px;padding:8px;font-size:17px;cursor:pointer}
+.tmap .py{font-size:19px;font-weight:800}
+.emoji2{font-size:22px;margin-right:4px}
+.wmean{font-size:22px;font-weight:800}
+.hzrow{display:flex;gap:6px;margin:8px 0 2px;cursor:pointer}
+.hz{font-size:54px;font-weight:700;line-height:1.1;font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.pyrow{font-size:30px;font-weight:800;letter-spacing:.5px}
+.kr{font-size:18px;color:#888;margin:2px 0 6px}
+.tcrow{display:flex;gap:10px}
+.tc{text-align:center}.tc small{display:block;font-size:13px;font-weight:700}
+.tqo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tqo button{border:2px solid #ddd;background:#fff;border-radius:14px;padding:10px 6px;font-family:inherit;font-size:16px;cursor:pointer}
+.tqo button.right{border-color:#18a35f;background:#e7f8ee}.tqo button.wrong{border-color:#e04848;background:#ffecec}
+.pyprev{font-size:30px;font-weight:800;min-height:40px;margin-top:6px;text-align:center}
+.tkb{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.tkb button{border:1px solid #ddd;background:#fff;border-radius:8px;padding:8px 0;font-size:20px;font-family:inherit}
+.js .xpane{display:none}.js .xpane.show{display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="hubtitle">📒 2학년 수행평가 학습자료 모음</div>
-<div class="subjbar"><button data-subj="eng" class="on">🇺🇸 영어</button><button data-subj="soc">📜 한국사</button></div>
+<div class="subjbar"><button data-subj="eng" class="on">🇺🇸 영어</button><button data-subj="soc">📜 한국사</button><button data-subj="sci">🔬 과학</button><button data-subj="chn">🇨🇳 중국어</button></div>
 <section id="sub-eng" class="subj show">
 <header>
   <h1>📝 핵심 문장 7개 외우기</h1>
@@ -628,6 +678,311 @@ summary{font-size:17px;font-weight:700;color:#1d3fa8;cursor:pointer;padding:6px 
 </div>
 <div class="spane" id="sp-mt"><div class="card"><div class="sumh">스스로 확인하기 · 왕과 업적 연결</div><p class="guide">왕을 누르고, 알맞은 설명을 누르세요.</p><div class="mt"><div id="mtL"></div><div id="mtR"></div></div><div class="fb" id="mtfb"></div><div class="row"><button class="btn b2" onclick="initMatch()">↺ 다시</button></div></div><div class="card"><details><summary>정답 보기</summary><div class="ans"><b>선왕</b> — ㉡ 발해의 영토를 크게 넓혀 고구려 옛 땅을 대부분 차지하였다.<br><b>신문왕</b> — ㉢ 김흠돌의 난을 계기로 귀족을 숙청하고 통치 체제를 정비하였다.<br><b>장수왕</b> — ㉣ 남쪽으로 영역을 확장하며 평양으로 천도하고 한강 유역을 차지하였다.<br><b>진흥왕</b> — ㉠ 한강 유역을 장악하고, 대가야를 정복하였다.</div></details></div></div>
 </section>
+<section id="sub-sci" class="subj">
+<header><h1>🔬 과학 · 기관계의 통합적 작용</h1><p>소화 · 순환 · 호흡 · 배설 (교과서 32~33쪽)</p></header>
+<nav class="snav xnav" data-g="sci"><button data-p="map" class="on">🗺️ 한눈에</button><button data-p="dig">🍚 소화</button><button data-p="cir">❤️ 순환·호흡</button><button data-p="exc">💧 배설</button><button data-p="quiz">🃏 빈칸퀴즈</button><button data-p="sq">✍️ 서술형</button></nav>
+<div class="xpane" data-g="sci" id="sci-map">
+<div class="card"><div class="sumh" style="color:#00897b">🧬 몸의 구성 단계</div>
+<div class="flow big"><span style="background:#e0f2f1">세포</span>→<span style="background:#b2dfdb">조직</span>→<span style="background:#80cbc4">기관</span>→<span style="background:#4db6ac;color:#fff"><b>기관계</b></span>→<span style="background:#00897b;color:#fff">개체</span></div>
+<p class="guide">기관계는 <b>동물에만</b> 있어요. 특정 기능을 하는 기관들의 모임!</p></div>
+<div class="card"><div class="sumh" style="color:#00897b">🎻 4개 기관계 오케스트라</div>
+<div class="sys4">
+<div style="background:#fff3e0"><b>🍚 소화계</b><br>영양소를 분해·흡수<br><small>입·위·작은창자·간·이자</small></div>
+<div style="background:#e3f2fd"><b>🫁 호흡계</b><br>산소 흡수, CO₂ 배출<br><small>코·기관·기관지·폐</small></div>
+<div style="background:#ffebee"><b>❤️ 순환계</b><br>영양소·산소·노폐물 운반<br><small>심장·혈관·혈액</small></div>
+<div style="background:#f3e5f5"><b>💧 배설계</b><br>요소를 오줌으로 배출<br><small>콩팥·오줌관·방광·요도</small></div>
+</div>
+<div class="center-cell">🔥 <b>세포</b>에서 세포호흡<br>영양소 + 산소 → <b>에너지</b> + 노폐물</div></div></div>
+<div class="xpane" data-g="sci" id="sci-dig">
+<div class="card"><div class="sumh" style="color:#ef6c00">🍚 3대 영양소 소화 → 흡수</div>
+<table class="dtab"><tr><th>영양소</th><th></th><th>최종 산물</th><th>흡수</th></tr>
+<tr><td>🍚 녹말</td><td>→</td><td><b>포도당</b></td><td rowspan="2" class="wat">💧 수용성<br><b>모세혈관</b></td></tr>
+<tr><td>🥩 단백질</td><td>→</td><td><b>아미노산</b></td></tr>
+<tr><td>🧈 지방</td><td>→</td><td><b>지방산 +<br>모노글리세리드</b></td><td class="oil">🛢️ 지용성<br><b>암죽관</b></td></tr></table>
+<p class="guide">흡수는 작은창자의 <b>융털</b>에서! 융털이 많아 표면적이 넓으면 흡수가 잘 돼요.<br>💡 "물은 혈관, 기름은 암죽관"</p></div>
+<div class="card"><div class="sumh" style="color:#ef6c00">🏭 소화 기관이 하는 일</div>
+<div class="organ"><span>👄 입</span><div>침의 <b>아밀레이스</b>: 녹말 → 엿당</div></div>
+<div class="organ"><span>🟤 간</span><div><b>쓸개즙</b>을 만듦 (소화 효소는 없음, 지방 소화를 도움) + 암모니아 → <b>요소</b></div></div>
+<div class="organ"><span>🟢 쓸개</span><div>쓸개즙을 <b>저장</b></div></div>
+<div class="organ"><span>🟡 이자</span><div><b>이자액</b>: 3대 영양소 소화 효소가 모두 들어 있음</div></div>
+<div class="organ"><span>🌀 작은창자</span><div>최종 소화 + 융털에서 <b>흡수</b></div></div>
+<div class="organ"><span>🟫 큰창자</span><div><b>수분</b> 흡수 → 항문으로 배출</div></div></div></div>
+<div class="xpane" data-g="sci" id="sci-cir">
+<div class="card"><div class="sumh" style="color:#c62828">❤️ 혈액 순환 그림</div><svg viewBox="0 0 380 440" class="circ" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<rect x="130" y="16" width="120" height="50" rx="22" fill="#f8d7d0" stroke="#c97b6b" stroke-width="2"/>
+<text x="190" y="47" text-anchor="middle" font-size="18" font-weight="800">🫁 폐</text>
+<rect x="125" y="372" width="130" height="50" rx="22" fill="#f3e5c9" stroke="#b8925a" stroke-width="2"/>
+<text x="190" y="403" text-anchor="middle" font-size="18" font-weight="800">🧍 온몸</text>
+<text x="190" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#555">❤️ 심장</text>
+<rect x="135" y="160" width="55" height="48" fill="#bbdefb" stroke="#1e63c6" stroke-width="2"/><text x="162" y="189" text-anchor="middle" font-size="13" font-weight="800">우심방</text>
+<rect x="135" y="208" width="55" height="58" fill="#90caf9" stroke="#1e63c6" stroke-width="2"/><text x="162" y="242" text-anchor="middle" font-size="13" font-weight="800">우심실</text>
+<rect x="190" y="160" width="55" height="48" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/><text x="217" y="189" text-anchor="middle" font-size="13" font-weight="800">좌심방</text>
+<rect x="190" y="208" width="55" height="58" fill="#ef9a9a" stroke="#c62828" stroke-width="2"/><text x="217" y="242" text-anchor="middle" font-size="13" font-weight="800">좌심실</text>
+<text x="190" y="284" text-anchor="middle" font-size="12" fill="#999">(그림을 마주 볼 때 왼쪽이 우심)</text>
+<path d="M135 240 C 95 230, 85 110, 128 54" fill="none" stroke="#1e63c6" stroke-width="6" marker-end="url(#ar)"/>
+<text x="4" y="112" font-size="15" font-weight="900" fill="#1e63c6">폐동맥★</text><text x="4" y="130" font-size="12" fill="#1e63c6">정맥혈</text><text x="4" y="146" font-size="12" fill="#1e63c6">CO₂ 많음</text>
+<path d="M252 54 C 295 90, 290 160, 250 182" fill="none" stroke="#c62828" stroke-width="6" marker-end="url(#ar)"/>
+<text x="304" y="98" font-size="15" font-weight="900" fill="#c62828">폐정맥★</text><text x="304" y="116" font-size="12" fill="#c62828">동맥혈</text><text x="304" y="132" font-size="12" fill="#c62828">O₂ 많음</text>
+<path d="M245 245 C 300 270, 300 340, 255 384" fill="none" stroke="#c62828" stroke-width="6" marker-end="url(#ar)"/>
+<text x="304" y="318" font-size="15" font-weight="900" fill="#c62828">대동맥</text><text x="304" y="336" font-size="12" fill="#c62828">O₂ 운반</text>
+<path d="M125 392 C 78 360, 75 220, 130 184" fill="none" stroke="#1e63c6" stroke-width="6" marker-end="url(#ar)"/>
+<text x="4" y="300" font-size="15" font-weight="900" fill="#1e63c6">대정맥</text><text x="4" y="318" font-size="12" fill="#1e63c6">CO₂ 운반</text>
+</svg>
+<p class="guide">💡 <b>동맥</b> = 심장에서 <b>나가는</b> 혈관 / <b>정맥</b> = 심장으로 <b>들어오는</b> 혈관<br>★ 함정: <b>폐동맥엔 정맥혈</b>, <b>폐정맥엔 동맥혈</b>이 흘러요!</p></div>
+<div class="card"><div class="sumh" style="color:#1e63c6">🫁 폐순환 (CO₂ 버리고 O₂ 받기)</div>
+<div class="flow"><span style="background:#90caf9">우심실</span>→<span style="background:#bbdefb">폐동맥</span>→<span style="background:#f8d7d0">폐 모세혈관</span>→<span style="background:#ffcdd2">폐정맥</span>→<span style="background:#ffcdd2">좌심방</span></div>
+<div class="sumh" style="color:#c62828;margin-top:14px">🧍 체순환 (온몸에 O₂ 주기)</div>
+<div class="flow"><span style="background:#ef9a9a">좌심실</span>→<span style="background:#ffcdd2">대동맥</span>→<span style="background:#f3e5c9">온몸 모세혈관</span>→<span style="background:#bbdefb">대정맥</span>→<span style="background:#bbdefb">우심방</span></div>
+<p class="guide">💡 "<b>우</b>에서 <b>폐</b>로, <b>좌</b>에서 <b>온몸</b>으로" — 실(室)에서 출발, 방(房)으로 도착</p></div>
+<div class="card"><div class="sumh" style="color:#1e63c6">🌬️ 호흡계와 기체 교환</div>
+<div class="flow"><span style="background:#e3f2fd">코</span>→<span style="background:#e3f2fd">기관</span>→<span style="background:#e3f2fd">기관지</span>→<span style="background:#e3f2fd">폐(폐포)</span></div>
+<div class="gas"><div>폐포 <b>→</b> 모세혈관<br><big style="color:#c62828">O₂</big></div><div>모세혈관 <b>→</b> 폐포<br><big style="color:#1e63c6">CO₂</big> → 날숨</div></div></div></div>
+<div class="xpane" data-g="sci" id="sci-exc">
+<div class="card"><div class="sumh" style="color:#6a1b9a">♻️ 노폐물은 어디서 생길까?</div>
+<div class="organ"><span>🍚🧈</span><div>탄수화물·지방 → <b>물 + 이산화 탄소</b></div></div>
+<div class="organ"><span>🥩</span><div>단백질 → 물 + 이산화 탄소 + <b>암모니아</b> (단백질만!)</div></div>
+<div class="flow big" style="margin-top:10px"><span style="background:#ffcdd2">☠️ 암모니아<br><small>독성 강함</small></span>→<span style="background:#fff3e0">🟤 간</span>→<span style="background:#e8f5e9">요소<br><small>독성 약함</small></span>→<span style="background:#f3e5f5">콩팥</span>→<span style="background:#fffde7">💧 오줌</span></div></div>
+<div class="card"><div class="sumh" style="color:#6a1b9a">🫘 오줌이 만들어지는 3단계 (네프론)</div>
+<div class="step3"><div style="background:#ffebee"><b>① 여과</b><br>사구체 → 보먼주머니<br><small>작은 물질이 걸러짐</small></div>
+<div style="background:#e8f5e9"><b>② 재흡수</b><br>세뇨관 → 모세혈관<br><small>포도당·아미노산·물 등 필요한 것 되찾기</small></div>
+<div style="background:#e3f2fd"><b>③ 분비</b><br>모세혈관 → 세뇨관<br><small>남은 노폐물 추가로 보내기</small></div></div>
+<p class="guide">💡 "거르고(여과) → 되찾고(재흡수) → 더 버리기(분비)"</p>
+<div class="sumh" style="color:#6a1b9a;margin-top:12px">🚽 오줌이 나가는 길</div>
+<div class="flow"><span style="background:#f3e5f5">콩팥</span>→<span style="background:#f3e5f5">오줌관</span>→<span style="background:#f3e5f5">방광</span>→<span style="background:#f3e5f5">요도</span></div></div></div>
+<div class="xpane" data-g="sci" id="sci-quiz"><p class="guide">문제를 보고 답을 떠올린 뒤 카드를 눌러 확인해요. 맞히면 ⭕를 눌러 표시!</p>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">1</span>세포 → ( ? ) → 기관 → ( ? ) → 개체</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">조직 · 기관계</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">2</span>기관계는 동물과 식물 중 어디에만 있을까?</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">동물</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">3</span>순환계를 이루는 세 가지</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">심장 · 혈관 · 혈액</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">4</span>침 속 소화 효소 ( ? )는 녹말을 엿당으로 분해</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">아밀레이스</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">5</span>녹말의 최종 소화 산물</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">포도당</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">6</span>단백질의 최종 소화 산물</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">아미노산</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">7</span>지방의 최종 소화 산물</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">지방산 · 모노글리세리드</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">8</span>수용성 영양소(포도당·아미노산)가 흡수되는 곳</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">융털의 모세혈관</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">9</span>지용성 영양소(지방산·모노글리세리드)가 흡수되는 곳</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">융털의 암죽관</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">10</span>쓸개즙을 만드는 곳 / 저장하는 곳</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">간 / 쓸개</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">11</span>3대 영양소의 소화 효소가 모두 들어 있는 소화액</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">이자액</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">12</span>큰창자의 주된 역할</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">수분 흡수</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">13</span>폐에서 기체 교환이 일어나는 곳</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">폐포(허파꽈리)와 모세혈관 사이</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">14</span>우심실 → 폐동맥 → 폐 → 폐정맥 → 좌심방</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">폐순환</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">15</span>좌심실 → 대동맥 → 온몸 → 대정맥 → 우심방</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">체순환 (온몸 순환)</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">16</span>폐동맥에 흐르는 피는? (산소 적고 CO₂ 많음)</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">정맥혈 ★</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">17</span>폐정맥에 흐르는 피는? (산소 많음)</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">동맥혈 ★</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">18</span>단백질이 세포호흡에 쓰일 때만 생기는 노폐물</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">암모니아</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">19</span>독성이 강한 암모니아를 독성이 약한 요소로 바꾸는 기관</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">간</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">20</span>오줌을 만드는 기관 / 오줌을 만드는 단위 구조</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">콩팥 / 네프론</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">21</span>사구체 → 보먼주머니로 물질이 이동하는 과정</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">여과</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">22</span>세뇨관 → 모세혈관으로 필요한 물질이 다시 이동</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">재흡수</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">23</span>모세혈관 → 세뇨관으로 노폐물이 더 이동</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">분비</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">24</span>오줌이 나가는 길</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">콩팥 → 오줌관 → 방광 → 요도</span></div></div>
+</div>
+<div class="xpane" data-g="sci" id="sci-sq"><p class="guide">✍️ 답을 써 보고 채점을 누르면 핵심어를 확인해 줘요.</p>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">1</span>세포호흡과 관련하여 기관계의 통합적 작용을 서술하시오.</div>
+<textarea class="qa-in" id="sq0" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',0)">채점</button><button class="btn b2" onclick="document.getElementById('sq0').value='';document.getElementById('sqr0').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr0"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">세포가 세포호흡으로 에너지를 얻으려면 영양소와 산소가 공급되고 노폐물이 몸 밖으로 나가야 한다. 소화계는 영양소를, 호흡계는 산소를 흡수하고, 순환계는 이를 온몸의 세포로 운반한다. 세포호흡으로 생긴 이산화 탄소는 호흡계로, 요소는 배설계로 내보낸다. 이처럼 여러 기관계가 서로 협력한다.</div><div class="kwline">🔑 핵심어: 소화계 · 호흡계 · 순환계 · 배설계 · 영양소 · 산소 · 노폐물</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">2</span>3대 영양소의 최종 소화 산물을 쓰고, 이들이 흡수되는 경로를 서술하시오.</div>
+<textarea class="qa-in" id="sq1" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',1)">채점</button><button class="btn b2" onclick="document.getElementById('sq1').value='';document.getElementById('sqr1').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr1"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">녹말은 포도당, 단백질은 아미노산, 지방은 지방산과 모노글리세리드로 분해된다. 수용성인 포도당과 아미노산은 작은창자 융털의 모세혈관으로, 지용성인 지방산과 모노글리세리드는 융털의 암죽관으로 흡수된다.</div><div class="kwline">🔑 핵심어: 포도당 · 아미노산 · 지방산 · 모노글리세리드 · 모세혈관 · 암죽관</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">3</span>작은창자 안쪽에 융털이 많으면 좋은 점을 서술하시오.</div>
+<textarea class="qa-in" id="sq2" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',2)">채점</button><button class="btn b2" onclick="document.getElementById('sq2').value='';document.getElementById('sqr2').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr2"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">융털이 많으면 영양소와 닿는 표면적이 넓어져 영양소를 효율적으로 흡수할 수 있다.</div><div class="kwline">🔑 핵심어: 융털 · 표면적 · 흡수</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">4</span>폐포와 모세혈관 사이에서 일어나는 기체 교환을 서술하시오.</div>
+<textarea class="qa-in" id="sq3" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',3)">채점</button><button class="btn b2" onclick="document.getElementById('sq3').value='';document.getElementById('sqr3').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr3"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">산소는 폐포에서 모세혈관으로 이동하고, 이산화 탄소는 모세혈관에서 폐포로 이동한다. 이산화 탄소는 날숨을 통해 몸 밖으로 나간다.</div><div class="kwline">🔑 핵심어: 폐포 · 모세혈관 · 산소 · 이산화</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">5</span>폐순환과 체순환의 경로를 각각 서술하시오.</div>
+<textarea class="qa-in" id="sq4" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',4)">채점</button><button class="btn b2" onclick="document.getElementById('sq4').value='';document.getElementById('sqr4').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr4"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">폐순환: 우심실 → 폐동맥 → 폐의 모세혈관 → 폐정맥 → 좌심방. 체순환: 좌심실 → 대동맥 → 온몸의 모세혈관 → 대정맥 → 우심방.</div><div class="kwline">🔑 핵심어: 우심실 · 폐동맥 · 폐정맥 · 좌심방 · 좌심실 · 대동맥 · 대정맥 · 우심방</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">6</span>영양소가 세포호흡에 쓰일 때 생기는 노폐물과, 각각이 몸 밖으로 나가는 과정을 서술하시오.</div>
+<textarea class="qa-in" id="sq5" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',5)">채점</button><button class="btn b2" onclick="document.getElementById('sq5').value='';document.getElementById('sqr5').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr5"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">탄수화물과 지방은 물과 이산화 탄소, 단백질은 물·이산화 탄소·암모니아를 만든다. 이산화 탄소와 물의 일부는 호흡계를 통해 날숨으로 나간다. 독성이 강한 암모니아는 간에서 독성이 약한 요소로 바뀌고, 요소는 콩팥에서 걸러져 오줌으로 나간다.</div><div class="kwline">🔑 핵심어: 이산화 · 날숨 · 암모니아 · 간 · 요소 · 콩팥 · 오줌</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">7</span>콩팥에서 오줌이 만들어지는 과정을 세 단계로 서술하시오.</div>
+<textarea class="qa-in" id="sq6" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',6)">채점</button><button class="btn b2" onclick="document.getElementById('sq6').value='';document.getElementById('sqr6').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr6"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">여과: 사구체에서 보먼주머니로 크기가 작은 물질이 이동한다. 재흡수: 세뇨관에서 포도당·아미노산·물 등 필요한 물질이 모세혈관으로 다시 흡수된다. 분비: 모세혈관에 남은 노폐물이 세뇨관으로 더 이동한다.</div><div class="kwline">🔑 핵심어: 여과 · 사구체 · 보먼주머니 · 재흡수 · 세뇨관 · 분비</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">8</span>간이 하는 일을 두 가지 서술하시오.</div>
+<textarea class="qa-in" id="sq7" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',7)">채점</button><button class="btn b2" onclick="document.getElementById('sq7').value='';document.getElementById('sqr7').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr7"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">간은 쓸개즙을 만들어 지방의 소화를 돕는다. 또 독성이 강한 암모니아를 독성이 약한 요소로 바꾼다.</div><div class="kwline">🔑 핵심어: 쓸개즙 · 지방 · 암모니아 · 요소</div></details></div>
+</div></section>
+<section id="sub-chn" class="subj">
+<header><h1>🇨🇳 중국어 핵심 단어</h1><p>한어병음 쓰기 · 평가 12/9(수)</p><div class="prog"><i id="cpbar"></i></div><div class="progtxt" id="cptxt">병음 쓰기 맞힘 0 / 12</div></header>
+<nav class="snav xnav" data-g="chn"><button data-p="tone" class="on">🎵 성조 익히기</button><button data-p="word">📖 단어</button><button data-p="listen">🎧 반복듣기</button><button data-p="tq">🎯 성조 맞히기</button><button data-p="write">⌨️ 병음 쓰기</button></nav>
+<div class="speed" id="zhspeed">🔊 속도: <button data-r="0.5">느리게</button><button data-r="0.75" class="on">보통</button><button data-r="1">빠르게</button></div>
+<div class="xpane" data-g="chn" id="chn-tone"><div class="card"><div class="sumh" style="color:#d32f2f">🎵 4가지 성조 = 4가지 색 + 4가지 손동작</div><p class="guide">이 페이지의 모든 병음은 <b style="color:#e53935">1성 빨강</b> · <b style="color:#fb8c00">2성 주황</b> · <b style="color:#2e9d4a">3성 초록</b> · <b style="color:#1e63c6">4성 파랑</b> · <b style="color:#9e9e9e">경성 회색</b>으로 칠했어요.</p><div class="tone4">
+<div class="tbox" style="border-color:#e53935" onclick="zhSay('妈')">
+<div class="tnum" style="background:#e53935">1성</div>
+<div class="tbig" style="color:#e53935">mā</div><svg width="60" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="thz">妈 <small>엄마</small></div>
+<div class="thow"><b>높고 평평하게 쭉~</b></div><div class="tcue">🎵 의사 선생님 앞에서 '아~'</div><div class="tcue">✋ 손을 수평으로 쭉</div><div class="tplay">🔊 눌러서 듣기</div></div>
+<div class="tbox" style="border-color:#fb8c00" onclick="zhSay('麻')">
+<div class="tnum" style="background:#fb8c00">2성</div>
+<div class="tbig" style="color:#fb8c00">má</div><svg width="60" height="32" viewBox="0 0 34 32"><path d="M3 26 L31 5" fill="none" stroke="#fb8c00" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="thz">麻 <small>삼</small></div>
+<div class="thow"><b>아래에서 위로 쑥!</b></div><div class="tcue">❓ 되물을 때 '응?'</div><div class="tcue">👆 손을 아래→위로</div><div class="tplay">🔊 눌러서 듣기</div></div>
+<div class="tbox" style="border-color:#2e9d4a" onclick="zhSay('马')">
+<div class="tnum" style="background:#2e9d4a">3성</div>
+<div class="tbig" style="color:#2e9d4a">mǎ</div><svg width="60" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="thz">马 <small>말</small></div>
+<div class="thow"><b>낮게 내려갔다 살짝 올리기</b></div><div class="tcue">🤔 고개 끄덕 '아~하'</div><div class="tcue">✔️ 손으로 체크 표시</div><div class="tplay">🔊 눌러서 듣기</div></div>
+<div class="tbox" style="border-color:#1e63c6" onclick="zhSay('骂')">
+<div class="tnum" style="background:#1e63c6">4성</div>
+<div class="tbig" style="color:#1e63c6">mà</div><svg width="60" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="thz">骂 <small>욕하다</small></div>
+<div class="thow"><b>위에서 아래로 뚝!</b></div><div class="tcue">😠 화낼 때 '야!'</div><div class="tcue">👇 손을 위→아래로 탁</div><div class="tplay">🔊 눌러서 듣기</div></div>
+</div><div class="row"><button class="btn b1" onclick="zhSeq(['妈','麻','马','骂'])">▶ mā má mǎ mà 연속 듣기</button></div><div class="tbox" style="border-color:#9e9e9e;margin-top:10px"><div class="tnum" style="background:#9e9e9e">경성</div><svg width="40" height="32" viewBox="0 0 34 32"><circle cx="17" cy="18" r="5" fill="#9e9e9e"/></svg> 짧고 가볍게 툭 — 성조 표시 없음 (筷<b>子</b> kuài<b style="color:#9e9e9e">zi</b>)</div></div><div class="card"><div class="sumh" style="color:#d32f2f">✏️ 성조 표시는 어디에? 우선순위</div><div class="flow big"><span style="background:#ffebee"><b>a</b></span>›<span style="background:#ffebee"><b>e</b></span>›<span style="background:#ffebee"><b>o</b></span>›<span style="background:#fff3e0">i · u · ü</span></div><p class="guide">💡 "<b>아에오</b>가 먼저!" a가 있으면 a 위, 없으면 e, 그다음 o<br>예: gu<b>ā</b>n · fē<b>i</b>→f<b>ē</b>i · ti<b>ě</b> · hu<b>ǒ</b><br>i와 u가 나란히 있으면 <b>뒤에 있는 쪽</b>: shu<b>ǐ</b>, ji<b>ǔ</b><br>i 위에 성조를 쓸 때는 점을 빼요: j<b>ī</b>, x<b>í</b>ng</p></div><div class="card"><div class="sumh" style="color:#d32f2f">🎨 이번 시험 단어 성조 지도</div><div class="tmap">
+<div onclick="zhSay('地铁')"><span class="emoji2">🚇</span><b>지하철</b> <span class="py t4">dì</span> <span class="py t3">tiě</span></div>
+<div onclick="zhSay('火车')"><span class="emoji2">🚆</span><b>기차</b> <span class="py t3">huǒ</span> <span class="py t1">chē</span></div>
+<div onclick="zhSay('飞机')"><span class="emoji2">✈️</span><b>비행기</b> <span class="py t1">fēi</span> <span class="py t1">jī</span></div>
+<div onclick="zhSay('自行车')"><span class="emoji2">🚲</span><b>자전거</b> <span class="py t4">zì</span> <span class="py t2">xíng</span> <span class="py t1">chē</span></div>
+<div onclick="zhSay('公交车')"><span class="emoji2">🚌</span><b>버스</b> <span class="py t1">gōng</span> <span class="py t1">jiāo</span> <span class="py t1">chē</span></div>
+<div onclick="zhSay('筷子')"><span class="emoji2">🥢</span><b>젓가락</b> <span class="py t4">kuài</span> <span class="py t0">zi</span></div>
+<div onclick="zhSay('面包')"><span class="emoji2">🍞</span><b>빵</b> <span class="py t4">miàn</span> <span class="py t1">bāo</span></div>
+<div onclick="zhSay('有名')"><span class="emoji2">⭐</span><b>유명하다</b> <span class="py t3">yǒu</span> <span class="py t2">míng</span></div>
+<div onclick="zhSay('咖啡')"><span class="emoji2">☕</span><b>커피</b> <span class="py t1">kā</span> <span class="py t1">fēi</span></div>
+<div onclick="zhSay('好吃')"><span class="emoji2">😋</span><b>맛있다</b> <span class="py t3">hǎo</span> <span class="py t1">chī</span></div>
+<div onclick="zhSay('没有')"><span class="emoji2">🙅</span><b>없다</b> <span class="py t2">méi</span> <span class="py t3">yǒu</span></div>
+<div onclick="zhSay('水')"><span class="emoji2">💧</span><b>물</b> <span class="py t3">shuǐ</span></div>
+</div><p class="guide">💡 같은 성조 묶음: <b style="color:#e53935">1+1</b> 飞机·公交车·咖啡 / <b>4+…</b> 地铁·自行车·筷子·面包 / <b style="color:#2e9d4a">3+…</b> 火车·有名·好吃·水</p></div></div>
+<div class="xpane" data-g="chn" id="chn-word"><p class="guide">한자를 누르면 발음이 나와요. 성조 그래프 모양을 따라 손을 움직이며 소리 내 보세요!</p>
+<div class="card wcard"><span class="emoji">🚇</span>
+<div class="wmean">1. 지하철</div>
+<div class="hzrow" onclick="zhSay(C[0].hz)"><span class="hz t4">地</span><span class="hz t3">铁</span></div>
+<div class="pyrow"><span class="py t4">dì</span> <span class="py t3">tiě</span></div>
+<div class="kr">[띠 티에]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div></div>
+<div class="tip">💡 地 땅 + 铁 쇠 = 땅속 쇠 차</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[0].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[0].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[0].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🚆</span>
+<div class="wmean">2. 기차</div>
+<div class="hzrow" onclick="zhSay(C[1].hz)"><span class="hz t3">火</span><span class="hz t1">车</span></div>
+<div class="pyrow"><span class="py t3">huǒ</span> <span class="py t1">chē</span></div>
+<div class="kr">[훠 처]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 火 불 + 车 차 = 불(증기)로 가는 차</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[1].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[1].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[1].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">✈️</span>
+<div class="wmean">3. 비행기</div>
+<div class="hzrow" onclick="zhSay(C[2].hz)"><span class="hz t1">飞</span><span class="hz t1">机</span></div>
+<div class="pyrow"><span class="py t1">fēi</span> <span class="py t1">jī</span></div>
+<div class="kr">[페이 지]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 飞 날다 + 机 기계 = 나는 기계</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[2].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[2].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[2].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🚲</span>
+<div class="wmean">4. 자전거</div>
+<div class="hzrow" onclick="zhSay(C[3].hz)"><span class="hz t4">自</span><span class="hz t2">行</span><span class="hz t1">车</span></div>
+<div class="pyrow"><span class="py t4">zì</span> <span class="py t2">xíng</span> <span class="py t1">chē</span></div>
+<div class="kr">[쯔 싱 처]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 26 L31 5" fill="none" stroke="#fb8c00" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#fb8c00">2성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 自 스스로 + 行 가다 + 车 차 · 骑(qí) 자전거를 타다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[3].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[3].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[3].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🚌</span>
+<div class="wmean">5. 버스</div>
+<div class="hzrow" onclick="zhSay(C[4].hz)"><span class="hz t1">公</span><span class="hz t1">交</span><span class="hz t1">车</span></div>
+<div class="pyrow"><span class="py t1">gōng</span> <span class="py t1">jiāo</span> <span class="py t1">chē</span></div>
+<div class="kr">[꽁 쟈오 처]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 车(chē)가 붙으면 탈것! 기차·자전거·버스</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[4].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[4].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[4].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🥢</span>
+<div class="wmean">6. 젓가락</div>
+<div class="hzrow" onclick="zhSay(C[5].hz)"><span class="hz t4">筷</span><span class="hz t0">子</span></div>
+<div class="pyrow"><span class="py t4">kuài</span> <span class="py t0">zi</span></div>
+<div class="kr">[콰이 쯔]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><circle cx="17" cy="18" r="5" fill="#9e9e9e"/></svg><small style="color:#9e9e9e">경성</small></div></div>
+<div class="tip">💡 子(zi)는 짧고 가볍게 — 경성</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[5].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[5].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[5].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🍞</span>
+<div class="wmean">7. 빵</div>
+<div class="hzrow" onclick="zhSay(C[6].hz)"><span class="hz t4">面</span><span class="hz t1">包</span></div>
+<div class="pyrow"><span class="py t4">miàn</span> <span class="py t1">bāo</span></div>
+<div class="kr">[미엔 빠오]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 面 밀가루 + 包 싸다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[6].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[6].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[6].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">⭐</span>
+<div class="wmean">8. 유명하다</div>
+<div class="hzrow" onclick="zhSay(C[7].hz)"><span class="hz t3">有</span><span class="hz t2">名</span></div>
+<div class="pyrow"><span class="py t3">yǒu</span> <span class="py t2">míng</span></div>
+<div class="kr">[요우 밍]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 26 L31 5" fill="none" stroke="#fb8c00" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#fb8c00">2성</small></div></div>
+<div class="tip">💡 有 있다 + 名 이름 = 이름이 있다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[7].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[7].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[7].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">☕</span>
+<div class="wmean">9. 커피</div>
+<div class="hzrow" onclick="zhSay(C[8].hz)"><span class="hz t1">咖</span><span class="hz t1">啡</span></div>
+<div class="pyrow"><span class="py t1">kā</span> <span class="py t1">fēi</span></div>
+<div class="kr">[카 페이]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 소리 그대로 &#x27;카페(커피)&#x27;</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[8].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[8].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[8].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">😋</span>
+<div class="wmean">10. 맛있다</div>
+<div class="hzrow" onclick="zhSay(C[9].hz)"><span class="hz t3">好</span><span class="hz t1">吃</span></div>
+<div class="pyrow"><span class="py t3">hǎo</span> <span class="py t1">chī</span></div>
+<div class="kr">[하오 츠]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 好 좋다 + 吃 먹다 = 먹기 좋다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[9].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[9].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[9].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🙅</span>
+<div class="wmean">11. 없다</div>
+<div class="hzrow" onclick="zhSay(C[10].hz)"><span class="hz t2">没</span><span class="hz t3">有</span></div>
+<div class="pyrow"><span class="py t2">méi</span> <span class="py t3">yǒu</span></div>
+<div class="kr">[메이 요우]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 26 L31 5" fill="none" stroke="#fb8c00" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#fb8c00">2성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div></div>
+<div class="tip">💡 没 없다 + 有 있다 → 없다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[10].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[10].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[10].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">💧</span>
+<div class="wmean">12. 물</div>
+<div class="hzrow" onclick="zhSay(C[11].hz)"><span class="hz t3">水</span></div>
+<div class="pyrow"><span class="py t3">shuǐ</span></div>
+<div class="kr">[쉐이]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div></div>
+<div class="tip">💡 3성 — 낮게 내려갔다 올라오기</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[11].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[11].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[11].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🤤</span>
+<div class="wmean">⭐ 보너스 너무 맛있다!</div>
+<div class="hzrow" onclick="zhSay(B[0].hz)"><span class="hz t4">太</span><span class="hz t3">好</span><span class="hz t1">吃</span><span class="hz t0">了</span></div>
+<div class="pyrow"><span class="py t4">tài</span> <span class="py t3">hǎo</span> <span class="py t1">chī</span> <span class="py t0">le</span></div>
+<div class="kr">[타이 하오 츠 러]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><circle cx="17" cy="18" r="5" fill="#9e9e9e"/></svg><small style="color:#9e9e9e">경성</small></div></div>
+<div class="tip">💡 太 … 了 = 너무 ~하다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(B[0].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(B[0].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(B[0].hz)">🔁 3번</button></div></div>
+</div>
+<div class="xpane" data-g="chn" id="chn-listen"><div class="card" style="text-align:center">
+<div style="font-size:56px" id="zle">🎧</div><div class="wmean" id="zlm">뜻 → 중국어 2번 순서로 12단어를 계속 들려줘요</div>
+<div class="hzrow" id="zlh" style="justify-content:center"></div><div class="pyrow" id="zlp"></div><div class="kr" id="zlk"></div>
+<label style="font-size:17px;color:#555"><input type="checkbox" id="zlHide"> 병음 가리고 먼저 말해 보기 (3초)</label>
+<div class="row"><button class="btn b1" id="zlgo" onclick="zhListen()">▶ 반복 듣기 시작</button></div></div></div>
+<div class="xpane" data-g="chn" id="chn-tq"><div class="card" style="text-align:center">
+<div class="progtxt" id="tqs"></div><div style="font-size:56px" id="tqe"></div><div class="wmean" id="tqm"></div>
+<div class="hzrow" id="tqh" style="justify-content:center"></div><div class="pyrow" id="tqp" style="color:#333"></div>
+<button class="btn b2" onclick="zhSay(TQ.cur.hz)">🔊 다시 듣기</button>
+<p class="guide">소리를 듣고 알맞은 성조 모양을 고르세요!</p><div id="tqo" class="tqo"></div><div class="fb" id="tqfb"></div>
+<div class="row"><button class="btn b1" onclick="tqNext()">다음 문제 ▶</button></div></div></div>
+<div class="xpane" data-g="chn" id="chn-write"><div class="card">
+<p class="guide">📱 성조는 <b>숫자</b>로 써도 돼요: <b>di4tie3</b> → dìtiě (경성은 숫자 없이)<br>아래 성조 키보드로 직접 넣어도 OK!</p>
+<div class="progtxt" id="pws"></div><div style="text-align:center"><span style="font-size:56px" id="pwe"></span><div class="wmean" id="pwm" style="font-size:28px"></div><div class="hzrow" id="pwh" style="justify-content:center"></div></div>
+<input class="t" id="pwi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="병음을 쓰세요 (예: di4tie3)" oninput="pwPreview()" onkeydown="if(event.key==='Enter')pwCheck()">
+<div class="pyprev" id="pwv"></div>
+<div class="tkb" id="tkb"></div>
+<div class="fb" id="pwfb"></div>
+<div class="row" id="pwbtn"><button class="btn b2" onclick="zhSay(PW.cur.hz)">🔊 힌트 듣기</button><button class="btn b1" onclick="pwCheck()">채점</button></div></div></div>
+</section>
 </div>
 
 <script>
@@ -768,8 +1123,8 @@ function checkBlank(){let score=0;S.forEach((s,i)=>{const b=bset[i];let ok=true;
 
 /* 6. 쓰기시험 */
 let wq=[],wi=0,wscore=0;
-function write(){wq=shuffle([0,1,2,3,4,5,6]);wi=0;wscore=0;drawWrite()}
-function drawWrite(){if(wi>=7){app.innerHTML=`<div class="card flash"><div style="font-size:50px">${wscore==7?"🏆":"💪"}</div><div class="big">${wscore} / 7 점</div><div class="hint" style="color:#666">${wscore==7?"시험 준비 끝! 실전도 이렇게만!":"틀린 문장은 문장보기에서 다시 확인해요"}</div><div class="row" style="width:100%"><button class="btn b1" onclick="write()">다시 시험 보기</button></div></div>`;return}
+function writeTest(){wq=shuffle([0,1,2,3,4,5,6]);wi=0;wscore=0;drawWrite()}
+function drawWrite(){if(wi>=7){app.innerHTML=`<div class="card flash"><div style="font-size:50px">${wscore==7?"🏆":"💪"}</div><div class="big">${wscore} / 7 점</div><div class="hint" style="color:#666">${wscore==7?"시험 준비 끝! 실전도 이렇게만!":"틀린 문장은 문장보기에서 다시 확인해요"}</div><div class="row" style="width:100%"><button class="btn b1" onclick="writeTest()">다시 시험 보기</button></div></div>`;return}
  const i=wq[wi],s=S[i];
  app.innerHTML=`<div class="progtxt">${wi+1} / 7 · 점수 ${wscore}</div><div class="card">
  <span class="emoji">${s.emo}</span><div class="ko">${s.ko}</div>
@@ -817,7 +1172,7 @@ function startRec(){if(rec){rec.abort();rec=null}
  rec.onend=()=>mic&&mic.classList.remove("rec");
  rec.start()}
 
-function render(){({study,listen,flash,order,blank,write,speak})[mode]()}
+function render(){({study,listen,flash,order,blank,write:writeTest,speak})[mode]()}
 try{updProg();render();}catch(e){console.log(e)}
 
 /* ===== 과목 전환 + 한국사 ===== */
@@ -844,11 +1199,11 @@ try{const d=JSON.parse(localStorage.getItem('socdraft')||'{}');Object.keys(d).fo
 /* 과목 탭 */
 function showSubj(s){document.querySelectorAll('.subjbar button').forEach(b=>b.classList.toggle('on',b.dataset.subj===s));
  document.querySelectorAll('.subj').forEach(x=>x.classList.toggle('show',x.id==='sub-'+s));
- if(s!=='eng'&&window.speechSynthesis)speechSynthesis.cancel();
+ if(window.speechSynthesis)speechSynthesis.cancel();if(window.zhStop)zhStop();
  try{localStorage.setItem('hubsubj',s)}catch(e){};window.scrollTo(0,0)}
 document.querySelectorAll('.subjbar button').forEach(b=>b.onclick=()=>showSubj(b.dataset.subj));
 let start='eng';try{start=localStorage.getItem('hubsubj')||'eng'}catch(e){}
-if(location.hash==='#soc')start='soc';if(location.hash==='#eng')start='eng';
+if(['#soc','#sci','#chn','#eng'].includes(location.hash))start=location.hash.slice(1);if(location.hash==='#eng')start='eng';
 showSubj(start);
 
 /* 한국사 메뉴 */
@@ -884,6 +1239,108 @@ window.initMatch=function(){mSel=null;const L=document.getElementById('mtL'),R=d
    fb.textContent=R.querySelectorAll('.done').length===M.length?'🎉 모두 맞혔어요!':'⭕ 정답!'}
   else{fb.className='fb no';fb.textContent='❌ 다시 생각해 봐요'}})};
 initMatch();
+})();
+
+
+/* ===== 과학·중국어 공통 ===== */
+(function(){
+const SCIKW=[["소화계", "호흡계", "순환계", "배설계", "영양소", "산소", "노폐물"], ["포도당", "아미노산", "지방산", "모노글리세리드", "모세혈관", "암죽관"], ["융털", "표면적", "흡수"], ["폐포|허파꽈리", "모세혈관", "산소", "이산화"], ["우심실", "폐동맥", "폐정맥", "좌심방", "좌심실", "대동맥", "대정맥", "우심방"], ["이산화", "날숨", "암모니아", "간", "요소", "콩팥", "오줌"], ["여과", "사구체", "보먼주머니", "재흡수", "세뇨관", "분비"], ["쓸개즙", "지방", "암모니아", "요소"]], C=[{"hz": "地铁", "mean": "지하철", "py": [["dì", 4], ["tiě", 3]], "kr": "띠 티에", "emo": "🚇"}, {"hz": "火车", "mean": "기차", "py": [["huǒ", 3], ["chē", 1]], "kr": "훠 처", "emo": "🚆"}, {"hz": "飞机", "mean": "비행기", "py": [["fēi", 1], ["jī", 1]], "kr": "페이 지", "emo": "✈️"}, {"hz": "自行车", "mean": "자전거", "py": [["zì", 4], ["xíng", 2], ["chē", 1]], "kr": "쯔 싱 처", "emo": "🚲"}, {"hz": "公交车", "mean": "버스", "py": [["gōng", 1], ["jiāo", 1], ["chē", 1]], "kr": "꽁 쟈오 처", "emo": "🚌"}, {"hz": "筷子", "mean": "젓가락", "py": [["kuài", 4], ["zi", 0]], "kr": "콰이 쯔", "emo": "🥢"}, {"hz": "面包", "mean": "빵", "py": [["miàn", 4], ["bāo", 1]], "kr": "미엔 빠오", "emo": "🍞"}, {"hz": "有名", "mean": "유명하다", "py": [["yǒu", 3], ["míng", 2]], "kr": "요우 밍", "emo": "⭐"}, {"hz": "咖啡", "mean": "커피", "py": [["kā", 1], ["fēi", 1]], "kr": "카 페이", "emo": "☕"}, {"hz": "好吃", "mean": "맛있다", "py": [["hǎo", 3], ["chī", 1]], "kr": "하오 츠", "emo": "😋"}, {"hz": "没有", "mean": "없다", "py": [["méi", 2], ["yǒu", 3]], "kr": "메이 요우", "emo": "🙅"}, {"hz": "水", "mean": "물", "py": [["shuǐ", 3]], "kr": "쉐이", "emo": "💧"}], B=[{"hz": "太好吃了！", "mean": "너무 맛있다!", "py": [["tài", 4], ["hǎo", 3], ["chī", 1], ["le", 0]], "kr": "타이 하오 츠 러", "emo": "🤤"}];
+window.C=C;window.B=B;
+const nz=s=>s.replace(/\s+/g,'').replace(/[·ㆍ.,()\-→]/g,'');
+window.gradeX=function(pre,i){const v=nz(document.getElementById(pre+i).value);const box=document.getElementById(pre+'r'+i);const kw=SCIKW[i];
+ if(!v){box.innerHTML='<span class="miss">먼저 답을 써 주세요</span>';return}
+ let hit=0;const out=kw.map(k=>{const al=k.split('|');const ok=al.some(a=>v.includes(nz(a)));if(ok)hit++;return '<span class="'+(ok?'hit':'miss')+'">'+(ok?'✔ ':'✘ ')+al[0]+'</span>'}).join('');
+ box.innerHTML='<div style="font-weight:800;margin-bottom:4px">'+(hit==kw.length?'🏆 핵심어 모두 포함!':'핵심어 '+hit+' / '+kw.length)+'</div>'+out};
+/* 하위 메뉴 */
+document.querySelectorAll('.xnav').forEach(nav=>{const g=nav.dataset.g;
+ const show=pn=>{nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===pn));
+  document.querySelectorAll('.xpane[data-g="'+g+'"]').forEach(x=>x.classList.toggle('show',x.id===g+'-'+pn));
+  if(g==='chn'&&window.zhStop){zhStop();if(pn==='tq')tqNext();if(pn==='write')pwStart()}};
+ nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{show(b.dataset.p);window.scrollTo(0,0)});show(nav.querySelector('button').dataset.p)});
+
+/* 중국어 음성 */
+let zr=0.75,zv=null;
+function pickZh(){if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices();
+ zv=v.find(x=>/zh[-_]CN/i.test(x.lang)&&/Ting|Li-mu|Google|Female|Xiaoxiao/i.test(x.name))||v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
+if(window.speechSynthesis){pickZh();speechSynthesis.addEventListener('voiceschanged',pickZh)}
+window.zhSay=function(t,r,cb){if(!window.speechSynthesis){alert('이 화면에서는 소리가 지원되지 않아요. 다른 브라우저로 열어 주세요.');return}
+ if(!cb)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=r||zr;if(zv)u.voice=zv;if(cb)u.onend=cb;speechSynthesis.speak(u)};
+window.koSay=function(t,cb){const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(cb)u.onend=cb;speechSynthesis.speak(u)};
+window.zhStop=function(){zl=false;if(window.speechSynthesis)speechSynthesis.cancel();const b=document.getElementById('zlgo');if(b)b.textContent='▶ 반복 듣기 시작'};
+window.zhRep=function(t){speechSynthesis.cancel();let n=0;const go=()=>{if(n++<3)zhSay(t,null,()=>setTimeout(go,600))};go()};
+window.zhSeq=function(a){speechSynthesis.cancel();let i=0;const go=()=>{if(i<a.length)zhSay(a[i++],0.6,()=>setTimeout(go,450))};go()};
+document.querySelectorAll('#zhspeed button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#zhspeed button').forEach(x=>x.classList.remove('on'));b.classList.add('on');zr=+b.dataset.r});
+
+const COL={1:'#e53935',2:'#fb8c00',3:'#2e9d4a',4:'#1e63c6',0:'#9e9e9e'};
+const pyH=s=>s.map(x=>'<span class="py t'+x[1]+'">'+x[0]+'</span>').join(' ');
+const hzH=w=>[...w.hz.replace(/[！!]/g,'')].map((c,i)=>'<span class="hz t'+w.py[i][1]+'">'+c+'</span>').join('');
+function curve(t,w){w=w||34;const c=COL[t];const P={1:'M3 6 L31 6',2:'M3 26 L31 5',3:'M3 12 Q 13 34 31 6',4:'M3 5 L31 27'};
+ return t?'<svg width="'+w+'" height="32" viewBox="0 0 34 32"><path d="'+P[t]+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/></svg>':'<svg width="'+w+'" height="32" viewBox="0 0 34 32"><circle cx="17" cy="18" r="5" fill="'+c+'"/></svg>'}
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* 반복듣기 */
+let zl=false,zi=0;
+window.zhListen=function(){if(zl){zhStop();return}zl=true;zi=0;document.getElementById('zlgo').textContent='⏸ 멈추기';step()};
+function step(){if(!zl)return;const w=C[zi],hide=document.getElementById('zlHide').checked;
+ document.getElementById('zle').textContent=w.emo;document.getElementById('zlm').textContent=(zi+1)+'. '+w.mean;
+ document.getElementById('zlh').innerHTML=hzH(w);
+ const reveal=()=>{document.getElementById('zlp').innerHTML=pyH(w.py);document.getElementById('zlk').textContent='['+w.kr+']'};
+ if(hide){document.getElementById('zlp').innerHTML='❓';document.getElementById('zlk').textContent=''}else reveal();
+ speechSynthesis.cancel();
+ koSay(w.mean,()=>setTimeout(()=>{if(!zl)return;const go=()=>{reveal();zhSay(w.hz,null,()=>setTimeout(()=>zhSay(w.hz,null,()=>setTimeout(()=>{zi=(zi+1)%C.length;step()},1400)),800))};
+  hide?setTimeout(()=>zl&&go(),3000):go()},400))}
+
+/* 성조 맞히기 */
+window.TQ={cur:null,n:0,ok:0,order:[]};
+const pat=w=>w.py.map(x=>x[1]).join('-');
+window.tqNext=function(){if(!TQ.order.length){TQ.order=sh(C.map((_,i)=>i))}const w=C[TQ.order.pop()];TQ.cur=w;TQ.n++;
+ document.getElementById('tqs').textContent=TQ.n+'번째 · 맞힘 '+TQ.ok;document.getElementById('tqe').textContent=w.emo;document.getElementById('tqm').textContent=w.mean;
+ document.getElementById('tqh').innerHTML=hzH(w);
+ document.getElementById('tqp').textContent=w.py.map(x=>x[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'')).join(' ');
+ document.getElementById('tqfb').textContent='';
+ const right=pat(w);const L=w.py.length;const opts=new Set([right]);let guard=0;
+ while(opts.size<4&&guard++<200){const a=w.py.map(x=>x[1]===0?0:1+Math.floor(Math.random()*4));opts.add(a.join('-'))}
+ const box=document.getElementById('tqo');
+ box.innerHTML=sh([...opts]).map(p=>'<button data-p="'+p+'">'+p.split('-').map(t=>curve(+t,30)).join('')+'<br><b>'+p.split('-').map(t=>t==='0'?'경':t).join(' · ')+'</b></button>').join('');
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(box.dataset.done==='1')return;box.dataset.done='1';const fb=document.getElementById('tqfb');
+  if(b.dataset.p===right){b.classList.add('right');TQ.ok++;fb.className='fb ok';fb.innerHTML='⭕ 정답! '+pyH(w.py)}
+  else{b.classList.add('wrong');box.querySelector('[data-p="'+right+'"]').classList.add('right');fb.className='fb no';fb.innerHTML='❌ 정답: '+pyH(w.py)}
+  document.getElementById('tqs').textContent=TQ.n+'번째 · 맞힘 '+TQ.ok;zhSay(w.hz)});
+ box.dataset.done='0';setTimeout(()=>zhSay(w.hz),300)};
+
+/* 병음 쓰기 */
+const MK={'ā':'a1','á':'a2','ǎ':'a3','à':'a4','ē':'e1','é':'e2','ě':'e3','è':'e4','ī':'i1','í':'i2','ǐ':'i3','ì':'i4','ō':'o1','ó':'o2','ǒ':'o3','ò':'o4','ū':'u1','ú':'u2','ǔ':'u3','ù':'u4','ǖ':'v1','ǘ':'v2','ǚ':'v3','ǜ':'v4'};
+const TM={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù',v:'ǖǘǚǜ'};
+function parse(s){s=s.toLowerCase().normalize('NFC').replace(/ü/g,'v').replace(/u:/g,'v');let b='',t='';for(const ch of s){if(MK[ch]){b+=MK[ch][0];t+=MK[ch][1]}else if(/[1-4]/.test(ch))t+=ch;else if(/[a-z]/.test(ch))b+=ch}return b+'|'+t}
+function num2mark(s){return s.toLowerCase().replace(/([a-zü:v]+)([0-5])/g,(m,sy,t)=>{sy=sy.replace(/u:|ü/g,'v');t=+t;if(!t||t==5)return sy.replace(/v/g,'ü');
+ let idx=-1;if(sy.includes('a'))idx=sy.indexOf('a');else if(sy.includes('e'))idx=sy.indexOf('e');else if(sy.includes('ou'))idx=sy.indexOf('o');
+ else{for(let k=sy.length-1;k>=0;k--)if('iouv'.includes(sy[k])){idx=k;break}}
+ if(idx<0)return sy;return (sy.slice(0,idx)+TM[sy[idx]][t-1]+sy.slice(idx+1)).replace(/v/g,'ü')})}
+let pm={};try{pm=JSON.parse(localStorage.getItem('zhmem')||'{}')}catch(e){}
+function cprog(){const n=Object.values(pm).filter(Boolean).length;document.getElementById('cpbar').style.width=(n/C.length*100)+'%';document.getElementById('cptxt').textContent='병음 쓰기 맞힘 '+n+' / '+C.length+(n==C.length?' 🎉':'')}
+window.PW={cur:null,i:0,order:[],score:0};
+window.pwStart=function(){PW.order=sh(C.map((_,i)=>i));PW.i=0;PW.score=0;pwShow()};
+window.pwShow=function(){if(PW.i>=PW.order.length){document.getElementById('pws').textContent='';document.getElementById('pwe').textContent=PW.score==C.length?'🏆':'💪';
+  document.getElementById('pwm').textContent=PW.score+' / '+C.length+' 점';document.getElementById('pwh').innerHTML='';document.getElementById('pwi').style.display='none';document.getElementById('pwv').innerHTML='';document.getElementById('tkb').style.display='none';
+  document.getElementById('pwfb').textContent='';document.getElementById('pwbtn').innerHTML='<button class="btn b1" onclick="pwRestart()">다시 하기</button>';return}
+ const w=C[PW.order[PW.i]];PW.cur=w;document.getElementById('pws').textContent=(PW.i+1)+' / '+C.length+' · 점수 '+PW.score;
+ document.getElementById('pwe').textContent=w.emo;document.getElementById('pwm').textContent=w.mean;document.getElementById('pwh').innerHTML=[...w.hz].map(c=>'<span class="hz">'+c+'</span>').join('');
+ const i=document.getElementById('pwi');i.style.display='';i.value='';document.getElementById('tkb').style.display='';document.getElementById('pwv').innerHTML='';document.getElementById('pwfb').textContent='';
+ document.getElementById('pwbtn').innerHTML='<button class="btn b2" onclick="zhSay(PW.cur.hz)">🔊 힌트 듣기</button><button class="btn b1" onclick="pwCheck()">채점</button>'}
+window.pwRestart=function(){pwStart()};
+window.pwPreview=function(){const v=document.getElementById('pwi').value;document.getElementById('pwv').textContent=/\d/.test(v)?num2mark(v):''};
+window.pwCheck=function(){const w=PW.cur,v=document.getElementById('pwi').value.trim();if(!v)return;const ans=w.py.map(x=>x[0]).join('');const fb=document.getElementById('pwfb');
+ const me=parse(num2mark(v)),ok=parse(ans);const meB=me.split('|')[0],okB=ok.split('|')[0];
+ if(me===ok){fb.className='fb ok';fb.innerHTML='⭕ 정답! '+pyH(w.py);PW.score++;pm[w.hz]=true}
+ else if(meB===okB){fb.className='fb no';fb.innerHTML='🔺 철자는 맞았어요! 성조를 확인해요 → '+pyH(w.py)+'<div class="tcrow" style="justify-content:center;margin-top:6px">'+w.py.map(x=>curve(x[1])).join('')+'</div>';pm[w.hz]=false}
+ else{fb.className='fb no';fb.innerHTML='❌ 정답: '+pyH(w.py)+' ['+w.kr+']';pm[w.hz]=false}
+ try{localStorage.setItem('zhmem',JSON.stringify(pm))}catch(e){};cprog();zhSay(w.hz);
+ document.getElementById('pwbtn').innerHTML='<button class="btn b1" onclick="PW.i++;pwShow()">다음 ▶</button>'};
+/* 성조 키보드 */
+(function(){const k=document.getElementById('tkb');if(!k)return;const ks='āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ'.split('');ks.push('ü','⌫');
+ k.innerHTML=ks.map(c=>'<button type="button">'+c+'</button>').join('');k.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=document.getElementById('pwi');
+  if(b.textContent==='⌫')i.value=i.value.slice(0,-1);else i.value+=b.textContent;pwPreview();i.focus()})})();
+cprog();
 })();
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
