@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#4f8cff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>핵심 문장 7개 외우기 · 12/7 수행평가</title>
+<title>수행평가 학습자료 모음</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#fff;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.5}
@@ -92,10 +92,79 @@ input.blank{font-size:22px;width:130px}
 .note{font-size:15px}
 .done{font-size:15px}
 label{font-size:17px!important}
+
+/* ===== 과목 선택 + 한국사 ===== */
+.subjbar{display:flex;gap:8px;margin:4px 0 6px}
+.subjbar button{flex:1;border:2px solid #222;background:#fff;border-radius:14px;padding:12px 6px;font-size:19px;font-weight:800;font-family:inherit;color:#222}
+.subjbar button.on{background:#222;color:#fff}
+.hubtitle{text-align:center;font-size:15px;color:#888;margin:2px 0 8px}
+.js .subj{display:none}.js .subj.show{display:block}
+.snav{position:sticky;top:0;background:#fff;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid #eee;margin-bottom:10px}
+.snav button{flex:0 0 auto;border:1px solid #ddd;background:#fff;border-radius:20px;padding:10px 15px;font-size:17px;font-weight:700;color:#555;font-family:inherit}
+.snav button.on{background:#c0392b;border-color:#c0392b;color:#fff}
+#sub-soc .prog i{background:linear-gradient(90deg,#e85d4a,#c0392b)}
+.ufilter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ufilter button{border:1px solid #e3c9c5;background:#fff;border-radius:10px;padding:7px 10px;font-size:15px;font-family:inherit;color:#8a3a2e}
+.ufilter button.on{background:#fdecea;border-color:#c0392b;font-weight:800}
+.js .spane{display:none}.js .spane.show{display:block}
+.sumh{font-size:21px;font-weight:800;color:#c0392b;margin-bottom:6px}
+.sumh small{font-size:14px;color:#999;font-weight:400}
+ul.sum{margin:0;padding-left:20px}
+ul.sum li{font-size:18px;margin:8px 0;line-height:1.55}
+ul.sum li b{color:#1d3fa8}
+.guide{font-size:16px;color:#666;background:#fafafa;border-radius:10px;padding:10px 12px}
+.qtag{font-size:14px;color:#c0392b;font-weight:700;margin-bottom:4px}
+.qq{font-size:19px;font-weight:700;line-height:1.55}
+.qq .num{background:#c0392b}
+textarea.qa-in{width:100%;min-height:110px;font-size:18px;padding:12px;border:2px solid #ddd;border-radius:12px;font-family:inherit;margin-top:10px;line-height:1.5}
+textarea.qa-in:focus{outline:none;border-color:#c0392b}
+details{margin-top:10px}
+summary{font-size:17px;font-weight:700;color:#1d3fa8;cursor:pointer;padding:6px 0}
+.ans{font-size:18px;line-height:1.65;background:#f6f8ff;border-radius:10px;padding:12px;margin-top:6px}
+.kwline{font-size:16px;color:#c0392b;font-weight:700;margin-top:8px}
+.kwres{margin-top:8px;font-size:17px}
+.kwres .hit{display:inline-block;background:#dff6e8;color:#127a46;border-radius:8px;padding:3px 8px;margin:3px 3px 0 0;font-weight:700}
+.kwres .miss{display:inline-block;background:#ffe3e3;color:#c0392b;border-radius:8px;padding:3px 8px;margin:3px 3px 0 0;font-weight:700}
+.kwcard{cursor:pointer}
+.kwhide{font-size:15px;color:#aaa;margin-top:10px}
+.kwshow{display:none;margin-top:10px}
+.kwcard.open .kwhide{display:none}.kwcard.open .kwshow{display:block}
+.chip{display:inline-block;background:#fff3d6;color:#8a5a00;border-radius:10px;padding:6px 11px;margin:4px 4px 0 0;font-size:18px;font-weight:800}
+.mt{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.mt button{display:block;width:100%;text-align:left;border:2px solid #ddd;background:#fff;border-radius:12px;padding:10px;margin-bottom:8px;font-size:16px;font-family:inherit;line-height:1.4}
+.mt button.sel{border-color:#c0392b;background:#fdecea}
+.mt button.done{border-color:#18a35f;background:#e7f8ee;color:#127a46}
+#mtL button{font-size:19px;font-weight:800;text-align:center}
+
+/* ===== 정리문제 25 ===== */
+.era{border-left:6px solid var(--ec);padding-left:12px;margin:18px 0 8px}
+.erah{font-size:22px;font-weight:900;color:var(--ec);margin-bottom:8px}
+.rv{border:1px solid #e8e8e8;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.rvtop{display:flex;align-items:center;gap:8px}
+.rvn{background:var(--ec);color:#fff;border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;font-weight:800;font-size:17px}
+.rvpg{font-size:14px;color:#999}
+.rvemo{margin-left:auto;font-size:30px}
+.rvq{font-size:18px;line-height:1.55;margin:6px 0}
+.rva{display:inline-block;font-size:24px;font-weight:900;color:var(--ec);background:#f7f7f7;border:2px solid var(--ec);border-radius:12px;padding:6px 14px;cursor:pointer}
+.rvtip{font-size:16px;color:#666;margin-top:8px}
+.rvhide .rva{color:transparent;text-shadow:none;background:repeating-linear-gradient(45deg,#eee,#eee 8px,#f7f7f7 8px,#f7f7f7 16px)}
+.rvhide .rva::before{content:'👆 눌러서 정답';color:#999;font-size:17px;font-weight:700;position:absolute}
+.rva{position:relative}
+.rvhide .rva.peek{color:var(--ec);background:#f7f7f7}
+.rvhide .rva.peek::before{content:''}
+.rvhide .rvtip{display:none}
+.memo{margin:10px 0}
+.memoh{font-size:18px;font-weight:800;margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;color:#999}
+.flow span{color:#222;border-radius:12px;padding:8px 12px;text-align:center;font-size:16px;line-height:1.35}
+.flow span b{font-size:18px}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="hubtitle">📒 2학년 수행평가 학습자료 모음</div>
+<div class="subjbar"><button data-subj="eng" class="on">🇺🇸 영어</button><button data-subj="soc">📜 한국사</button></div>
+<section id="sub-eng" class="subj show">
 <header>
   <h1>📝 핵심 문장 7개 외우기</h1>
   <p>2-1학기 수행평가 · 평가일 12/7(월)</p>
@@ -164,6 +233,401 @@ label{font-size:17px!important}
  </div></main>
 
 <p class="note">소리가 안 나오면 카톡 화면 오른쪽 위 ⋮ → "다른 브라우저로 열기"를 눌러 주세요.</p>
+</section>
+<section id="sub-soc" class="subj">
+<header><h1>📜 한국사 시험 대비</h1><p>정리문제 25 · 서술형 예상문제 28</p><div class="prog"><i id="spbar"></i></div><div class="progtxt" id="sptxt">맞힌 서술형 0 / 28</div></header>
+<nav class="snav" id="snav"><button data-s="sum" class="on">📚 핵심정리</button><button data-s="rv">📝 정리문제 25</button><button data-s="qa">✍️ 서술형 예상문제</button><button data-s="kw">🔑 키워드 카드</button><button data-s="mt">🔗 연결하기</button></nav>
+<div class="ufilter" id="ufilter"><button data-u="all" class="on">전체</button><button data-u="u1">🏯 통일 신라</button><button data-u="u2">🐯 발해</button><button data-u="u3">🔥 신라 말 동요</button><button data-u="u4">👑 조선 통치 체제</button></div>
+<div class="spane" id="sp-sum">
+<div class="card sumcard" data-u="u1"><div class="sumh">🏯 통일 신라 <small>교과서 16쪽</small></div><ul class="sum"><li><b>신문왕</b> — 김흠돌의 난을 계기로 귀족 세력을 대거 숙청</li><li><b>관료전 지급 · 녹읍 폐지</b> → 귀족의 경제적 기반 약화<br><small>관료전: 조세만 징수 / 녹읍: 조세 + 노동력 징발</small></li><li><b>국학 설립</b> → 왕권을 뒷받침할 인재 양성</li><li>중앙: 왕을 보좌하는 <b>집사부</b> 중심, 장관 <b>중시(시중)</b> 권한 강화</li><li><b>사정부</b> 등 감찰 제도 정비 → 관리 통제</li><li><b>6두품</b> — 학문 실력으로 왕의 정치적 조언자, 행정 실무</li><li>지방: <b>9주 5소경</b> — 9주 아래 군·현에 지방관 파견, 촌은 토착 세력인 <b>촌주</b>가 관리</li><li><b>5소경</b> — 수도 금성이 동남쪽에 치우친 점 보완, 지방 균형 발전</li><li>중앙군 <b>9서당</b> — 신라인 + 고구려계·백제계 포함 (유민 포용)</li></ul></div>
+<div class="card sumcard" data-u="u2"><div class="sumh">🐯 발해 <small>교과서 18쪽</small></div><ul class="sum"><li><b>대조영</b>(고구려 출신)이 고구려 유민 + 말갈인을 이끌고 <b>동모산</b>에서 건국 (698) → <b>남북국 시대</b></li><li><b>무왕</b> — 당과 대립, 영토 확장, 흑수 말갈 정벌, 당의 산둥반도 공격</li><li><b>문왕</b> — 당과 친선, 당의 문물 수용, 통치 체제 정비</li><li><b>선왕</b>(9세기 초) — 전성기, 말갈 복속·요동·연해주 진출, 고구려 옛 땅 대부분 차지 → <b>해동성국</b>(동쪽에서 문물이 융성한 나라)</li><li>10세기 초 지배층 내분 + <b>거란</b>의 침략으로 멸망 (926)</li><li>중앙: 당의 <b>3성 6부</b> 수용 + 명칭·운영은 <b>독자적</b></li><li><b>정당성</b>에 권력 집중, 장관 <b>대내상</b>이 국정 총괄 / 좌사정·우사정이 6부 관할</li><li>6부 이름(충·인·의·지·예·신)에 <b>유교 이념</b> 반영</li><li>중정대(감찰) · 문적원(문서) · 주자감(교육)</li><li>지방: <b>5경 15부 62주</b>, 말단 촌락은 <b>촌장</b>이 관리</li></ul></div>
+<div class="card sumcard" data-u="u3"><div class="sumh">🔥 신라 말 동요 <small>교과서 19쪽</small></div><ul class="sum"><li>8세기 후반부터 동요 — 무열왕계 권력 독점에 불만 품은 귀족의 반란, 9세기 전반까지 <b>왕위 쟁탈전</b></li><li>결과: 왕권 약화, 귀족 대표 <b>상대등</b> 위상 상승</li><li><b>김헌창의 난</b>(헌덕왕 14년) — 아버지 김주원이 왕이 못 된 것에 불만, 국호 '장안'</li><li>귀족의 농장·노비·사병 확대, 사치·향락 → 농민 가혹 수탈 → 전국에서 <b>농민 봉기</b></li><li><b>원종과 애노의 난</b>(진성 여왕, 889, 사벌주=상주) — 세금 독촉이 원인</li><li><b>호족</b> 등장 — 성주·장군 자칭, 행정권·군사권 장악, 독자 세력, <b>선종</b> 후원</li><li>불교: <b>교종</b>=교리 중시 / <b>선종</b>=참선 수행으로 깨달음</li><li><b>6두품</b> 학자 — 유교 사상으로 골품제 비판, 개혁 주장 → 거부되자 은거·반신라적 태도, 지방 호족과 연계</li><li><b>후삼국</b> — 견훤: 완산주 <b>후백제</b> / 궁예: 송악 <b>후고구려</b> / 신라</li></ul></div>
+<div class="card sumcard" data-u="u4"><div class="sumh">👑 조선 통치 체제 <small>교과서 34~35쪽</small></div><ul class="sum"><li><b>의정부</b> — 재상들이 합의해 국정 총괄, 중요 정책 결정</li><li><b>6조</b> — 정책 집행: 이조(문관 인사) 호조(재정·조세·호구) 예조(의례·교육·외교) 병조(국방·무관 인사) 형조(법률) 공조(토목)</li><li><b>3사</b> — 사헌부(관리 비리 감찰) · 사간원(간쟁) · 홍문관(학술·자문) → 언론 활동, 권력 독점·부정 방지</li><li><b>승정원</b>(왕의 비서 기구) · <b>의금부</b>(특별 사법 기구) → 왕권 유지</li><li>춘추관(역사 편찬) · 성균관(최고 교육 기관) · 한성부(한성 행정)</li><li>지방: <b>8도</b> — 아래 부·목·군·현, <b>모든 군현에 수령 파견</b></li><li><b>관찰사</b>가 도의 행정 총괄·수령 감독 / 수령은 행정·사법·군사권</li><li>향·부곡·소 소멸(일반 군현으로) · <b>향리</b>는 수령 보좌, 지위가 고려보다 낮아짐</li><li><b>유향소</b>(향청) — 지방 양반 자치 기구, 수령 보좌·향리 비리 감찰·풍속 교화</li><li>관리 선발: <b>과거</b>(문과·무과·잡과, 3년마다 식년시, 천인 제외 양인 응시) · <b>천거</b> · <b>음서</b>(고려보다 축소)</li><li><b>상피제</b> — 친인척은 같은 관서 근무 금지, 출신 지역 지방관 임명 금지 → 권력 집중·부정 방지</li></ul></div>
+</div>
+<div class="spane" id="sp-rv">
+<div class="card" style="background:#fffdf5"><div class="sumh" style="color:#333">📝 한국사 정리 문제 25 <small>시험 출제</small></div><p class="guide" style="margin:6px 0 0">시대 순서대로 정리했어요. <b>정답 가리기</b>를 켜고 떠올린 뒤, 정답 칸을 눌러 확인해요.</p><div class="row"><button class="btn b1" id="rvHide" onclick="toggleRvHide()">🙈 정답 가리기</button><button class="btn b2" onclick="rvShuffle()">🔀 섞어서 퀴즈</button></div></div>
+<div class="card"><div class="sumh" style="color:#6a1b9a">🧠 한눈에 외우기</div>
+<div class="memo"><div class="memoh">🪷 불교 수용 순서</div>
+<div class="flow"><span style="background:#e3f2fd">고구려<br><b>소수림왕</b></span>→<span style="background:#fce4ec">백제<br><b>침류왕</b></span>→<span style="background:#e8f5e9">신라<br><b>법흥왕</b></span></div></div>
+<div class="memo"><div class="memoh">📃 4대 사화 순서 "무·갑·기·을"</div>
+<div class="flow"><span style="background:#f3e5f5"><b>무오</b><br>연산군<br>조의제문</span>→<span style="background:#f3e5f5"><b>갑자</b><br>연산군</span>→<span style="background:#ede7f6"><b>기묘</b><br>중종<br>조광조</span>→<span style="background:#ede7f6"><b>을사</b><br>명종</span></div></div>
+<div class="memo"><div class="memoh">🏛️ 고려 왕 업적</div>
+<div class="flow"><span style="background:#e3f2fd">태조<br><b>훈요 10조</b></span><span style="background:#e3f2fd">광종<br><b>노비안검법<br>과거제</b></span><span style="background:#e3f2fd">공민왕<br><b>전민변정도감</b></span></div></div>
+<div class="memo"><div class="memoh">🛶 삼별초 이동 경로</div>
+<div class="flow"><span style="background:#e0f7fa">강화도</span>→<span style="background:#e0f7fa">진도</span>→<span style="background:#e0f7fa">제주도</span></div></div>
+</div>
+<div id="rvList">
+<div class="era" style="--ec:#8d6e63"><div class="erah">🪨 선사·초기 국가</div>
+<div class="rv" data-n="1"><div class="rvtop"><span class="rvn">1</span><span class="rvpg">10쪽</span><span class="rvemo">🪨</span></div>
+<div class="rvq">청동기 시대 권력을 상징하는 유물. 고창·화순·강화에 분포, 세계 문화유산</div>
+<div class="rva" onclick="this.classList.toggle('peek')">고인돌</div>
+<div class="rvtip">💡 &#x27;고·화·강&#x27; = 고창·화순·강화</div></div>
+<div class="rv" data-n="2"><div class="rvtop"><span class="rvn">2</span><span class="rvpg">11쪽</span><span class="rvemo">⛩️</span></div>
+<div class="rvq">삼한의 신성 지역. 천군이 제사를 지내고, 정치적 지배자(신지·읍차)의 힘이 미치지 못함</div>
+<div class="rva" onclick="this.classList.toggle('peek')">소도</div>
+<div class="rvtip">💡 제정 분리 사회 → 제사는 천군, 정치는 신지·읍차</div></div>
+<div class="rv" data-n="4"><div class="rvtop"><span class="rvn">4</span><span class="rvpg">11쪽</span><span class="rvemo">🐎</span></div>
+<div class="rvq">왕은 중앙, 마가·우가·저가·구가는 &#x27;사출도&#x27;를 다스린 나라</div>
+<div class="rva" onclick="this.classList.toggle('peek')">부여</div>
+<div class="rvtip">💡 마(말)·우(소)·저(돼지)·구(개) + 사출도 = 부여</div></div>
+</div>
+<div class="era" style="--ec:#2e7d32"><div class="erah">⚔️ 삼국 시대</div>
+<div class="rv" data-n="3"><div class="rvtop"><span class="rvn">3</span><span class="rvpg">13쪽</span><span class="rvemo">👑</span></div>
+<div class="rvq">진한의 사로국에서 출발, 박·석·김 3성이 &#x27;이사금&#x27;을 번갈아 선출</div>
+<div class="rva" onclick="this.classList.toggle('peek')">신라</div>
+<div class="rvtip">💡 사로국 → 신라 / 이사금 = 박·석·김</div></div>
+<div class="rv" data-n="5"><div class="rvtop"><span class="rvn">5</span><span class="rvpg">13쪽</span><span class="rvemo">🏆</span></div>
+<div class="rvq">김씨 왕위 계승권 확립, 왕 칭호를 &#x27;마립간&#x27;(대군장)으로 바꿈</div>
+<div class="rva" onclick="this.classList.toggle('peek')">내물왕</div>
+<div class="rvtip">💡 내물왕 = 김씨 세습 + 마립간</div></div>
+<div class="rv" data-n="6"><div class="rvtop"><span class="rvn">6</span><span class="rvpg">14쪽</span><span class="rvemo">🛡️</span></div>
+<div class="rvq">마한의 남은 세력 정복, 고구려 평양 공격 → 황해도 일대 차지</div>
+<div class="rva" onclick="this.classList.toggle('peek')">근초고왕</div>
+<div class="rvtip">💡 4세기 백제 전성기 = 근초고왕</div></div>
+<div class="rv" data-n="7"><div class="rvtop"><span class="rvn">7</span><span class="rvpg">14~15쪽</span><span class="rvemo">🪷</span></div>
+<div class="rvq">삼국의 불교 수용 왕</div>
+<div class="rva" onclick="this.classList.toggle('peek')">백제 침류왕 · 고구려 소수림왕 · 신라 법흥왕</div>
+<div class="rvtip">💡 실제 수용 순서: 고구려 소수림왕 → 백제 침류왕 → 신라 법흥왕(이차돈 순교)</div></div>
+</div>
+<div class="era" style="--ec:#c0392b"><div class="erah">🏯 남북국 시대</div>
+<div class="rv" data-n="8"><div class="rvtop"><span class="rvn">8</span><span class="rvpg">16쪽</span><span class="rvemo">⚖️</span></div>
+<div class="rvq">김흠돌의 난 → 귀족 숙청, 관료전 지급, 녹읍 폐지한 왕</div>
+<div class="rva" onclick="this.classList.toggle('peek')">신문왕</div>
+<div class="rvtip">💡 관료전 주고 녹읍 뺏기 = 신문왕</div></div>
+</div>
+<div class="era" style="--ec:#1565c0"><div class="erah">🏛️ 고려</div>
+<div class="rv" data-n="9"><div class="rvtop"><span class="rvn">9</span><span class="rvpg">21쪽</span><span class="rvemo">📜</span></div>
+<div class="rvq">고려 태조가 후대 왕들이 지켜야 할 방향 제시</div>
+<div class="rva" onclick="this.classList.toggle('peek')">훈요 10조</div>
+<div class="rvtip">💡 태조 왕건 → 훈요 10조</div></div>
+<div class="rv" data-n="10"><div class="rvtop"><span class="rvn">10</span><span class="rvpg">21쪽</span><span class="rvemo">🗝️</span></div>
+<div class="rvq">광종의 왕권 강화 정책 2가지</div>
+<div class="rva" onclick="this.classList.toggle('peek')">노비안검법 · 과거제</div>
+<div class="rvtip">💡 광종 = 노비 풀어 주고(노비안검법) 시험으로 뽑기(과거제)</div></div>
+<div class="rv" data-n="11"><div class="rvtop"><span class="rvn">11</span><span class="rvpg">24쪽</span><span class="rvemo">💥</span></div>
+<div class="rvq">문벌 귀족 사회의 모순을 드러낸 사건 2가지</div>
+<div class="rva" onclick="this.classList.toggle('peek')">이자겸의 난 · 묘청의 서경 천도 운동</div>
+<div class="rvtip">💡 &#x27;이자겸 → 묘청&#x27; 순서로 문벌 사회 흔들림</div></div>
+<div class="rv" data-n="12"><div class="rvtop"><span class="rvn">12</span><span class="rvpg">22쪽</span><span class="rvemo">🏢</span></div>
+<div class="rvq">고려만의 독자 기구: 국방 문제 담당 / 법률·제도 제정</div>
+<div class="rva" onclick="this.classList.toggle('peek')">도병마사 · 식목도감</div>
+<div class="rvtip">💡 병(兵)=국방 → 도병마사 / 식목=법·제도 → 식목도감</div></div>
+<div class="rv" data-n="13"><div class="rvtop"><span class="rvn">13</span><span class="rvpg">23쪽</span><span class="rvemo">🎫</span></div>
+<div class="rvq">공신·5품 이상 관리의 자손이 과거 없이 관직에 나가는 제도</div>
+<div class="rva" onclick="this.classList.toggle('peek')">음서</div>
+<div class="rvtip">💡 음서 = 아빠 찬스</div></div>
+<div class="rv" data-n="14"><div class="rvtop"><span class="rvn">14</span><span class="rvpg">25쪽</span><span class="rvemo">👰</span></div>
+<div class="rvq">예종·인종에게 딸을 시집보내 권력 장악</div>
+<div class="rva" onclick="this.classList.toggle('peek')">이자겸</div>
+<div class="rvtip">💡 왕의 외할아버지이자 장인 = 이자겸</div></div>
+<div class="rv" data-n="15"><div class="rvtop"><span class="rvn">15</span><span class="rvpg">28쪽</span><span class="rvemo">🛶</span></div>
+<div class="rvq">몽골과 강화·개경 환도에 반대, 강화도→진도→제주도로 옮기며 저항</div>
+<div class="rva" onclick="this.classList.toggle('peek')">삼별초</div>
+<div class="rvtip">💡 &#x27;강·진·제&#x27; 섬 따라 이동 = 삼별초</div></div>
+<div class="rv" data-n="16"><div class="rvtop"><span class="rvn">16</span><span class="rvpg">30쪽</span><span class="rvemo">🔄</span></div>
+<div class="rvq">공민왕이 신돈을 등용해 설치, 빼앗긴 토지 돌려주고 억울한 노비를 양인으로</div>
+<div class="rva" onclick="this.classList.toggle('peek')">전민변정도감</div>
+<div class="rvtip">💡 전(田)=토지 + 민(民)=백성 바로잡기</div></div>
+<div class="rv" data-n="17"><div class="rvtop"><span class="rvn">17</span><span class="rvpg">29쪽</span><span class="rvemo">🗾</span></div>
+<div class="rvq">몽골이 일본 정벌 위해 설치, 실패 후에도 고려 내정 간섭</div>
+<div class="rva" onclick="this.classList.toggle('peek')">정동행성</div>
+<div class="rvtip">💡 정동 = 동쪽(일본) 정벌</div></div>
+</div>
+<div class="era" style="--ec:#6a1b9a"><div class="erah">👑 조선</div>
+<div class="rv" data-n="18"><div class="rvtop"><span class="rvn">18</span><span class="rvpg">36쪽</span><span class="rvemo">📃</span></div>
+<div class="rvq">연산군과 훈구파가 김종직의 &#x27;조의제문&#x27;을 빌미로 사림을 몰아낸 사건</div>
+<div class="rva" onclick="this.classList.toggle('peek')">무오사화</div>
+<div class="rvtip">💡 조의제문 = 무오사화 (첫 번째 사화)</div></div>
+<div class="rv" data-n="19"><div class="rvtop"><span class="rvn">19</span><span class="rvpg">37쪽</span><span class="rvemo">🍂</span></div>
+<div class="rvq">중종 때 조광조의 개혁(현량과·공훈 삭제)에 공신이 반발, 사림 희생</div>
+<div class="rva" onclick="this.classList.toggle('peek')">기묘사화</div>
+<div class="rvtip">💡 조광조 = 기묘사화</div></div>
+<div class="rv" data-n="20"><div class="rvtop"><span class="rvn">20</span><span class="rvpg">37쪽</span><span class="rvemo">🧑‍🏫</span></div>
+<div class="rvq">중종 때 현량과 실시, 경연·언론 활성화, 훈구 공훈 삭제한 인물</div>
+<div class="rva" onclick="this.classList.toggle('peek')">조광조</div>
+<div class="rvtip">💡 현량과 = 시험 대신 추천으로 인재 등용</div></div>
+<div class="rv" data-n="21"><div class="rvtop"><span class="rvn">21</span><span class="rvpg">35쪽</span><span class="rvemo">🏘️</span></div>
+<div class="rvq">지방 사족의 여론을 모아 수령 보좌·견제, 향리 감시, 풍속 교화</div>
+<div class="rva" onclick="this.classList.toggle('peek')">유향소</div>
+<div class="rvtip">💡 유향소 = 향청, 지방 양반 자치 기구</div></div>
+<div class="rv" data-n="22"><div class="rvtop"><span class="rvn">22</span><span class="rvpg">42쪽</span><span class="rvemo">🪖</span></div>
+<div class="rvq">조선 후기 중앙군 / 지방군 체제</div>
+<div class="rva" onclick="this.classList.toggle('peek')">중앙 5군영 · 지방 속오군</div>
+<div class="rvtip">💡 중앙은 5개 군영, 지방은 속오군</div></div>
+<div class="rv" data-n="23"><div class="rvtop"><span class="rvn">23</span><span class="rvpg">42쪽</span><span class="rvemo">🛡️</span></div>
+<div class="rvq">왜란 이후 국정 전반을 총괄하며 위상이 높아진 기구</div>
+<div class="rva" onclick="this.classList.toggle('peek')">비변사</div>
+<div class="rvtip">💡 원래 국방 회의 → 왜란 후 최고 기구</div></div>
+<div class="rv" data-n="24"><div class="rvtop"><span class="rvn">24</span><span class="rvpg">37쪽</span><span class="rvemo">📚</span></div>
+<div class="rvq">사화로 피해를 입었지만 서원·향약을 기반으로 향촌에서 세력 확대</div>
+<div class="rva" onclick="this.classList.toggle('peek')">사림</div>
+<div class="rvtip">💡 서원 + 향약 = 사림의 힘</div></div>
+<div class="rv" data-n="25"><div class="rvtop"><span class="rvn">25</span><span class="rvpg">45쪽</span><span class="rvemo">🏹</span></div>
+<div class="rvq">정조가 왕권을 뒷받침하려고 설치한 친위 부대</div>
+<div class="rva" onclick="this.classList.toggle('peek')">장용영</div>
+<div class="rvtip">💡 정조 = 장용영 (+규장각)</div></div>
+</div>
+</div></div>
+<div class="spane" id="sp-qa">
+<p class="guide">✍️ 답을 직접 써 보고 <b>채점</b>을 누르면 핵심어가 들어갔는지 확인해 줘요. 핵심어가 모두 들어가야 서술형 만점!</p>
+<div class="card qcard" data-u="u1" data-i="0">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">1</span>신문왕이 왕권을 강화하기 위해 실시한 정책을 <b>세 가지</b> 서술하시오.</div>
+<textarea class="qa-in" id="qa0" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(0)">채점</button><button class="btn b2" onclick="clearQ(0)">지우기</button></div>
+<div class="kwres" id="kr0"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">김흠돌의 난을 계기로 귀족 세력을 대거 숙청하였다. 관료전을 지급하고 녹읍을 폐지하여 귀족의 경제적 기반을 약화시켰다. 국학을 설립하여 왕권을 뒷받침할 인재를 양성하였다.</div><div class="kwline">🔑 핵심어: 김흠돌 · 숙청 · 관료전 · 녹읍 · 국학</div></details>
+</div>
+<div class="card qcard" data-u="u1" data-i="1">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">2</span>관료전과 녹읍의 차이점을 쓰고, 녹읍 폐지가 왕권 강화에 도움이 된 이유를 서술하시오.</div>
+<textarea class="qa-in" id="qa1" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(1)">채점</button><button class="btn b2" onclick="clearQ(1)">지우기</button></div>
+<div class="kwres" id="kr1"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">관료전은 조세 징수만 가능하였고, 녹읍은 조세 징수 외에 노동력 징발도 가능하였다. 녹읍을 폐지하여 귀족이 농민을 지배하던 경제적 기반이 약화되었기 때문에 왕권이 강화되었다.</div><div class="kwline">🔑 핵심어: 조세 · 노동력 · 경제적 기반 · 약화</div></details>
+</div>
+<div class="card qcard" data-u="u1" data-i="2">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">3</span>통일 이후 신라 중앙 정치의 운영 방식과 감찰 제도의 정비에 대해 서술하시오.</div>
+<textarea class="qa-in" id="qa2" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(2)">채점</button><button class="btn b2" onclick="clearQ(2)">지우기</button></div>
+<div class="kwres" id="kr2"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">기밀 사무를 관장하며 왕을 보좌하는 집사부를 중심으로 운영하고, 그 장관인 중시(시중)의 권한을 강화하였다. 또 사정부 등 감찰 제도를 정비하여 관리에 대한 통제를 강화하였다.</div><div class="kwline">🔑 핵심어: 집사부 · 중시 · 사정부 · 감찰</div></details>
+</div>
+<div class="card qcard" data-u="u1" data-i="3">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">4</span>통일 신라의 지방 행정 조직인 9주 5소경 체제를 설명하고, 5소경을 둔 목적을 서술하시오.</div>
+<textarea class="qa-in" id="qa3" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(3)">채점</button><button class="btn b2" onclick="clearQ(3)">지우기</button></div>
+<div class="kwres" id="kr3"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">전국을 9주로 나누고 주 아래에는 군과 현을 두어 지방관을 파견하였으며, 말단의 촌은 토착 세력인 촌주가 관리하게 하였다. 5소경은 수도 금성이 동남쪽에 치우친 점을 보완하고 각 지방의 균형 있는 발전을 꾀하기 위해 두었다.</div><div class="kwline">🔑 핵심어: 9주 · 지방관 · 촌주 · 금성 · 치우친 · 균형</div></details>
+</div>
+<div class="card qcard" data-u="u1" data-i="4">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">5</span>통일 신라의 중앙군인 9서당 구성의 특징과 그 의미를 서술하시오.</div>
+<textarea class="qa-in" id="qa4" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(4)">채점</button><button class="btn b2" onclick="clearQ(4)">지우기</button></div>
+<div class="kwres" id="kr4"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">9서당에는 신라인뿐만 아니라 고구려계와 백제계 사람들도 포함하였다. 이를 통해 고구려와 백제 유민을 포용하고 통합하려 하였다.</div><div class="kwline">🔑 핵심어: 신라인 · 고구려 · 백제 · 포용</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="5">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">6</span>발해의 건국 과정과, 이로써 전개된 시대의 이름을 서술하시오.</div>
+<textarea class="qa-in" id="qa5" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(5)">채점</button><button class="btn b2" onclick="clearQ(5)">지우기</button></div>
+<div class="kwres" id="kr5"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">고구려 출신 대조영이 당이 거란의 반란으로 혼란해진 틈을 타 고구려 유민과 말갈인을 이끌고 동모산에서 발해를 건국하였다(698). 이로써 북쪽의 발해와 남쪽의 신라가 공존하는 남북국 시대가 전개되었다.</div><div class="kwline">🔑 핵심어: 대조영 · 고구려 유민 · 말갈 · 동모산 · 남북국</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="6">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">7</span>발해 무왕과 문왕의 대외 정책을 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa6" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(6)">채점</button><button class="btn b2" onclick="clearQ(6)">지우기</button></div>
+<div class="kwres" id="kr6"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">무왕은 당과 대립하며 적극적으로 영토를 확장하였고, 흑수 말갈 정벌 과정에서 당과 갈등을 빚자 당의 산둥반도를 공격하였다. 문왕은 당과 친선 관계를 맺고 당의 문물을 수용하여 통치 체제를 정비하였다.</div><div class="kwline">🔑 핵심어: 대립 · 영토 · 산둥반도 · 친선 · 문물</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="7">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">8</span>발해가 '해동성국'이라고 불리게 된 배경과 그 뜻을 서술하시오.</div>
+<textarea class="qa-in" id="qa7" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(7)">채점</button><button class="btn b2" onclick="clearQ(7)">지우기</button></div>
+<div class="kwres" id="kr7"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">9세기 초 선왕 때 국력이 크게 성장하여 말갈 세력을 대부분 복속시키고 요동과 연해주까지 진출하는 등 고구려 옛 땅을 대부분 차지하였다. 이에 주변국은 발해를 &#x27;동쪽에서 문물이 융성한 나라&#x27;라는 뜻의 해동성국이라고 불렀다.</div><div class="kwline">🔑 핵심어: 선왕 · 말갈 · 고구려 옛 땅 · 동쪽 · 융성</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="8">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">9</span>발해 중앙 정치 기구의 특징을 당의 제도와 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa8" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(8)">채점</button><button class="btn b2" onclick="clearQ(8)">지우기</button></div>
+<div class="kwres" id="kr8"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">발해는 당의 3성 6부를 수용하였으나 그 명칭과 운영 방식에서는 독자성을 보였다. 정당성에 권력이 집중되어 그 장관인 대내상이 국정을 총괄하였고, 정당성 아래 좌사정·우사정이 6부를 나누어 관할하였으며, 6부의 명칭에는 유교 이념이 반영되었다.</div><div class="kwline">🔑 핵심어: 3성 6부 · 독자 · 정당성 · 대내상 · 유교</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="9">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">10</span>발해의 지방 행정 조직을 서술하시오.</div>
+<textarea class="qa-in" id="qa9" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(9)">채점</button><button class="btn b2" onclick="clearQ(9)">지우기</button></div>
+<div class="kwres" id="kr9"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">5경 15부 62주 체제로 정비하였다. 전략적 요충지에는 5경을 설치하고, 지방 행정의 중심지나 교통의 요지에는 15부와 62주를 두어 지방관을 파견하였다. 지방의 말단 촌락은 촌장이 관리하게 하였다.</div><div class="kwline">🔑 핵심어: 5경 · 15부 · 62주 · 지방관 · 촌장</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="10">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">11</span>발해가 멸망한 원인과 시기를 서술하시오.</div>
+<textarea class="qa-in" id="qa10" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(10)">채점</button><button class="btn b2" onclick="clearQ(10)">지우기</button></div>
+<div class="kwres" id="kr10"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">10세기 초 발해는 지배층의 내분으로 국력이 약화된 가운데 거란의 침략을 받아 멸망하였다(926).</div><div class="kwline">🔑 핵심어: 내분 · 거란 · 926</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="11">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">12</span>8세기 후반 이후 신라의 왕권이 약화된 과정을 서술하시오.</div>
+<textarea class="qa-in" id="qa11" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(11)">채점</button><button class="btn b2" onclick="clearQ(11)">지우기</button></div>
+<div class="kwres" id="kr11"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">무열왕계의 권력 독점에 불만을 품은 귀족이 대대적으로 반란을 일으켰고, 9세기 전반까지 왕위 쟁탈전이 치열하게 전개되었다. 그 결과 왕권은 점차 약화되었고 귀족 세력을 대표하는 상대등의 위상이 높아졌다.</div><div class="kwline">🔑 핵심어: 무열왕 · 반란 · 왕위 쟁탈 · 상대등</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="12">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">13</span>〈자료〉 원종과 애노의 난(889)이 일어난 원인을 본문에서 찾아 서술하시오.</div>
+<textarea class="qa-in" id="qa12" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(12)">채점</button><button class="btn b2" onclick="clearQ(12)">지우기</button></div>
+<div class="kwres" id="kr12"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">귀족들이 농장과 노비, 사병을 늘려 세력을 확대하고 사치와 향락을 일삼으며 농민을 가혹하게 수탈하였다. 진성 여왕 때 나라 재정이 궁핍해져 왕이 사신을 보내 세금을 독촉하자, 이를 견디지 못한 농민들이 사벌주에서 봉기하였다.</div><div class="kwline">🔑 핵심어: 수탈 · 재정 · 세금 · 독촉 · 농민</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="13">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">14</span>신라 말 호족이 등장한 배경과 호족의 특징을 서술하시오.</div>
+<textarea class="qa-in" id="qa13" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(13)">채점</button><button class="btn b2" onclick="clearQ(13)">지우기</button></div>
+<div class="kwres" id="kr13"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">농민 봉기가 확산되고 중앙 정부의 지방 통제력이 약화되자 지방에서 호족이 등장하였다. 호족은 스스로 성주나 장군이라 칭하며 지방의 행정권과 군사권을 장악하고 독자적인 세력을 형성하였으며, 선종을 후원하였다.</div><div class="kwline">🔑 핵심어: 통제력 · 성주 · 장군 · 행정권 · 군사권 · 선종</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="14">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">15</span>교종과 선종의 차이를 쓰고, 신라 말 선종을 후원한 세력을 쓰시오.</div>
+<textarea class="qa-in" id="qa14" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(14)">채점</button><button class="btn b2" onclick="clearQ(14)">지우기</button></div>
+<div class="kwres" id="kr14"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">교종은 경전의 교리를 중시하였고, 선종은 교리보다는 참선 수행을 통한 깨달음을 중시하였다. 신라 말 지방의 호족이 선종을 후원하며 사찰 건립을 도왔다.</div><div class="kwline">🔑 핵심어: 교리 · 참선 · 깨달음 · 호족</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="15">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">16</span>신라 말 6두품 출신 학자들의 동향을 서술하시오.</div>
+<textarea class="qa-in" id="qa15" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(15)">채점</button><button class="btn b2" onclick="clearQ(15)">지우기</button></div>
+<div class="kwres" id="kr15"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">당에 유학하였던 일부 6두품 출신 학자들은 유교 사상을 바탕으로 골품제 사회의 문제점을 비판하며 개혁을 주장하였다. 그러나 의견이 받아들여지지 않자 은거하거나 반신라적 태도를 보이며 지방 호족과 연계하기도 하였다.</div><div class="kwline">🔑 핵심어: 유교 · 골품제 · 개혁 · 은거 · 호족</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="16">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">17</span>후삼국의 성립 과정을 서술하시오.</div>
+<textarea class="qa-in" id="qa16" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(16)">채점</button><button class="btn b2" onclick="clearQ(16)">지우기</button></div>
+<div class="kwres" id="kr16"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">견훤이 완산주에서 후백제를 세우고, 궁예가 송악에서 후고구려를 건국하면서 신라는 후백제·후고구려·신라의 후삼국으로 분열하였다.</div><div class="kwline">🔑 핵심어: 견훤 · 완산주 · 후백제 · 궁예 · 송악 · 후고구려</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="17">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">18</span>〈사료〉 헌덕왕 14년 웅천주 도독 김헌창이 반란을 일으킨 이유와 그 반란이 보여 주는 신라 말의 모습을 서술하시오.</div>
+<textarea class="qa-in" id="qa17" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(17)">채점</button><button class="btn b2" onclick="clearQ(17)">지우기</button></div>
+<div class="kwres" id="kr17"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">김헌창은 아버지 김주원이 왕이 되지 못한 것에 불만을 품고 반란을 일으켰다. 이는 신라 말 귀족들 사이의 왕위 쟁탈전이 치열하였음을 보여 준다.</div><div class="kwline">🔑 핵심어: 김주원 · 왕 · 불만 · 왕위 쟁탈</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="18">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">19</span>조선 중앙 정치에서 의정부와 6조의 역할을 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa18" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(18)">채점</button><button class="btn b2" onclick="clearQ(18)">지우기</button></div>
+<div class="kwres" id="kr18"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">의정부는 최고 기구로 재상들의 합의를 통해 국정을 총괄하고 중요한 정책을 결정하였다. 6조는 의정부에서 결정된 정책을 집행하는 실무를 담당하였다.</div><div class="kwline">🔑 핵심어: 의정부 · 재상 · 합의 · 총괄 · 6조 · 집행</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="19">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">20</span>조선 6조의 이름과 각각 담당한 일을 쓰시오.</div>
+<textarea class="qa-in" id="qa19" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(19)">채점</button><button class="btn b2" onclick="clearQ(19)">지우기</button></div>
+<div class="kwres" id="kr19"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">이조는 문관 인사, 호조는 재정·조세·호구, 예조는 의례·교육·외교, 병조는 국방·무관 인사, 형조는 법률, 공조는 토목을 담당하였다.</div><div class="kwline">🔑 핵심어: 이조 · 호조 · 예조 · 병조 · 형조 · 공조</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="20">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">21</span>조선의 3사를 구성하는 기구와 그 역할, 설치 의미를 서술하시오.</div>
+<textarea class="qa-in" id="qa20" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(20)">채점</button><button class="btn b2" onclick="clearQ(20)">지우기</button></div>
+<div class="kwres" id="kr20"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">3사는 관리의 비리를 감찰하는 사헌부, 국왕에게 간쟁하며 정책을 비판하는 사간원, 학술과 자문을 맡은 홍문관으로 이루어졌다. 3사는 언론 활동을 통해 권력의 독점과 부정을 막아 왕권과 신권의 조화를 이루는 역할을 하였다.</div><div class="kwline">🔑 핵심어: 사헌부 · 사간원 · 홍문관 · 언론 · 독점</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="21">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">22</span>승정원과 의금부의 역할을 쓰고, 두 기구의 공통된 기능을 서술하시오.</div>
+<textarea class="qa-in" id="qa21" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(21)">채점</button><button class="btn b2" onclick="clearQ(21)">지우기</button></div>
+<div class="kwres" id="kr21"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">승정원은 왕의 비서 기구로 왕명을 출납하였고, 의금부는 국왕 직속의 특별 사법 기구였다. 두 기구는 모두 왕권을 유지·강화하는 역할을 하였다.</div><div class="kwline">🔑 핵심어: 승정원 · 비서 · 의금부 · 사법 · 왕권</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="22">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">23</span>조선 지방 행정 조직의 특징을 고려와 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa22" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(22)">채점</button><button class="btn b2" onclick="clearQ(22)">지우기</button></div>
+<div class="kwres" id="kr22"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">전국을 8도로 나누고 그 아래 부·목·군·현을 두어 모든 군현에 수령을 파견하였다. 고려의 특수 행정 구역이던 향·부곡·소는 일반 군현으로 바뀌었고, 향리는 수령을 보좌하는 역할로 지위가 고려에 비해 낮아졌다.</div><div class="kwline">🔑 핵심어: 8도 · 모든 군현 · 수령 · 향·부곡·소 · 향리</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="23">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">24</span>관찰사와 수령의 역할을 각각 서술하시오.</div>
+<textarea class="qa-in" id="qa23" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(23)">채점</button><button class="btn b2" onclick="clearQ(23)">지우기</button></div>
+<div class="kwres" id="kr23"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">관찰사는 각 도에 파견되어 도의 행정을 총괄하고 수령을 감독하였다. 수령은 군현에 파견되어 행정·사법·군사권을 행사하였다.</div><div class="kwline">🔑 핵심어: 관찰사 · 감독 · 수령 · 사법 · 군사</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="24">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">25</span>유향소의 구성과 기능을 서술하시오.</div>
+<textarea class="qa-in" id="qa24" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(24)">채점</button><button class="btn b2" onclick="clearQ(24)">지우기</button></div>
+<div class="kwres" id="kr24"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">유향소(향청)는 지방 양반들로 구성된 자치 기구로, 수령을 보좌하고 향리의 비리를 감찰하며 풍속을 교화하는 등의 기능을 담당하여 지방 통치의 효율성을 높였다.</div><div class="kwline">🔑 핵심어: 양반 · 자치 · 수령 · 향리 · 풍속</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="25">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">26</span>조선의 관리 선발 제도 세 가지를 쓰고, 음서의 특징을 고려와 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa25" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(25)">채점</button><button class="btn b2" onclick="clearQ(25)">지우기</button></div>
+<div class="kwres" id="kr25"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">조선은 과거, 천거, 음서를 통해 관리를 선발하였다. 음서는 고려에 비해 그 혜택을 받는 대상이 크게 줄었고, 음서 출신은 고위 관리로 승진하기 어려웠다. 이는 조선이 개인의 능력을 더 중시하였음을 의미한다.</div><div class="kwline">🔑 핵심어: 과거 · 천거 · 음서 · 줄 · 승진 · 능력</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="26">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">27</span>조선 과거 시험의 종류와 응시 자격, 실제 응시자의 모습을 서술하시오.</div>
+<textarea class="qa-in" id="qa26" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(26)">채점</button><button class="btn b2" onclick="clearQ(26)">지우기</button></div>
+<div class="kwres" id="kr26"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">과거는 문과·무과·잡과로 나뉘었고 3년마다 정기 시험인 식년시가 실시되었다. 천인을 제외한 양인 이상이면 응시할 수 있었지만, 과거를 준비하는 데 많은 시간과 비용이 들었기 때문에 응시자의 대부분은 양반층이었다.</div><div class="kwline">🔑 핵심어: 문과 · 무과 · 잡과 · 천인 · 양인 · 양반</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="27">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">28</span>상피제의 내용과 실시 목적을 서술하시오.</div>
+<textarea class="qa-in" id="qa27" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(27)">채점</button><button class="btn b2" onclick="clearQ(27)">지우기</button></div>
+<div class="kwres" id="kr27"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">상피제는 가족이나 가까운 친인척과 같은 관서에 근무하지 않도록 하거나 출신 지역의 지방관으로 임명하지 않는 제도이다. 인사의 공정성을 확보하고 권력의 집중과 부정을 방지하기 위해 실시하였다.</div><div class="kwline">🔑 핵심어: 친인척 · 관서 · 출신 지역 · 공정 · 부정</div></details>
+</div>
+</div>
+<div class="spane" id="sp-kw">
+<p class="guide">문제를 보고 핵심어를 먼저 떠올린 뒤 카드를 눌러 확인해요.</p>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">1</span>신문왕이 왕권을 강화하기 위해 실시한 정책을 <b>세 가지</b> 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">김흠돌</span><span class="chip">숙청</span><span class="chip">관료전</span><span class="chip">녹읍</span><span class="chip">국학</span></div></div>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">2</span>관료전과 녹읍의 차이점을 쓰고, 녹읍 폐지가 왕권 강화에 도움이 된 이유를 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">조세</span><span class="chip">노동력</span><span class="chip">경제적 기반</span><span class="chip">약화</span></div></div>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">3</span>통일 이후 신라 중앙 정치의 운영 방식과 감찰 제도의 정비에 대해 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">집사부</span><span class="chip">중시</span><span class="chip">사정부</span><span class="chip">감찰</span></div></div>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">4</span>통일 신라의 지방 행정 조직인 9주 5소경 체제를 설명하고, 5소경을 둔 목적을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">9주</span><span class="chip">지방관</span><span class="chip">촌주</span><span class="chip">금성</span><span class="chip">치우친</span><span class="chip">균형</span></div></div>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">5</span>통일 신라의 중앙군인 9서당 구성의 특징과 그 의미를 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">신라인</span><span class="chip">고구려</span><span class="chip">백제</span><span class="chip">포용</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">6</span>발해의 건국 과정과, 이로써 전개된 시대의 이름을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">대조영</span><span class="chip">고구려 유민</span><span class="chip">말갈</span><span class="chip">동모산</span><span class="chip">남북국</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">7</span>발해 무왕과 문왕의 대외 정책을 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">대립</span><span class="chip">영토</span><span class="chip">산둥반도</span><span class="chip">친선</span><span class="chip">문물</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">8</span>발해가 '해동성국'이라고 불리게 된 배경과 그 뜻을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">선왕</span><span class="chip">말갈</span><span class="chip">고구려 옛 땅</span><span class="chip">동쪽</span><span class="chip">융성</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">9</span>발해 중앙 정치 기구의 특징을 당의 제도와 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">3성 6부</span><span class="chip">독자</span><span class="chip">정당성</span><span class="chip">대내상</span><span class="chip">유교</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">10</span>발해의 지방 행정 조직을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">5경</span><span class="chip">15부</span><span class="chip">62주</span><span class="chip">지방관</span><span class="chip">촌장</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">11</span>발해가 멸망한 원인과 시기를 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">내분</span><span class="chip">거란</span><span class="chip">926</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">12</span>8세기 후반 이후 신라의 왕권이 약화된 과정을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">무열왕</span><span class="chip">반란</span><span class="chip">왕위 쟁탈</span><span class="chip">상대등</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">13</span>〈자료〉 원종과 애노의 난(889)이 일어난 원인을 본문에서 찾아 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">수탈</span><span class="chip">재정</span><span class="chip">세금</span><span class="chip">독촉</span><span class="chip">농민</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">14</span>신라 말 호족이 등장한 배경과 호족의 특징을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">통제력</span><span class="chip">성주</span><span class="chip">장군</span><span class="chip">행정권</span><span class="chip">군사권</span><span class="chip">선종</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">15</span>교종과 선종의 차이를 쓰고, 신라 말 선종을 후원한 세력을 쓰시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">교리</span><span class="chip">참선</span><span class="chip">깨달음</span><span class="chip">호족</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">16</span>신라 말 6두품 출신 학자들의 동향을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">유교</span><span class="chip">골품제</span><span class="chip">개혁</span><span class="chip">은거</span><span class="chip">호족</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">17</span>후삼국의 성립 과정을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">견훤</span><span class="chip">완산주</span><span class="chip">후백제</span><span class="chip">궁예</span><span class="chip">송악</span><span class="chip">후고구려</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">18</span>〈사료〉 헌덕왕 14년 웅천주 도독 김헌창이 반란을 일으킨 이유와 그 반란이 보여 주는 신라 말의 모습을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">김주원</span><span class="chip">왕</span><span class="chip">불만</span><span class="chip">왕위 쟁탈</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">19</span>조선 중앙 정치에서 의정부와 6조의 역할을 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">의정부</span><span class="chip">재상</span><span class="chip">합의</span><span class="chip">총괄</span><span class="chip">6조</span><span class="chip">집행</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">20</span>조선 6조의 이름과 각각 담당한 일을 쓰시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">이조</span><span class="chip">호조</span><span class="chip">예조</span><span class="chip">병조</span><span class="chip">형조</span><span class="chip">공조</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">21</span>조선의 3사를 구성하는 기구와 그 역할, 설치 의미를 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">사헌부</span><span class="chip">사간원</span><span class="chip">홍문관</span><span class="chip">언론</span><span class="chip">독점</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">22</span>승정원과 의금부의 역할을 쓰고, 두 기구의 공통된 기능을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">승정원</span><span class="chip">비서</span><span class="chip">의금부</span><span class="chip">사법</span><span class="chip">왕권</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">23</span>조선 지방 행정 조직의 특징을 고려와 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">8도</span><span class="chip">모든 군현</span><span class="chip">수령</span><span class="chip">향·부곡·소</span><span class="chip">향리</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">24</span>관찰사와 수령의 역할을 각각 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">관찰사</span><span class="chip">감독</span><span class="chip">수령</span><span class="chip">사법</span><span class="chip">군사</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">25</span>유향소의 구성과 기능을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">양반</span><span class="chip">자치</span><span class="chip">수령</span><span class="chip">향리</span><span class="chip">풍속</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">26</span>조선의 관리 선발 제도 세 가지를 쓰고, 음서의 특징을 고려와 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">과거</span><span class="chip">천거</span><span class="chip">음서</span><span class="chip">줄</span><span class="chip">승진</span><span class="chip">능력</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">27</span>조선 과거 시험의 종류와 응시 자격, 실제 응시자의 모습을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">문과</span><span class="chip">무과</span><span class="chip">잡과</span><span class="chip">천인</span><span class="chip">양인</span><span class="chip">양반</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">28</span>상피제의 내용과 실시 목적을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">친인척</span><span class="chip">관서</span><span class="chip">출신 지역</span><span class="chip">공정</span><span class="chip">부정</span></div></div>
+</div>
+<div class="spane" id="sp-mt"><div class="card"><div class="sumh">스스로 확인하기 · 왕과 업적 연결</div><p class="guide">왕을 누르고, 알맞은 설명을 누르세요.</p><div class="mt"><div id="mtL"></div><div id="mtR"></div></div><div class="fb" id="mtfb"></div><div class="row"><button class="btn b2" onclick="initMatch()">↺ 다시</button></div></div><div class="card"><details><summary>정답 보기</summary><div class="ans"><b>선왕</b> — ㉡ 발해의 영토를 크게 넓혀 고구려 옛 땅을 대부분 차지하였다.<br><b>신문왕</b> — ㉢ 김흠돌의 난을 계기로 귀족을 숙청하고 통치 체제를 정비하였다.<br><b>장수왕</b> — ㉣ 남쪽으로 영역을 확장하며 평양으로 천도하고 한강 유역을 차지하였다.<br><b>진흥왕</b> — ㉠ 한강 유역을 장악하고, 대가야를 정복하였다.</div></details></div></div>
+</section>
 </div>
 
 <script>
@@ -355,6 +819,73 @@ function startRec(){if(rec){rec.abort();rec=null}
 
 function render(){({study,listen,flash,order,blank,write,speak})[mode]()}
 try{updProg();render();}catch(e){console.log(e)}
+
+/* ===== 과목 전환 + 한국사 ===== */
+(function(){
+document.documentElement.classList.add('js');
+const SQ=["신문왕이 왕권을 강화하기 위해 실시한 정책을 <b>세 가지</b> 서술하시오.", "관료전과 녹읍의 차이점을 쓰고, 녹읍 폐지가 왕권 강화에 도움이 된 이유를 서술하시오.", "통일 이후 신라 중앙 정치의 운영 방식과 감찰 제도의 정비에 대해 서술하시오.", "통일 신라의 지방 행정 조직인 9주 5소경 체제를 설명하고, 5소경을 둔 목적을 서술하시오.", "통일 신라의 중앙군인 9서당 구성의 특징과 그 의미를 서술하시오.", "발해의 건국 과정과, 이로써 전개된 시대의 이름을 서술하시오.", "발해 무왕과 문왕의 대외 정책을 비교하여 서술하시오.", "발해가 '해동성국'이라고 불리게 된 배경과 그 뜻을 서술하시오.", "발해 중앙 정치 기구의 특징을 당의 제도와 비교하여 서술하시오.", "발해의 지방 행정 조직을 서술하시오.", "발해가 멸망한 원인과 시기를 서술하시오.", "8세기 후반 이후 신라의 왕권이 약화된 과정을 서술하시오.", "〈자료〉 원종과 애노의 난(889)이 일어난 원인을 본문에서 찾아 서술하시오.", "신라 말 호족이 등장한 배경과 호족의 특징을 서술하시오.", "교종과 선종의 차이를 쓰고, 신라 말 선종을 후원한 세력을 쓰시오.", "신라 말 6두품 출신 학자들의 동향을 서술하시오.", "후삼국의 성립 과정을 서술하시오.", "〈사료〉 헌덕왕 14년 웅천주 도독 김헌창이 반란을 일으킨 이유와 그 반란이 보여 주는 신라 말의 모습을 서술하시오.", "조선 중앙 정치에서 의정부와 6조의 역할을 비교하여 서술하시오.", "조선 6조의 이름과 각각 담당한 일을 쓰시오.", "조선의 3사를 구성하는 기구와 그 역할, 설치 의미를 서술하시오.", "승정원과 의금부의 역할을 쓰고, 두 기구의 공통된 기능을 서술하시오.", "조선 지방 행정 조직의 특징을 고려와 비교하여 서술하시오.", "관찰사와 수령의 역할을 각각 서술하시오.", "유향소의 구성과 기능을 서술하시오.", "조선의 관리 선발 제도 세 가지를 쓰고, 음서의 특징을 고려와 비교하여 서술하시오.", "조선 과거 시험의 종류와 응시 자격, 실제 응시자의 모습을 서술하시오.", "상피제의 내용과 실시 목적을 서술하시오."], SKW=[["김흠돌", "숙청", "관료전", "녹읍", "국학"], ["조세", "노동력", "경제적 기반|경제 기반", "약화"], ["집사부", "중시|시중", "사정부", "감찰"], ["9주", "지방관", "촌주", "금성", "치우친|치우침", "균형"], ["신라인", "고구려", "백제", "포용|통합"], ["대조영", "고구려 유민|고구려유민", "말갈", "동모산", "남북국"], ["대립", "영토", "산둥반도", "친선", "문물"], ["선왕", "말갈", "고구려 옛 땅|고구려 옛땅", "동쪽", "융성"], ["3성 6부|3성6부", "독자", "정당성", "대내상", "유교"], ["5경", "15부", "62주", "지방관", "촌장"], ["내분", "거란", "926"], ["무열왕", "반란", "왕위 쟁탈|왕위쟁탈", "상대등"], ["수탈", "재정", "세금", "독촉|공물", "농민"], ["통제력", "성주", "장군", "행정권", "군사권", "선종"], ["교리", "참선", "깨달음", "호족"], ["유교", "골품제", "개혁", "은거|반신라", "호족"], ["견훤", "완산주", "후백제", "궁예", "송악", "후고구려"], ["김주원", "왕", "불만", "왕위 쟁탈|왕위쟁탈"], ["의정부", "재상", "합의", "총괄", "6조", "집행"], ["이조", "호조", "예조", "병조", "형조", "공조"], ["사헌부", "사간원", "홍문관", "언론", "독점|부정"], ["승정원", "비서", "의금부", "사법", "왕권"], ["8도", "모든 군현|모든군현", "수령", "향·부곡·소|향부곡소|부곡", "향리"], ["관찰사", "감독", "수령", "사법", "군사"], ["양반", "자치", "수령", "향리", "풍속"], ["과거", "천거", "음서", "줄|축소", "승진", "능력"], ["문과", "무과", "잡과", "천인", "양인", "양반"], ["친인척|가족", "관서", "출신 지역|출신지역", "공정", "부정|집중"]];
+let sm={};try{sm=JSON.parse(localStorage.getItem('socmem')||'{}')}catch(e){}
+function ssave(){try{localStorage.setItem('socmem',JSON.stringify(sm))}catch(e){}sprog()}
+function sprog(){const n=Object.values(sm).filter(Boolean).length,t=SKW.length;
+ document.getElementById('spbar').style.width=(n/t*100)+'%';
+ document.getElementById('sptxt').textContent='맞힌 서술형 '+n+' / '+t+(n==t?' 🎉':'')}
+const nz=s=>s.replace(/\s+/g,'').replace(/[·ㆍ.,()\-]/g,'');
+window.gradeQ=function(i){const v=nz(document.getElementById('qa'+i).value);const box=document.getElementById('kr'+i);
+ if(!v){box.innerHTML='<span class="miss">먼저 답을 써 주세요</span>';return}
+ let hit=0;const out=SKW[i].map(k=>{const alts=k.split('|');const ok=alts.some(a=>v.includes(nz(a)));if(ok)hit++;
+  return '<span class="'+(ok?'hit':'miss')+'">'+(ok?'✔ ':'✘ ')+alts[0]+'</span>'}).join('');
+ const p=Math.round(hit/SKW[i].length*100);
+ box.innerHTML='<div style="font-weight:800;margin-bottom:4px">'+(p==100?'🏆 핵심어 모두 포함!':p>=60?'👍 거의 다 왔어요 ('+hit+'/'+SKW[i].length+')':'🔁 핵심어를 더 넣어 봐요 ('+hit+'/'+SKW[i].length+')')+'</div>'+out;
+ sm[i]=(p==100);ssave();
+ try{const d=JSON.parse(localStorage.getItem('socdraft')||'{}');d[i]=document.getElementById('qa'+i).value;localStorage.setItem('socdraft',JSON.stringify(d))}catch(e){}};
+window.clearQ=function(i){document.getElementById('qa'+i).value='';document.getElementById('kr'+i).innerHTML=''};
+try{const d=JSON.parse(localStorage.getItem('socdraft')||'{}');Object.keys(d).forEach(i=>{const el=document.getElementById('qa'+i);if(el)el.value=d[i]})}catch(e){}
+
+/* 과목 탭 */
+function showSubj(s){document.querySelectorAll('.subjbar button').forEach(b=>b.classList.toggle('on',b.dataset.subj===s));
+ document.querySelectorAll('.subj').forEach(x=>x.classList.toggle('show',x.id==='sub-'+s));
+ if(s!=='eng'&&window.speechSynthesis)speechSynthesis.cancel();
+ try{localStorage.setItem('hubsubj',s)}catch(e){};window.scrollTo(0,0)}
+document.querySelectorAll('.subjbar button').forEach(b=>b.onclick=()=>showSubj(b.dataset.subj));
+let start='eng';try{start=localStorage.getItem('hubsubj')||'eng'}catch(e){}
+if(location.hash==='#soc')start='soc';if(location.hash==='#eng')start='eng';
+showSubj(start);
+
+/* 한국사 메뉴 */
+let cur='sum',unit='all';
+function showPane(){document.querySelectorAll('.spane').forEach(p=>p.classList.toggle('show',p.id==='sp-'+cur));
+ document.getElementById('ufilter').style.display=(cur==='mt'||cur==='rv')?'none':'flex';
+ document.querySelectorAll('#sub-soc [data-u]').forEach(el=>{if(el.tagName==='BUTTON')return;el.style.display=(unit==='all'||el.dataset.u===unit)?'':'none'})}
+document.querySelectorAll('#snav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#snav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.s;showPane();window.scrollTo(0,0)});
+document.querySelectorAll('#ufilter button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ufilter button').forEach(x=>x.classList.remove('on'));b.classList.add('on');unit=b.dataset.u;showPane()});
+showPane();sprog();
+
+
+window.toggleRvHide=function(){const l=document.getElementById('sp-rv');const on=l.classList.toggle('rvhide');
+ document.querySelectorAll('#sp-rv .rva').forEach(x=>x.classList.remove('peek'));
+ document.getElementById('rvHide').textContent=on?'👀 정답 보이기':'🙈 정답 가리기'};
+window.rvRestore=function(){const b=document.getElementById('rvList');if(window._rvOrig)b.innerHTML=window._rvOrig;window.scrollTo(0,0)};
+window.rvShuffle=function(){if(!window._rvOrig)window._rvOrig=document.getElementById('rvList').innerHTML;const l=document.getElementById('sp-rv');if(!l.classList.contains('rvhide'))toggleRvHide();
+ const box=document.getElementById('rvList');const all=[...box.querySelectorAll('.rv')].map(r=>{const c=r.cloneNode(true);c.style.setProperty('--ec',getComputedStyle(r.parentNode).getPropertyValue('--ec'));return c});
+ for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+ box.innerHTML='<div class="era" style="--ec:#333"><div class="erah">🔀 랜덤 퀴즈 <button class="btn b2" style="font-size:15px;padding:6px 10px" onclick="rvRestore()">시대순으로</button></div></div>';
+ all.forEach(c=>box.firstChild.appendChild(c));window.scrollTo(0,0)};
+
+/* 연결하기 */
+const M=[["선왕", "㉡ 발해의 영토를 크게 넓혀 고구려 옛 땅을 대부분 차지하였다."], ["신문왕", "㉢ 김흠돌의 난을 계기로 귀족을 숙청하고 통치 체제를 정비하였다."], ["장수왕", "㉣ 남쪽으로 영역을 확장하며 평양으로 천도하고 한강 유역을 차지하였다."], ["진흥왕", "㉠ 한강 유역을 장악하고, 대가야를 정복하였다."]];let mSel=null;
+window.initMatch=function(){mSel=null;const L=document.getElementById('mtL'),R=document.getElementById('mtR');
+ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ L.innerHTML=M.map((m,i)=>'<button data-i="'+i+'">'+m[0]+'</button>').join('');
+ R.innerHTML=sh(M.map((m,i)=>[m[1],i])).map(x=>'<button data-i="'+x[1]+'">'+x[0]+'</button>').join('');
+ document.getElementById('mtfb').textContent='';
+ L.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;L.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mSel=b});
+ R.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!mSel||b.classList.contains('done'))return;const fb=document.getElementById('mtfb');
+  if(b.dataset.i===mSel.dataset.i){b.classList.add('done');mSel.classList.add('done');mSel.classList.remove('sel');mSel=null;fb.className='fb ok';
+   fb.textContent=R.querySelectorAll('.done').length===M.length?'🎉 모두 맞혔어요!':'⭕ 정답!'}
+  else{fb.className='fb no';fb.textContent='❌ 다시 생각해 봐요'}})};
+initMatch();
+})();
+
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
 </body>

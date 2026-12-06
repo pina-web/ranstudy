@@ -1,6 +1,6 @@
 {
-  "name": "핵심 문장 7개 외우기",
-  "short_name": "문장 암기",
+  "name": "수행평가 학습자료 모음",
+  "short_name": "학습자료",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
