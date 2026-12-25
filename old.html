@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#4f8cff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>수행평가 학습자료 모음</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 90px}
+header{text-align:center;padding:6px 0 10px}
+header h1{font-size:20px;margin:4px 0}
+header p{margin:0;font-size:13px;color:#777}
+.prog{height:10px;background:#f0f0f0;border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#4f8cff,#7b61ff);width:0;transition:.4s}
+.progtxt{font-size:12px;color:#666;text-align:right}
+nav{position:sticky;top:0;background:#fff;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid #eee;margin-bottom:12px}
+nav button{flex:0 0 auto;border:1px solid #ddd;background:#fff;border-radius:20px;padding:8px 13px;font-size:14px;font-weight:600;color:#555}
+nav button.on{background:#4f8cff;border-color:#4f8cff;color:#fff}
+.card{border:1px solid #e6e6e6;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.num{display:inline-block;background:#4f8cff;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-weight:700;font-size:14px;margin-right:6px}
+.emoji{font-size:34px;float:right}
+.ko{font-size:17px;font-weight:700}
+.tag{font-size:11px;background:#fff3d6;color:#b07800;border-radius:6px;padding:2px 6px;margin-left:4px;vertical-align:middle}
+.en{font-size:22px;font-weight:800;margin:10px 0 2px;color:#1d3fa8}
+.pr{font-size:14px;color:#888;margin-bottom:10px}
+.chunks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chunk{border-radius:10px;padding:6px 9px;text-align:center;cursor:pointer;border:none;font-family:inherit}
+.chunk b{display:block;font-size:17px}
+.chunk small{display:block;font-size:11px;color:#555}
+.c0{background:#e8f0ff}.c1{background:#ffeaea}.c2{background:#e7f8ec}.c3{background:#fff4dc}.c4{background:#f1e9ff}.c5{background:#e3f7f8}
+.tip{font-size:13px;background:#f7f9ff;border-left:4px solid #4f8cff;padding:8px 10px;border-radius:6px;color:#444;margin-top:8px}
+.btn{border:none;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.b1{background:#4f8cff;color:#fff}.b2{background:#f0f2f5;color:#333}.b3{background:#22b573;color:#fff}.b4{background:#ff6b6b;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row .btn{flex:1}
+.flash{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none}
+.flash .big{font-size:24px;font-weight:800}
+.flash .hint{font-size:13px;color:#aaa;margin-top:14px}
+.slot{min-height:56px;border:2px dashed #cdd6ea;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.w{background:#fff;border:2px solid #4f8cff;color:#1d3fa8;border-radius:10px;padding:8px 12px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+.slot .w{background:#e8f0ff}
+input.t{width:100%;font-size:18px;padding:12px;border:2px solid #ddd;border-radius:12px;font-family:inherit;margin-top:8px}
+input.t:focus{outline:none;border-color:#4f8cff}
+input.blank{width:110px;font-size:18px;padding:6px 8px;border:none;border-bottom:3px solid #4f8cff;text-align:center;font-family:inherit;font-weight:700;color:#1d3fa8}
+input.blank:focus{outline:none;background:#f3f7ff}
+.fb{margin-top:10px;font-size:15px;font-weight:700;min-height:22px}
+.ok{color:#18a35f}.no{color:#e04848}
+.diff span{padding:1px 3px;border-radius:4px;margin-right:2px}
+.diff .g{background:#dff6e8}.diff .r{background:#ffe0e0;text-decoration:line-through}.diff .m{background:#fff0c2}
+.speed{display:flex;gap:6px;align-items:center;font-size:13px;color:#666;margin-bottom:10px;flex-wrap:wrap}
+.speed button{border:1px solid #ddd;background:#fff;border-radius:8px;padding:5px 9px;font-size:13px;font-family:inherit}
+.speed button.on{background:#222;color:#fff;border-color:#222}
+.star{color:#ffb400}
+.listen-now{font-size:24px;font-weight:800;color:#1d3fa8;text-align:center;margin:8px 0}
+.listen-ko{text-align:center;font-size:17px;color:#555}
+.mic{width:90px;height:90px;border-radius:50%;font-size:38px;border:none;background:#ff6b6b;color:#fff;display:block;margin:14px auto}
+.mic.rec{animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,107,.6)}100%{box-shadow:0 0 0 22px rgba(255,107,107,0)}}
+.note{font-size:12px;color:#999;text-align:center;margin-top:16px}
+.done{font-size:12px;color:#18a35f;font-weight:700;margin-left:4px}
+.hide{display:none}
+/* 큰 글씨 */
+body{font-size:18px}
+header h1{font-size:26px}
+header p,.progtxt{font-size:16px}
+nav button{font-size:17px;padding:10px 15px}
+.speed,.speed button{font-size:16px}
+.num{width:32px;height:32px;line-height:32px;font-size:18px}
+.emoji{font-size:42px}
+.ko{font-size:22px}
+.tag{font-size:14px}
+.en{font-size:29px}
+.pr{font-size:18px}
+.chunk{padding:8px 12px}
+.chunk b{font-size:22px}
+.chunk small{font-size:14px}
+.tip{font-size:17px}
+.btn{font-size:18px;padding:13px 16px}
+.flash .big{font-size:30px}
+.flash .hint{font-size:16px}
+.w{font-size:21px;padding:10px 14px}
+input.t{font-size:22px}
+input.blank{font-size:22px;width:130px}
+.fb{font-size:18px}
+.listen-now{font-size:30px}
+.listen-ko{font-size:21px}
+.note{font-size:15px}
+.done{font-size:15px}
+label{font-size:17px!important}
+
+/* ===== 과목 선택 + 한국사 ===== */
+.subjbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.subjbar button{flex:1;border:2px solid #222;background:#fff;border-radius:14px;padding:12px 6px;font-size:19px;font-weight:800;font-family:inherit;color:#222}
+.subjbar button.on{background:#222;color:#fff}
+.hubtitle{text-align:center;font-size:15px;color:#888;margin:2px 0 8px}
+.js .subj{display:none}.js .subj.show{display:block}
+.snav{position:sticky;top:0;background:#fff;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid #eee;margin-bottom:10px}
+.snav button{flex:0 0 auto;border:1px solid #ddd;background:#fff;border-radius:20px;padding:10px 15px;font-size:17px;font-weight:700;color:#555;font-family:inherit}
+.snav button.on{background:#c0392b;border-color:#c0392b;color:#fff}
+#sub-soc .prog i{background:linear-gradient(90deg,#e85d4a,#c0392b)}
+.ufilter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ufilter button{border:1px solid #e3c9c5;background:#fff;border-radius:10px;padding:7px 10px;font-size:15px;font-family:inherit;color:#8a3a2e}
+.ufilter button.on{background:#fdecea;border-color:#c0392b;font-weight:800}
+.js .spane{display:none}.js .spane.show{display:block}
+.sumh{font-size:21px;font-weight:800;color:#c0392b;margin-bottom:6px}
+.sumh small{font-size:14px;color:#999;font-weight:400}
+ul.sum{margin:0;padding-left:20px}
+ul.sum li{font-size:18px;margin:8px 0;line-height:1.55}
+ul.sum li b{color:#1d3fa8}
+.guide{font-size:16px;color:#666;background:#fafafa;border-radius:10px;padding:10px 12px}
+.qtag{font-size:14px;color:#c0392b;font-weight:700;margin-bottom:4px}
+.qq{font-size:19px;font-weight:700;line-height:1.55}
+.qq .num{background:#c0392b}
+textarea.qa-in{width:100%;min-height:110px;font-size:18px;padding:12px;border:2px solid #ddd;border-radius:12px;font-family:inherit;margin-top:10px;line-height:1.5}
+textarea.qa-in:focus{outline:none;border-color:#c0392b}
+details{margin-top:10px}
+summary{font-size:17px;font-weight:700;color:#1d3fa8;cursor:pointer;padding:6px 0}
+.ans{font-size:18px;line-height:1.65;background:#f6f8ff;border-radius:10px;padding:12px;margin-top:6px}
+.kwline{font-size:16px;color:#c0392b;font-weight:700;margin-top:8px}
+.kwres{margin-top:8px;font-size:17px}
+.kwres .hit{display:inline-block;background:#dff6e8;color:#127a46;border-radius:8px;padding:3px 8px;margin:3px 3px 0 0;font-weight:700}
+.kwres .miss{display:inline-block;background:#ffe3e3;color:#c0392b;border-radius:8px;padding:3px 8px;margin:3px 3px 0 0;font-weight:700}
+.kwcard{cursor:pointer}
+.kwhide{font-size:15px;color:#aaa;margin-top:10px}
+.kwshow{display:none;margin-top:10px}
+.kwcard.open .kwhide{display:none}.kwcard.open .kwshow{display:block}
+.chip{display:inline-block;background:#fff3d6;color:#8a5a00;border-radius:10px;padding:6px 11px;margin:4px 4px 0 0;font-size:18px;font-weight:800}
+.mt{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.mt button{display:block;width:100%;text-align:left;border:2px solid #ddd;background:#fff;border-radius:12px;padding:10px;margin-bottom:8px;font-size:16px;font-family:inherit;line-height:1.4}
+.mt button.sel{border-color:#c0392b;background:#fdecea}
+.mt button.done{border-color:#18a35f;background:#e7f8ee;color:#127a46}
+#mtL button{font-size:19px;font-weight:800;text-align:center}
+
+/* ===== 정리문제 25 ===== */
+.era{border-left:6px solid var(--ec);padding-left:12px;margin:18px 0 8px}
+.erah{font-size:22px;font-weight:900;color:var(--ec);margin-bottom:8px}
+.rv{border:1px solid #e8e8e8;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.rvtop{display:flex;align-items:center;gap:8px}
+.rvn{background:var(--ec);color:#fff;border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;font-weight:800;font-size:17px}
+.rvpg{font-size:14px;color:#999}
+.rvemo{margin-left:auto;font-size:30px}
+.rvq{font-size:18px;line-height:1.55;margin:6px 0}
+.rva{display:inline-block;font-size:24px;font-weight:900;color:var(--ec);background:#f7f7f7;border:2px solid var(--ec);border-radius:12px;padding:6px 14px;cursor:pointer}
+.rvtip{font-size:16px;color:#666;margin-top:8px}
+.rvhide .rva{color:transparent;text-shadow:none;background:repeating-linear-gradient(45deg,#eee,#eee 8px,#f7f7f7 8px,#f7f7f7 16px)}
+.rvhide .rva::before{content:'👆 눌러서 정답';color:#999;font-size:17px;font-weight:700;position:absolute}
+.rva{position:relative}
+.rvhide .rva.peek{color:var(--ec);background:#f7f7f7}
+.rvhide .rva.peek::before{content:''}
+.rvhide .rvtip{display:none}
+.memo{margin:10px 0}
+.memoh{font-size:18px;font-weight:800;margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;color:#999}
+.flow span{color:#222;border-radius:12px;padding:8px 12px;text-align:center;font-size:16px;line-height:1.35}
+.flow span b{font-size:18px}
+
+/* ===== 과학 ===== */
+#sub-sci .snav button.on{background:#00897b;border-color:#00897b}
+.flow.big span{font-size:18px;padding:10px 13px}
+.sys4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sys4 div{border-radius:14px;padding:12px;font-size:16px;line-height:1.5}
+.sys4 b{font-size:19px}.sys4 small{color:#777}
+.center-cell{margin-top:10px;background:#fffde7;border:2px dashed #fbc02d;border-radius:14px;padding:12px;text-align:center;font-size:18px;line-height:1.5}
+.dtab{width:100%;border-collapse:separate;border-spacing:4px;font-size:17px;text-align:center}
+.dtab th{font-size:15px;color:#888}
+.dtab td{background:#fafafa;border-radius:10px;padding:8px 4px}
+.dtab td.wat{background:#e3f2fd;color:#1e63c6}.dtab td.oil{background:#fff8e1;color:#a66b00}
+.organ{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed #eee;padding:9px 0;font-size:17px;line-height:1.5}
+.organ span{flex:0 0 96px;font-weight:800;font-size:18px}
+svg.circ{width:100%;max-width:380px;display:block;margin:0 auto}
+svg.circ text{font-family:inherit}
+.gas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gas div{background:#f5f9ff;border-radius:12px;padding:12px;text-align:center;font-size:17px}
+.gas big{font-size:28px;font-weight:900}
+.step3{display:grid;gap:8px}
+.step3 div{border-radius:14px;padding:12px;font-size:18px;line-height:1.5}
+.tq{cursor:pointer}.tq.open .kwhide{display:none}.tq.open .kwshow{display:block}
+/* ===== 중국어 ===== */
+#sub-chn .snav button.on{background:#d32f2f;border-color:#d32f2f}
+#sub-chn .prog i{background:linear-gradient(90deg,#ff7043,#d32f2f)}
+.t1{color:#e53935}.t2{color:#fb8c00}.t3{color:#2e9d4a}.t4{color:#1e63c6}.t0{color:#9e9e9e}
+.tone4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbox{border:3px solid;border-radius:16px;padding:12px;text-align:center;cursor:pointer;background:#fff;font-size:16px}
+.tnum{display:inline-block;color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:16px}
+.tbig{font-size:38px;font-weight:900;line-height:1.2;margin-top:4px}
+.thz{font-size:22px;font-weight:800}.thz small{font-size:14px;color:#888}
+.thow{font-size:15px;margin-top:4px}.tcue{font-size:14px;color:#555;margin-top:2px}.tplay{font-size:13px;color:#aaa;margin-top:6px}
+.tmap{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tmap div{background:#fafafa;border-radius:12px;padding:8px;font-size:17px;cursor:pointer}
+.tmap .py{font-size:19px;font-weight:800}
+.emoji2{font-size:22px;margin-right:4px}
+.wmean{font-size:22px;font-weight:800}
+.hzrow{display:flex;gap:6px;margin:8px 0 2px;cursor:pointer}
+.hz{font-size:54px;font-weight:700;line-height:1.1;font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.pyrow{font-size:30px;font-weight:800;letter-spacing:.5px}
+.kr{font-size:18px;color:#888;margin:2px 0 6px}
+.tcrow{display:flex;gap:10px}
+.tc{text-align:center}.tc small{display:block;font-size:13px;font-weight:700}
+.tqo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tqo button{border:2px solid #ddd;background:#fff;border-radius:14px;padding:10px 6px;font-family:inherit;font-size:16px;cursor:pointer}
+.tqo button.right{border-color:#18a35f;background:#e7f8ee}.tqo button.wrong{border-color:#e04848;background:#ffecec}
+.pyprev{font-size:30px;font-weight:800;min-height:40px;margin-top:6px;text-align:center}
+.tkb{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.tkb button{border:1px solid #ddd;background:#fff;border-radius:8px;padding:8px 0;font-size:20px;font-family:inherit}
+.js .xpane{display:none}.js .xpane.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="index.html" style="display:block;text-align:center;font-size:18px;font-weight:800;margin:4px 0 10px;color:#1d4ed8">◀ 기말고사 학습자료로 돌아가기</a><div class="hubtitle">📒 2학년 수행평가 학습자료 모음</div>
+<div class="subjbar"><button data-subj="eng" class="on">🇺🇸 영어</button><button data-subj="soc">📜 한국사</button><button data-subj="sci">🔬 과학</button><button data-subj="chn">🇨🇳 중국어</button></div>
+<section id="sub-eng" class="subj show">
+<header>
+  <h1>📝 핵심 문장 7개 외우기</h1>
+  <p>2-1학기 수행평가 · 평가일 12/7(월)</p>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="progtxt" id="ptxt">외운 문장 0 / 7</div>
+</header>
+
+<nav id="nav">
+  <button data-m="study" class="on">📖 문장보기</button>
+  <button data-m="listen">🎧 반복듣기</button>
+  <button data-m="flash">🃏 카드</button>
+  <button data-m="order">🧩 순서배열</button>
+  <button data-m="blank">✏️ 빈칸</button>
+  <button data-m="write">⌨️ 쓰기시험</button>
+  <button data-m="speak">🎤 말하기</button>
+</nav>
+
+<div class="speed">🔊 발음 속도:
+  <button data-r="0.6">느리게</button>
+  <button data-r="0.8" class="on">보통</button>
+  <button data-r="1">빠르게</button>
+</div>
+
+<main id="app">
+ <div class="card"><span class="emoji">😊</span>
+  <div><span class="num">1</span><span class="ko">너는 왜 그렇게 행복해?</span></div>
+  <div class="en">Why are you so happy?</div><div class="pr">[와이 아 유 쏘 해피?]</div>
+  <div class="chunks"><button class="chunk c0" onclick="say('Why')"><b>Why</b><small>왜</small></button><button class="chunk c1" onclick="say('are you')"><b>are you</b><small>너는 ~이니</small></button><button class="chunk c2" onclick="say('so')"><b>so</b><small>그렇게</small></button><button class="chunk c3" onclick="say('happy')"><b>happy</b><small>행복한</small></button></div>
+  <div class="tip">💡 의문사 Why + are you ~? 순서! 질문이니까 물음표(?) 잊지 말기</div>
+ </div>
+ <div class="card"><span class="emoji">🗣️</span>
+  <div><span class="num">2</span><span class="ko">나는 영어 말하기를 잘한다.</span></div>
+  <div class="en">I am good at speaking English.</div><div class="pr">[아이 엠 굿 앳 스피킹 잉글리시.]</div>
+  <div class="chunks"><button class="chunk c0" onclick="say('I am')"><b>I am</b><small>나는 ~이다</small></button><button class="chunk c1" onclick="say('good at')"><b>good at</b><small>~을 잘하는</small></button><button class="chunk c2" onclick="say('speaking')"><b>speaking</b><small>말하는 것</small></button><button class="chunk c3" onclick="say('English')"><b>English</b><small>영어</small></button></div>
+  <div class="tip">💡 good at 뒤에는 동사에 -ing! speak → speaking. English는 대문자 E</div>
+ </div>
+ <div class="card"><span class="emoji">🤝</span>
+  <div><span class="num">3</span><span class="ko">나도 그렇게 느껴.</span></div>
+  <div class="en">I feel the same way.</div><div class="pr">[아이 필 더 세임 웨이.]</div>
+  <div class="chunks"><button class="chunk c0" onclick="say('I')"><b>I</b><small>나는</small></button><button class="chunk c1" onclick="say('feel')"><b>feel</b><small>느끼다</small></button><button class="chunk c2" onclick="say('the same')"><b>the same</b><small>똑같은</small></button><button class="chunk c3" onclick="say('way')"><b>way</b><small>방식</small></button></div>
+  <div class="tip">💡 '똑같은 방식으로 느껴' = 나도 그래! same 앞에 the 꼭 넣기</div>
+ </div>
+ <div class="card"><span class="emoji">🙋</span>
+  <div><span class="num">4</span><span class="ko">조금 더 알려 줄래?</span></div>
+  <div class="en">Can you tell me about it?</div><div class="pr">[캔 유 텔 미 어바웃 잇?]</div>
+  <div class="chunks"><button class="chunk c0" onclick="say('Can you')"><b>Can you</b><small>~해 줄래?</small></button><button class="chunk c1" onclick="say('tell')"><b>tell</b><small>말하다</small></button><button class="chunk c2" onclick="say('me')"><b>me</b><small>나에게</small></button><button class="chunk c3" onclick="say('about')"><b>about</b><small>~에 대하여</small></button><button class="chunk c4" onclick="say('it')"><b>it</b><small>그것</small></button></div>
+  <div class="tip">💡 Can you ~? = ~해 줄래? 부탁하는 질문. 물음표(?) 잊지 말기</div>
+ </div>
+ <div class="card"><span class="emoji">🤔</span>
+  <div><span class="num">5</span><span class="ko">잠시만 생각할 시간을 줘.</span></div>
+  <div class="en">Let me think.</div><div class="pr">[렛 미 띵크.]</div>
+  <div class="chunks"><button class="chunk c0" onclick="say('Let')"><b>Let</b><small>~하게 하다</small></button><button class="chunk c1" onclick="say('me')"><b>me</b><small>내가</small></button><button class="chunk c2" onclick="say('think')"><b>think</b><small>생각하다</small></button></div>
+  <div class="tip">💡 짧지만 중요! Let me + 동사 = 내가 ~할게. th는 혀를 살짝 물고 '띵크'</div>
+ </div>
+ <div class="card"><span class="emoji">😵</span>
+  <div><span class="num">6</span><span class="ko">나는 역사 시험을 망쳤어.</span><span class="tag">괄호넣기</span></div>
+  <div class="en">I messed up my history test.</div><div class="pr">[아이 메쓰드 업 마이 히스토리 테스트.]</div>
+  <div class="chunks"><button class="chunk c0" onclick="say('I')"><b>I</b><small>나는</small></button><button class="chunk c1" onclick="say('messed up')"><b>messed up</b><small>~을 망쳤다</small></button><button class="chunk c2" onclick="say('my')"><b>my</b><small>나의</small></button><button class="chunk c3" onclick="say('history')"><b>history</b><small>역사</small></button><button class="chunk c4" onclick="say('test')"><b>test</b><small>시험</small></button></div>
+  <div class="tip">💡 ⭐ 괄호 넣기 문제! mess up(망치다)의 과거형 messed up — s가 두 개, 끝에 -ed</div>
+ </div>
+ <div class="card"><span class="emoji">♻️</span>
+  <div><span class="num">7</span><span class="ko">우리는 플라스틱 병을 재활용해야 한다.</span><span class="tag">순서배열</span></div>
+  <div class="en">We should recycle plastic bottles.</div><div class="pr">[위 슈드 리싸이클 플래스틱 바틀즈.]</div>
+  <div class="chunks"><button class="chunk c0" onclick="say('We')"><b>We</b><small>우리는</small></button><button class="chunk c1" onclick="say('should')"><b>should</b><small>~해야 한다</small></button><button class="chunk c2" onclick="say('recycle')"><b>recycle</b><small>재활용하다</small></button><button class="chunk c3" onclick="say('plastic')"><b>plastic</b><small>플라스틱</small></button><button class="chunk c4" onclick="say('bottles')"><b>bottles</b><small>병들</small></button></div>
+  <div class="tip">💡 ⭐ 순서 배열 문제! 누가(We) → 해야 한다(should) → 무엇을 하다(recycle) → 무엇을(plastic bottles). 병이 여러 개라 bottles (s!)</div>
+ </div></main>
+
+<p class="note">소리가 안 나오면 카톡 화면 오른쪽 위 ⋮ → "다른 브라우저로 열기"를 눌러 주세요.</p>
+</section>
+<section id="sub-soc" class="subj">
+<header><h1>📜 한국사 시험 대비</h1><p>정리문제 25 · 서술형 예상문제 28</p><div class="prog"><i id="spbar"></i></div><div class="progtxt" id="sptxt">맞힌 서술형 0 / 28</div></header>
+<nav class="snav" id="snav"><button data-s="sum" class="on">📚 핵심정리</button><button data-s="rv">📝 정리문제 25</button><button data-s="qa">✍️ 서술형 예상문제</button><button data-s="kw">🔑 키워드 카드</button><button data-s="mt">🔗 연결하기</button></nav>
+<div class="ufilter" id="ufilter"><button data-u="all" class="on">전체</button><button data-u="u1">🏯 통일 신라</button><button data-u="u2">🐯 발해</button><button data-u="u3">🔥 신라 말 동요</button><button data-u="u4">👑 조선 통치 체제</button></div>
+<div class="spane" id="sp-sum">
+<div class="card sumcard" data-u="u1"><div class="sumh">🏯 통일 신라 <small>교과서 16쪽</small></div><ul class="sum"><li><b>신문왕</b> — 김흠돌의 난을 계기로 귀족 세력을 대거 숙청</li><li><b>관료전 지급 · 녹읍 폐지</b> → 귀족의 경제적 기반 약화<br><small>관료전: 조세만 징수 / 녹읍: 조세 + 노동력 징발</small></li><li><b>국학 설립</b> → 왕권을 뒷받침할 인재 양성</li><li>중앙: 왕을 보좌하는 <b>집사부</b> 중심, 장관 <b>중시(시중)</b> 권한 강화</li><li><b>사정부</b> 등 감찰 제도 정비 → 관리 통제</li><li><b>6두품</b> — 학문 실력으로 왕의 정치적 조언자, 행정 실무</li><li>지방: <b>9주 5소경</b> — 9주 아래 군·현에 지방관 파견, 촌은 토착 세력인 <b>촌주</b>가 관리</li><li><b>5소경</b> — 수도 금성이 동남쪽에 치우친 점 보완, 지방 균형 발전</li><li>중앙군 <b>9서당</b> — 신라인 + 고구려계·백제계 포함 (유민 포용)</li></ul></div>
+<div class="card sumcard" data-u="u2"><div class="sumh">🐯 발해 <small>교과서 18쪽</small></div><ul class="sum"><li><b>대조영</b>(고구려 출신)이 고구려 유민 + 말갈인을 이끌고 <b>동모산</b>에서 건국 (698) → <b>남북국 시대</b></li><li><b>무왕</b> — 당과 대립, 영토 확장, 흑수 말갈 정벌, 당의 산둥반도 공격</li><li><b>문왕</b> — 당과 친선, 당의 문물 수용, 통치 체제 정비</li><li><b>선왕</b>(9세기 초) — 전성기, 말갈 복속·요동·연해주 진출, 고구려 옛 땅 대부분 차지 → <b>해동성국</b>(동쪽에서 문물이 융성한 나라)</li><li>10세기 초 지배층 내분 + <b>거란</b>의 침략으로 멸망 (926)</li><li>중앙: 당의 <b>3성 6부</b> 수용 + 명칭·운영은 <b>독자적</b></li><li><b>정당성</b>에 권력 집중, 장관 <b>대내상</b>이 국정 총괄 / 좌사정·우사정이 6부 관할</li><li>6부 이름(충·인·의·지·예·신)에 <b>유교 이념</b> 반영</li><li>중정대(감찰) · 문적원(문서) · 주자감(교육)</li><li>지방: <b>5경 15부 62주</b>, 말단 촌락은 <b>촌장</b>이 관리</li></ul></div>
+<div class="card sumcard" data-u="u3"><div class="sumh">🔥 신라 말 동요 <small>교과서 19쪽</small></div><ul class="sum"><li>8세기 후반부터 동요 — 무열왕계 권력 독점에 불만 품은 귀족의 반란, 9세기 전반까지 <b>왕위 쟁탈전</b></li><li>결과: 왕권 약화, 귀족 대표 <b>상대등</b> 위상 상승</li><li><b>김헌창의 난</b>(헌덕왕 14년) — 아버지 김주원이 왕이 못 된 것에 불만, 국호 '장안'</li><li>귀족의 농장·노비·사병 확대, 사치·향락 → 농민 가혹 수탈 → 전국에서 <b>농민 봉기</b></li><li><b>원종과 애노의 난</b>(진성 여왕, 889, 사벌주=상주) — 세금 독촉이 원인</li><li><b>호족</b> 등장 — 성주·장군 자칭, 행정권·군사권 장악, 독자 세력, <b>선종</b> 후원</li><li>불교: <b>교종</b>=교리 중시 / <b>선종</b>=참선 수행으로 깨달음</li><li><b>6두품</b> 학자 — 유교 사상으로 골품제 비판, 개혁 주장 → 거부되자 은거·반신라적 태도, 지방 호족과 연계</li><li><b>후삼국</b> — 견훤: 완산주 <b>후백제</b> / 궁예: 송악 <b>후고구려</b> / 신라</li></ul></div>
+<div class="card sumcard" data-u="u4"><div class="sumh">👑 조선 통치 체제 <small>교과서 34~35쪽</small></div><ul class="sum"><li><b>의정부</b> — 재상들이 합의해 국정 총괄, 중요 정책 결정</li><li><b>6조</b> — 정책 집행: 이조(문관 인사) 호조(재정·조세·호구) 예조(의례·교육·외교) 병조(국방·무관 인사) 형조(법률) 공조(토목)</li><li><b>3사</b> — 사헌부(관리 비리 감찰) · 사간원(간쟁) · 홍문관(학술·자문) → 언론 활동, 권력 독점·부정 방지</li><li><b>승정원</b>(왕의 비서 기구) · <b>의금부</b>(특별 사법 기구) → 왕권 유지</li><li>춘추관(역사 편찬) · 성균관(최고 교육 기관) · 한성부(한성 행정)</li><li>지방: <b>8도</b> — 아래 부·목·군·현, <b>모든 군현에 수령 파견</b></li><li><b>관찰사</b>가 도의 행정 총괄·수령 감독 / 수령은 행정·사법·군사권</li><li>향·부곡·소 소멸(일반 군현으로) · <b>향리</b>는 수령 보좌, 지위가 고려보다 낮아짐</li><li><b>유향소</b>(향청) — 지방 양반 자치 기구, 수령 보좌·향리 비리 감찰·풍속 교화</li><li>관리 선발: <b>과거</b>(문과·무과·잡과, 3년마다 식년시, 천인 제외 양인 응시) · <b>천거</b> · <b>음서</b>(고려보다 축소)</li><li><b>상피제</b> — 친인척은 같은 관서 근무 금지, 출신 지역 지방관 임명 금지 → 권력 집중·부정 방지</li></ul></div>
+</div>
+<div class="spane" id="sp-rv">
+<div class="card" style="background:#fffdf5"><div class="sumh" style="color:#333">📝 한국사 정리 문제 25 <small>시험 출제</small></div><p class="guide" style="margin:6px 0 0">시대 순서대로 정리했어요. <b>정답 가리기</b>를 켜고 떠올린 뒤, 정답 칸을 눌러 확인해요.</p><div class="row"><button class="btn b1" id="rvHide" onclick="toggleRvHide()">🙈 정답 가리기</button><button class="btn b2" onclick="rvShuffle()">🔀 섞어서 퀴즈</button></div></div>
+<div class="card"><div class="sumh" style="color:#6a1b9a">🧠 한눈에 외우기</div>
+<div class="memo"><div class="memoh">🪷 불교 수용 순서</div>
+<div class="flow"><span style="background:#e3f2fd">고구려<br><b>소수림왕</b></span>→<span style="background:#fce4ec">백제<br><b>침류왕</b></span>→<span style="background:#e8f5e9">신라<br><b>법흥왕</b></span></div></div>
+<div class="memo"><div class="memoh">📃 4대 사화 순서 "무·갑·기·을"</div>
+<div class="flow"><span style="background:#f3e5f5"><b>무오</b><br>연산군<br>조의제문</span>→<span style="background:#f3e5f5"><b>갑자</b><br>연산군</span>→<span style="background:#ede7f6"><b>기묘</b><br>중종<br>조광조</span>→<span style="background:#ede7f6"><b>을사</b><br>명종</span></div></div>
+<div class="memo"><div class="memoh">🏛️ 고려 왕 업적</div>
+<div class="flow"><span style="background:#e3f2fd">태조<br><b>훈요 10조</b></span><span style="background:#e3f2fd">광종<br><b>노비안검법<br>과거제</b></span><span style="background:#e3f2fd">공민왕<br><b>전민변정도감</b></span></div></div>
+<div class="memo"><div class="memoh">🛶 삼별초 이동 경로</div>
+<div class="flow"><span style="background:#e0f7fa">강화도</span>→<span style="background:#e0f7fa">진도</span>→<span style="background:#e0f7fa">제주도</span></div></div>
+</div>
+<div id="rvList">
+<div class="era" style="--ec:#8d6e63"><div class="erah">🪨 선사·초기 국가</div>
+<div class="rv" data-n="1"><div class="rvtop"><span class="rvn">1</span><span class="rvpg">10쪽</span><span class="rvemo">🪨</span></div>
+<div class="rvq">청동기 시대 권력을 상징하는 유물. 고창·화순·강화에 분포, 세계 문화유산</div>
+<div class="rva" onclick="this.classList.toggle('peek')">고인돌</div>
+<div class="rvtip">💡 &#x27;고·화·강&#x27; = 고창·화순·강화</div></div>
+<div class="rv" data-n="2"><div class="rvtop"><span class="rvn">2</span><span class="rvpg">11쪽</span><span class="rvemo">⛩️</span></div>
+<div class="rvq">삼한의 신성 지역. 천군이 제사를 지내고, 정치적 지배자(신지·읍차)의 힘이 미치지 못함</div>
+<div class="rva" onclick="this.classList.toggle('peek')">소도</div>
+<div class="rvtip">💡 제정 분리 사회 → 제사는 천군, 정치는 신지·읍차</div></div>
+<div class="rv" data-n="4"><div class="rvtop"><span class="rvn">4</span><span class="rvpg">11쪽</span><span class="rvemo">🐎</span></div>
+<div class="rvq">왕은 중앙, 마가·우가·저가·구가는 &#x27;사출도&#x27;를 다스린 나라</div>
+<div class="rva" onclick="this.classList.toggle('peek')">부여</div>
+<div class="rvtip">💡 마(말)·우(소)·저(돼지)·구(개) + 사출도 = 부여</div></div>
+</div>
+<div class="era" style="--ec:#2e7d32"><div class="erah">⚔️ 삼국 시대</div>
+<div class="rv" data-n="3"><div class="rvtop"><span class="rvn">3</span><span class="rvpg">13쪽</span><span class="rvemo">👑</span></div>
+<div class="rvq">진한의 사로국에서 출발, 박·석·김 3성이 &#x27;이사금&#x27;을 번갈아 선출</div>
+<div class="rva" onclick="this.classList.toggle('peek')">신라</div>
+<div class="rvtip">💡 사로국 → 신라 / 이사금 = 박·석·김</div></div>
+<div class="rv" data-n="5"><div class="rvtop"><span class="rvn">5</span><span class="rvpg">13쪽</span><span class="rvemo">🏆</span></div>
+<div class="rvq">김씨 왕위 계승권 확립, 왕 칭호를 &#x27;마립간&#x27;(대군장)으로 바꿈</div>
+<div class="rva" onclick="this.classList.toggle('peek')">내물왕</div>
+<div class="rvtip">💡 내물왕 = 김씨 세습 + 마립간</div></div>
+<div class="rv" data-n="6"><div class="rvtop"><span class="rvn">6</span><span class="rvpg">14쪽</span><span class="rvemo">🛡️</span></div>
+<div class="rvq">마한의 남은 세력 정복, 고구려 평양 공격 → 황해도 일대 차지</div>
+<div class="rva" onclick="this.classList.toggle('peek')">근초고왕</div>
+<div class="rvtip">💡 4세기 백제 전성기 = 근초고왕</div></div>
+<div class="rv" data-n="7"><div class="rvtop"><span class="rvn">7</span><span class="rvpg">14~15쪽</span><span class="rvemo">🪷</span></div>
+<div class="rvq">삼국의 불교 수용 왕</div>
+<div class="rva" onclick="this.classList.toggle('peek')">백제 침류왕 · 고구려 소수림왕 · 신라 법흥왕</div>
+<div class="rvtip">💡 실제 수용 순서: 고구려 소수림왕 → 백제 침류왕 → 신라 법흥왕(이차돈 순교)</div></div>
+</div>
+<div class="era" style="--ec:#c0392b"><div class="erah">🏯 남북국 시대</div>
+<div class="rv" data-n="8"><div class="rvtop"><span class="rvn">8</span><span class="rvpg">16쪽</span><span class="rvemo">⚖️</span></div>
+<div class="rvq">김흠돌의 난 → 귀족 숙청, 관료전 지급, 녹읍 폐지한 왕</div>
+<div class="rva" onclick="this.classList.toggle('peek')">신문왕</div>
+<div class="rvtip">💡 관료전 주고 녹읍 뺏기 = 신문왕</div></div>
+</div>
+<div class="era" style="--ec:#1565c0"><div class="erah">🏛️ 고려</div>
+<div class="rv" data-n="9"><div class="rvtop"><span class="rvn">9</span><span class="rvpg">21쪽</span><span class="rvemo">📜</span></div>
+<div class="rvq">고려 태조가 후대 왕들이 지켜야 할 방향 제시</div>
+<div class="rva" onclick="this.classList.toggle('peek')">훈요 10조</div>
+<div class="rvtip">💡 태조 왕건 → 훈요 10조</div></div>
+<div class="rv" data-n="10"><div class="rvtop"><span class="rvn">10</span><span class="rvpg">21쪽</span><span class="rvemo">🗝️</span></div>
+<div class="rvq">광종의 왕권 강화 정책 2가지</div>
+<div class="rva" onclick="this.classList.toggle('peek')">노비안검법 · 과거제</div>
+<div class="rvtip">💡 광종 = 노비 풀어 주고(노비안검법) 시험으로 뽑기(과거제)</div></div>
+<div class="rv" data-n="11"><div class="rvtop"><span class="rvn">11</span><span class="rvpg">24쪽</span><span class="rvemo">💥</span></div>
+<div class="rvq">문벌 귀족 사회의 모순을 드러낸 사건 2가지</div>
+<div class="rva" onclick="this.classList.toggle('peek')">이자겸의 난 · 묘청의 서경 천도 운동</div>
+<div class="rvtip">💡 &#x27;이자겸 → 묘청&#x27; 순서로 문벌 사회 흔들림</div></div>
+<div class="rv" data-n="12"><div class="rvtop"><span class="rvn">12</span><span class="rvpg">22쪽</span><span class="rvemo">🏢</span></div>
+<div class="rvq">고려만의 독자 기구: 국방 문제 담당 / 법률·제도 제정</div>
+<div class="rva" onclick="this.classList.toggle('peek')">도병마사 · 식목도감</div>
+<div class="rvtip">💡 병(兵)=국방 → 도병마사 / 식목=법·제도 → 식목도감</div></div>
+<div class="rv" data-n="13"><div class="rvtop"><span class="rvn">13</span><span class="rvpg">23쪽</span><span class="rvemo">🎫</span></div>
+<div class="rvq">공신·5품 이상 관리의 자손이 과거 없이 관직에 나가는 제도</div>
+<div class="rva" onclick="this.classList.toggle('peek')">음서</div>
+<div class="rvtip">💡 음서 = 아빠 찬스</div></div>
+<div class="rv" data-n="14"><div class="rvtop"><span class="rvn">14</span><span class="rvpg">25쪽</span><span class="rvemo">👰</span></div>
+<div class="rvq">예종·인종에게 딸을 시집보내 권력 장악</div>
+<div class="rva" onclick="this.classList.toggle('peek')">이자겸</div>
+<div class="rvtip">💡 왕의 외할아버지이자 장인 = 이자겸</div></div>
+<div class="rv" data-n="15"><div class="rvtop"><span class="rvn">15</span><span class="rvpg">28쪽</span><span class="rvemo">🛶</span></div>
+<div class="rvq">몽골과 강화·개경 환도에 반대, 강화도→진도→제주도로 옮기며 저항</div>
+<div class="rva" onclick="this.classList.toggle('peek')">삼별초</div>
+<div class="rvtip">💡 &#x27;강·진·제&#x27; 섬 따라 이동 = 삼별초</div></div>
+<div class="rv" data-n="16"><div class="rvtop"><span class="rvn">16</span><span class="rvpg">30쪽</span><span class="rvemo">🔄</span></div>
+<div class="rvq">공민왕이 신돈을 등용해 설치, 빼앗긴 토지 돌려주고 억울한 노비를 양인으로</div>
+<div class="rva" onclick="this.classList.toggle('peek')">전민변정도감</div>
+<div class="rvtip">💡 전(田)=토지 + 민(民)=백성 바로잡기</div></div>
+<div class="rv" data-n="17"><div class="rvtop"><span class="rvn">17</span><span class="rvpg">29쪽</span><span class="rvemo">🗾</span></div>
+<div class="rvq">몽골이 일본 정벌 위해 설치, 실패 후에도 고려 내정 간섭</div>
+<div class="rva" onclick="this.classList.toggle('peek')">정동행성</div>
+<div class="rvtip">💡 정동 = 동쪽(일본) 정벌</div></div>
+</div>
+<div class="era" style="--ec:#6a1b9a"><div class="erah">👑 조선</div>
+<div class="rv" data-n="18"><div class="rvtop"><span class="rvn">18</span><span class="rvpg">36쪽</span><span class="rvemo">📃</span></div>
+<div class="rvq">연산군과 훈구파가 김종직의 &#x27;조의제문&#x27;을 빌미로 사림을 몰아낸 사건</div>
+<div class="rva" onclick="this.classList.toggle('peek')">무오사화</div>
+<div class="rvtip">💡 조의제문 = 무오사화 (첫 번째 사화)</div></div>
+<div class="rv" data-n="19"><div class="rvtop"><span class="rvn">19</span><span class="rvpg">37쪽</span><span class="rvemo">🍂</span></div>
+<div class="rvq">중종 때 조광조의 개혁(현량과·공훈 삭제)에 공신이 반발, 사림 희생</div>
+<div class="rva" onclick="this.classList.toggle('peek')">기묘사화</div>
+<div class="rvtip">💡 조광조 = 기묘사화</div></div>
+<div class="rv" data-n="20"><div class="rvtop"><span class="rvn">20</span><span class="rvpg">37쪽</span><span class="rvemo">🧑‍🏫</span></div>
+<div class="rvq">중종 때 현량과 실시, 경연·언론 활성화, 훈구 공훈 삭제한 인물</div>
+<div class="rva" onclick="this.classList.toggle('peek')">조광조</div>
+<div class="rvtip">💡 현량과 = 시험 대신 추천으로 인재 등용</div></div>
+<div class="rv" data-n="21"><div class="rvtop"><span class="rvn">21</span><span class="rvpg">35쪽</span><span class="rvemo">🏘️</span></div>
+<div class="rvq">지방 사족의 여론을 모아 수령 보좌·견제, 향리 감시, 풍속 교화</div>
+<div class="rva" onclick="this.classList.toggle('peek')">유향소</div>
+<div class="rvtip">💡 유향소 = 향청, 지방 양반 자치 기구</div></div>
+<div class="rv" data-n="22"><div class="rvtop"><span class="rvn">22</span><span class="rvpg">42쪽</span><span class="rvemo">🪖</span></div>
+<div class="rvq">조선 후기 중앙군 / 지방군 체제</div>
+<div class="rva" onclick="this.classList.toggle('peek')">중앙 5군영 · 지방 속오군</div>
+<div class="rvtip">💡 중앙은 5개 군영, 지방은 속오군</div></div>
+<div class="rv" data-n="23"><div class="rvtop"><span class="rvn">23</span><span class="rvpg">42쪽</span><span class="rvemo">🛡️</span></div>
+<div class="rvq">왜란 이후 국정 전반을 총괄하며 위상이 높아진 기구</div>
+<div class="rva" onclick="this.classList.toggle('peek')">비변사</div>
+<div class="rvtip">💡 원래 국방 회의 → 왜란 후 최고 기구</div></div>
+<div class="rv" data-n="24"><div class="rvtop"><span class="rvn">24</span><span class="rvpg">37쪽</span><span class="rvemo">📚</span></div>
+<div class="rvq">사화로 피해를 입었지만 서원·향약을 기반으로 향촌에서 세력 확대</div>
+<div class="rva" onclick="this.classList.toggle('peek')">사림</div>
+<div class="rvtip">💡 서원 + 향약 = 사림의 힘</div></div>
+<div class="rv" data-n="25"><div class="rvtop"><span class="rvn">25</span><span class="rvpg">45쪽</span><span class="rvemo">🏹</span></div>
+<div class="rvq">정조가 왕권을 뒷받침하려고 설치한 친위 부대</div>
+<div class="rva" onclick="this.classList.toggle('peek')">장용영</div>
+<div class="rvtip">💡 정조 = 장용영 (+규장각)</div></div>
+</div>
+</div></div>
+<div class="spane" id="sp-qa">
+<p class="guide">✍️ 답을 직접 써 보고 <b>채점</b>을 누르면 핵심어가 들어갔는지 확인해 줘요. 핵심어가 모두 들어가야 서술형 만점!</p>
+<div class="card qcard" data-u="u1" data-i="0">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">1</span>신문왕이 왕권을 강화하기 위해 실시한 정책을 <b>세 가지</b> 서술하시오.</div>
+<textarea class="qa-in" id="qa0" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(0)">채점</button><button class="btn b2" onclick="clearQ(0)">지우기</button></div>
+<div class="kwres" id="kr0"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">김흠돌의 난을 계기로 귀족 세력을 대거 숙청하였다. 관료전을 지급하고 녹읍을 폐지하여 귀족의 경제적 기반을 약화시켰다. 국학을 설립하여 왕권을 뒷받침할 인재를 양성하였다.</div><div class="kwline">🔑 핵심어: 김흠돌 · 숙청 · 관료전 · 녹읍 · 국학</div></details>
+</div>
+<div class="card qcard" data-u="u1" data-i="1">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">2</span>관료전과 녹읍의 차이점을 쓰고, 녹읍 폐지가 왕권 강화에 도움이 된 이유를 서술하시오.</div>
+<textarea class="qa-in" id="qa1" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(1)">채점</button><button class="btn b2" onclick="clearQ(1)">지우기</button></div>
+<div class="kwres" id="kr1"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">관료전은 조세 징수만 가능하였고, 녹읍은 조세 징수 외에 노동력 징발도 가능하였다. 녹읍을 폐지하여 귀족이 농민을 지배하던 경제적 기반이 약화되었기 때문에 왕권이 강화되었다.</div><div class="kwline">🔑 핵심어: 조세 · 노동력 · 경제적 기반 · 약화</div></details>
+</div>
+<div class="card qcard" data-u="u1" data-i="2">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">3</span>통일 이후 신라 중앙 정치의 운영 방식과 감찰 제도의 정비에 대해 서술하시오.</div>
+<textarea class="qa-in" id="qa2" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(2)">채점</button><button class="btn b2" onclick="clearQ(2)">지우기</button></div>
+<div class="kwres" id="kr2"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">기밀 사무를 관장하며 왕을 보좌하는 집사부를 중심으로 운영하고, 그 장관인 중시(시중)의 권한을 강화하였다. 또 사정부 등 감찰 제도를 정비하여 관리에 대한 통제를 강화하였다.</div><div class="kwline">🔑 핵심어: 집사부 · 중시 · 사정부 · 감찰</div></details>
+</div>
+<div class="card qcard" data-u="u1" data-i="3">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">4</span>통일 신라의 지방 행정 조직인 9주 5소경 체제를 설명하고, 5소경을 둔 목적을 서술하시오.</div>
+<textarea class="qa-in" id="qa3" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(3)">채점</button><button class="btn b2" onclick="clearQ(3)">지우기</button></div>
+<div class="kwres" id="kr3"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">전국을 9주로 나누고 주 아래에는 군과 현을 두어 지방관을 파견하였으며, 말단의 촌은 토착 세력인 촌주가 관리하게 하였다. 5소경은 수도 금성이 동남쪽에 치우친 점을 보완하고 각 지방의 균형 있는 발전을 꾀하기 위해 두었다.</div><div class="kwline">🔑 핵심어: 9주 · 지방관 · 촌주 · 금성 · 치우친 · 균형</div></details>
+</div>
+<div class="card qcard" data-u="u1" data-i="4">
+<div class="qtag">🏯 통일 신라</div>
+<div class="qq"><span class="num">5</span>통일 신라의 중앙군인 9서당 구성의 특징과 그 의미를 서술하시오.</div>
+<textarea class="qa-in" id="qa4" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(4)">채점</button><button class="btn b2" onclick="clearQ(4)">지우기</button></div>
+<div class="kwres" id="kr4"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">9서당에는 신라인뿐만 아니라 고구려계와 백제계 사람들도 포함하였다. 이를 통해 고구려와 백제 유민을 포용하고 통합하려 하였다.</div><div class="kwline">🔑 핵심어: 신라인 · 고구려 · 백제 · 포용</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="5">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">6</span>발해의 건국 과정과, 이로써 전개된 시대의 이름을 서술하시오.</div>
+<textarea class="qa-in" id="qa5" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(5)">채점</button><button class="btn b2" onclick="clearQ(5)">지우기</button></div>
+<div class="kwres" id="kr5"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">고구려 출신 대조영이 당이 거란의 반란으로 혼란해진 틈을 타 고구려 유민과 말갈인을 이끌고 동모산에서 발해를 건국하였다(698). 이로써 북쪽의 발해와 남쪽의 신라가 공존하는 남북국 시대가 전개되었다.</div><div class="kwline">🔑 핵심어: 대조영 · 고구려 유민 · 말갈 · 동모산 · 남북국</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="6">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">7</span>발해 무왕과 문왕의 대외 정책을 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa6" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(6)">채점</button><button class="btn b2" onclick="clearQ(6)">지우기</button></div>
+<div class="kwres" id="kr6"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">무왕은 당과 대립하며 적극적으로 영토를 확장하였고, 흑수 말갈 정벌 과정에서 당과 갈등을 빚자 당의 산둥반도를 공격하였다. 문왕은 당과 친선 관계를 맺고 당의 문물을 수용하여 통치 체제를 정비하였다.</div><div class="kwline">🔑 핵심어: 대립 · 영토 · 산둥반도 · 친선 · 문물</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="7">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">8</span>발해가 '해동성국'이라고 불리게 된 배경과 그 뜻을 서술하시오.</div>
+<textarea class="qa-in" id="qa7" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(7)">채점</button><button class="btn b2" onclick="clearQ(7)">지우기</button></div>
+<div class="kwres" id="kr7"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">9세기 초 선왕 때 국력이 크게 성장하여 말갈 세력을 대부분 복속시키고 요동과 연해주까지 진출하는 등 고구려 옛 땅을 대부분 차지하였다. 이에 주변국은 발해를 &#x27;동쪽에서 문물이 융성한 나라&#x27;라는 뜻의 해동성국이라고 불렀다.</div><div class="kwline">🔑 핵심어: 선왕 · 말갈 · 고구려 옛 땅 · 동쪽 · 융성</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="8">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">9</span>발해 중앙 정치 기구의 특징을 당의 제도와 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa8" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(8)">채점</button><button class="btn b2" onclick="clearQ(8)">지우기</button></div>
+<div class="kwres" id="kr8"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">발해는 당의 3성 6부를 수용하였으나 그 명칭과 운영 방식에서는 독자성을 보였다. 정당성에 권력이 집중되어 그 장관인 대내상이 국정을 총괄하였고, 정당성 아래 좌사정·우사정이 6부를 나누어 관할하였으며, 6부의 명칭에는 유교 이념이 반영되었다.</div><div class="kwline">🔑 핵심어: 3성 6부 · 독자 · 정당성 · 대내상 · 유교</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="9">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">10</span>발해의 지방 행정 조직을 서술하시오.</div>
+<textarea class="qa-in" id="qa9" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(9)">채점</button><button class="btn b2" onclick="clearQ(9)">지우기</button></div>
+<div class="kwres" id="kr9"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">5경 15부 62주 체제로 정비하였다. 전략적 요충지에는 5경을 설치하고, 지방 행정의 중심지나 교통의 요지에는 15부와 62주를 두어 지방관을 파견하였다. 지방의 말단 촌락은 촌장이 관리하게 하였다.</div><div class="kwline">🔑 핵심어: 5경 · 15부 · 62주 · 지방관 · 촌장</div></details>
+</div>
+<div class="card qcard" data-u="u2" data-i="10">
+<div class="qtag">🐯 발해</div>
+<div class="qq"><span class="num">11</span>발해가 멸망한 원인과 시기를 서술하시오.</div>
+<textarea class="qa-in" id="qa10" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(10)">채점</button><button class="btn b2" onclick="clearQ(10)">지우기</button></div>
+<div class="kwres" id="kr10"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">10세기 초 발해는 지배층의 내분으로 국력이 약화된 가운데 거란의 침략을 받아 멸망하였다(926).</div><div class="kwline">🔑 핵심어: 내분 · 거란 · 926</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="11">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">12</span>8세기 후반 이후 신라의 왕권이 약화된 과정을 서술하시오.</div>
+<textarea class="qa-in" id="qa11" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(11)">채점</button><button class="btn b2" onclick="clearQ(11)">지우기</button></div>
+<div class="kwres" id="kr11"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">무열왕계의 권력 독점에 불만을 품은 귀족이 대대적으로 반란을 일으켰고, 9세기 전반까지 왕위 쟁탈전이 치열하게 전개되었다. 그 결과 왕권은 점차 약화되었고 귀족 세력을 대표하는 상대등의 위상이 높아졌다.</div><div class="kwline">🔑 핵심어: 무열왕 · 반란 · 왕위 쟁탈 · 상대등</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="12">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">13</span>〈자료〉 원종과 애노의 난(889)이 일어난 원인을 본문에서 찾아 서술하시오.</div>
+<textarea class="qa-in" id="qa12" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(12)">채점</button><button class="btn b2" onclick="clearQ(12)">지우기</button></div>
+<div class="kwres" id="kr12"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">귀족들이 농장과 노비, 사병을 늘려 세력을 확대하고 사치와 향락을 일삼으며 농민을 가혹하게 수탈하였다. 진성 여왕 때 나라 재정이 궁핍해져 왕이 사신을 보내 세금을 독촉하자, 이를 견디지 못한 농민들이 사벌주에서 봉기하였다.</div><div class="kwline">🔑 핵심어: 수탈 · 재정 · 세금 · 독촉 · 농민</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="13">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">14</span>신라 말 호족이 등장한 배경과 호족의 특징을 서술하시오.</div>
+<textarea class="qa-in" id="qa13" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(13)">채점</button><button class="btn b2" onclick="clearQ(13)">지우기</button></div>
+<div class="kwres" id="kr13"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">농민 봉기가 확산되고 중앙 정부의 지방 통제력이 약화되자 지방에서 호족이 등장하였다. 호족은 스스로 성주나 장군이라 칭하며 지방의 행정권과 군사권을 장악하고 독자적인 세력을 형성하였으며, 선종을 후원하였다.</div><div class="kwline">🔑 핵심어: 통제력 · 성주 · 장군 · 행정권 · 군사권 · 선종</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="14">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">15</span>교종과 선종의 차이를 쓰고, 신라 말 선종을 후원한 세력을 쓰시오.</div>
+<textarea class="qa-in" id="qa14" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(14)">채점</button><button class="btn b2" onclick="clearQ(14)">지우기</button></div>
+<div class="kwres" id="kr14"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">교종은 경전의 교리를 중시하였고, 선종은 교리보다는 참선 수행을 통한 깨달음을 중시하였다. 신라 말 지방의 호족이 선종을 후원하며 사찰 건립을 도왔다.</div><div class="kwline">🔑 핵심어: 교리 · 참선 · 깨달음 · 호족</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="15">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">16</span>신라 말 6두품 출신 학자들의 동향을 서술하시오.</div>
+<textarea class="qa-in" id="qa15" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(15)">채점</button><button class="btn b2" onclick="clearQ(15)">지우기</button></div>
+<div class="kwres" id="kr15"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">당에 유학하였던 일부 6두품 출신 학자들은 유교 사상을 바탕으로 골품제 사회의 문제점을 비판하며 개혁을 주장하였다. 그러나 의견이 받아들여지지 않자 은거하거나 반신라적 태도를 보이며 지방 호족과 연계하기도 하였다.</div><div class="kwline">🔑 핵심어: 유교 · 골품제 · 개혁 · 은거 · 호족</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="16">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">17</span>후삼국의 성립 과정을 서술하시오.</div>
+<textarea class="qa-in" id="qa16" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(16)">채점</button><button class="btn b2" onclick="clearQ(16)">지우기</button></div>
+<div class="kwres" id="kr16"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">견훤이 완산주에서 후백제를 세우고, 궁예가 송악에서 후고구려를 건국하면서 신라는 후백제·후고구려·신라의 후삼국으로 분열하였다.</div><div class="kwline">🔑 핵심어: 견훤 · 완산주 · 후백제 · 궁예 · 송악 · 후고구려</div></details>
+</div>
+<div class="card qcard" data-u="u3" data-i="17">
+<div class="qtag">🔥 신라 말 동요</div>
+<div class="qq"><span class="num">18</span>〈사료〉 헌덕왕 14년 웅천주 도독 김헌창이 반란을 일으킨 이유와 그 반란이 보여 주는 신라 말의 모습을 서술하시오.</div>
+<textarea class="qa-in" id="qa17" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(17)">채점</button><button class="btn b2" onclick="clearQ(17)">지우기</button></div>
+<div class="kwres" id="kr17"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">김헌창은 아버지 김주원이 왕이 되지 못한 것에 불만을 품고 반란을 일으켰다. 이는 신라 말 귀족들 사이의 왕위 쟁탈전이 치열하였음을 보여 준다.</div><div class="kwline">🔑 핵심어: 김주원 · 왕 · 불만 · 왕위 쟁탈</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="18">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">19</span>조선 중앙 정치에서 의정부와 6조의 역할을 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa18" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(18)">채점</button><button class="btn b2" onclick="clearQ(18)">지우기</button></div>
+<div class="kwres" id="kr18"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">의정부는 최고 기구로 재상들의 합의를 통해 국정을 총괄하고 중요한 정책을 결정하였다. 6조는 의정부에서 결정된 정책을 집행하는 실무를 담당하였다.</div><div class="kwline">🔑 핵심어: 의정부 · 재상 · 합의 · 총괄 · 6조 · 집행</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="19">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">20</span>조선 6조의 이름과 각각 담당한 일을 쓰시오.</div>
+<textarea class="qa-in" id="qa19" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(19)">채점</button><button class="btn b2" onclick="clearQ(19)">지우기</button></div>
+<div class="kwres" id="kr19"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">이조는 문관 인사, 호조는 재정·조세·호구, 예조는 의례·교육·외교, 병조는 국방·무관 인사, 형조는 법률, 공조는 토목을 담당하였다.</div><div class="kwline">🔑 핵심어: 이조 · 호조 · 예조 · 병조 · 형조 · 공조</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="20">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">21</span>조선의 3사를 구성하는 기구와 그 역할, 설치 의미를 서술하시오.</div>
+<textarea class="qa-in" id="qa20" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(20)">채점</button><button class="btn b2" onclick="clearQ(20)">지우기</button></div>
+<div class="kwres" id="kr20"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">3사는 관리의 비리를 감찰하는 사헌부, 국왕에게 간쟁하며 정책을 비판하는 사간원, 학술과 자문을 맡은 홍문관으로 이루어졌다. 3사는 언론 활동을 통해 권력의 독점과 부정을 막아 왕권과 신권의 조화를 이루는 역할을 하였다.</div><div class="kwline">🔑 핵심어: 사헌부 · 사간원 · 홍문관 · 언론 · 독점</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="21">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">22</span>승정원과 의금부의 역할을 쓰고, 두 기구의 공통된 기능을 서술하시오.</div>
+<textarea class="qa-in" id="qa21" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(21)">채점</button><button class="btn b2" onclick="clearQ(21)">지우기</button></div>
+<div class="kwres" id="kr21"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">승정원은 왕의 비서 기구로 왕명을 출납하였고, 의금부는 국왕 직속의 특별 사법 기구였다. 두 기구는 모두 왕권을 유지·강화하는 역할을 하였다.</div><div class="kwline">🔑 핵심어: 승정원 · 비서 · 의금부 · 사법 · 왕권</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="22">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">23</span>조선 지방 행정 조직의 특징을 고려와 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa22" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(22)">채점</button><button class="btn b2" onclick="clearQ(22)">지우기</button></div>
+<div class="kwres" id="kr22"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">전국을 8도로 나누고 그 아래 부·목·군·현을 두어 모든 군현에 수령을 파견하였다. 고려의 특수 행정 구역이던 향·부곡·소는 일반 군현으로 바뀌었고, 향리는 수령을 보좌하는 역할로 지위가 고려에 비해 낮아졌다.</div><div class="kwline">🔑 핵심어: 8도 · 모든 군현 · 수령 · 향·부곡·소 · 향리</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="23">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">24</span>관찰사와 수령의 역할을 각각 서술하시오.</div>
+<textarea class="qa-in" id="qa23" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(23)">채점</button><button class="btn b2" onclick="clearQ(23)">지우기</button></div>
+<div class="kwres" id="kr23"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">관찰사는 각 도에 파견되어 도의 행정을 총괄하고 수령을 감독하였다. 수령은 군현에 파견되어 행정·사법·군사권을 행사하였다.</div><div class="kwline">🔑 핵심어: 관찰사 · 감독 · 수령 · 사법 · 군사</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="24">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">25</span>유향소의 구성과 기능을 서술하시오.</div>
+<textarea class="qa-in" id="qa24" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(24)">채점</button><button class="btn b2" onclick="clearQ(24)">지우기</button></div>
+<div class="kwres" id="kr24"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">유향소(향청)는 지방 양반들로 구성된 자치 기구로, 수령을 보좌하고 향리의 비리를 감찰하며 풍속을 교화하는 등의 기능을 담당하여 지방 통치의 효율성을 높였다.</div><div class="kwline">🔑 핵심어: 양반 · 자치 · 수령 · 향리 · 풍속</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="25">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">26</span>조선의 관리 선발 제도 세 가지를 쓰고, 음서의 특징을 고려와 비교하여 서술하시오.</div>
+<textarea class="qa-in" id="qa25" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(25)">채점</button><button class="btn b2" onclick="clearQ(25)">지우기</button></div>
+<div class="kwres" id="kr25"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">조선은 과거, 천거, 음서를 통해 관리를 선발하였다. 음서는 고려에 비해 그 혜택을 받는 대상이 크게 줄었고, 음서 출신은 고위 관리로 승진하기 어려웠다. 이는 조선이 개인의 능력을 더 중시하였음을 의미한다.</div><div class="kwline">🔑 핵심어: 과거 · 천거 · 음서 · 줄 · 승진 · 능력</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="26">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">27</span>조선 과거 시험의 종류와 응시 자격, 실제 응시자의 모습을 서술하시오.</div>
+<textarea class="qa-in" id="qa26" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(26)">채점</button><button class="btn b2" onclick="clearQ(26)">지우기</button></div>
+<div class="kwres" id="kr26"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">과거는 문과·무과·잡과로 나뉘었고 3년마다 정기 시험인 식년시가 실시되었다. 천인을 제외한 양인 이상이면 응시할 수 있었지만, 과거를 준비하는 데 많은 시간과 비용이 들었기 때문에 응시자의 대부분은 양반층이었다.</div><div class="kwline">🔑 핵심어: 문과 · 무과 · 잡과 · 천인 · 양인 · 양반</div></details>
+</div>
+<div class="card qcard" data-u="u4" data-i="27">
+<div class="qtag">👑 조선 통치 체제</div>
+<div class="qq"><span class="num">28</span>상피제의 내용과 실시 목적을 서술하시오.</div>
+<textarea class="qa-in" id="qa27" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeQ(27)">채점</button><button class="btn b2" onclick="clearQ(27)">지우기</button></div>
+<div class="kwres" id="kr27"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">상피제는 가족이나 가까운 친인척과 같은 관서에 근무하지 않도록 하거나 출신 지역의 지방관으로 임명하지 않는 제도이다. 인사의 공정성을 확보하고 권력의 집중과 부정을 방지하기 위해 실시하였다.</div><div class="kwline">🔑 핵심어: 친인척 · 관서 · 출신 지역 · 공정 · 부정</div></details>
+</div>
+</div>
+<div class="spane" id="sp-kw">
+<p class="guide">문제를 보고 핵심어를 먼저 떠올린 뒤 카드를 눌러 확인해요.</p>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">1</span>신문왕이 왕권을 강화하기 위해 실시한 정책을 <b>세 가지</b> 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">김흠돌</span><span class="chip">숙청</span><span class="chip">관료전</span><span class="chip">녹읍</span><span class="chip">국학</span></div></div>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">2</span>관료전과 녹읍의 차이점을 쓰고, 녹읍 폐지가 왕권 강화에 도움이 된 이유를 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">조세</span><span class="chip">노동력</span><span class="chip">경제적 기반</span><span class="chip">약화</span></div></div>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">3</span>통일 이후 신라 중앙 정치의 운영 방식과 감찰 제도의 정비에 대해 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">집사부</span><span class="chip">중시</span><span class="chip">사정부</span><span class="chip">감찰</span></div></div>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">4</span>통일 신라의 지방 행정 조직인 9주 5소경 체제를 설명하고, 5소경을 둔 목적을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">9주</span><span class="chip">지방관</span><span class="chip">촌주</span><span class="chip">금성</span><span class="chip">치우친</span><span class="chip">균형</span></div></div>
+<div class="card kwcard" data-u="u1" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">5</span>통일 신라의 중앙군인 9서당 구성의 특징과 그 의미를 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">신라인</span><span class="chip">고구려</span><span class="chip">백제</span><span class="chip">포용</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">6</span>발해의 건국 과정과, 이로써 전개된 시대의 이름을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">대조영</span><span class="chip">고구려 유민</span><span class="chip">말갈</span><span class="chip">동모산</span><span class="chip">남북국</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">7</span>발해 무왕과 문왕의 대외 정책을 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">대립</span><span class="chip">영토</span><span class="chip">산둥반도</span><span class="chip">친선</span><span class="chip">문물</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">8</span>발해가 '해동성국'이라고 불리게 된 배경과 그 뜻을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">선왕</span><span class="chip">말갈</span><span class="chip">고구려 옛 땅</span><span class="chip">동쪽</span><span class="chip">융성</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">9</span>발해 중앙 정치 기구의 특징을 당의 제도와 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">3성 6부</span><span class="chip">독자</span><span class="chip">정당성</span><span class="chip">대내상</span><span class="chip">유교</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">10</span>발해의 지방 행정 조직을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">5경</span><span class="chip">15부</span><span class="chip">62주</span><span class="chip">지방관</span><span class="chip">촌장</span></div></div>
+<div class="card kwcard" data-u="u2" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">11</span>발해가 멸망한 원인과 시기를 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">내분</span><span class="chip">거란</span><span class="chip">926</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">12</span>8세기 후반 이후 신라의 왕권이 약화된 과정을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">무열왕</span><span class="chip">반란</span><span class="chip">왕위 쟁탈</span><span class="chip">상대등</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">13</span>〈자료〉 원종과 애노의 난(889)이 일어난 원인을 본문에서 찾아 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">수탈</span><span class="chip">재정</span><span class="chip">세금</span><span class="chip">독촉</span><span class="chip">농민</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">14</span>신라 말 호족이 등장한 배경과 호족의 특징을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">통제력</span><span class="chip">성주</span><span class="chip">장군</span><span class="chip">행정권</span><span class="chip">군사권</span><span class="chip">선종</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">15</span>교종과 선종의 차이를 쓰고, 신라 말 선종을 후원한 세력을 쓰시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">교리</span><span class="chip">참선</span><span class="chip">깨달음</span><span class="chip">호족</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">16</span>신라 말 6두품 출신 학자들의 동향을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">유교</span><span class="chip">골품제</span><span class="chip">개혁</span><span class="chip">은거</span><span class="chip">호족</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">17</span>후삼국의 성립 과정을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">견훤</span><span class="chip">완산주</span><span class="chip">후백제</span><span class="chip">궁예</span><span class="chip">송악</span><span class="chip">후고구려</span></div></div>
+<div class="card kwcard" data-u="u3" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">18</span>〈사료〉 헌덕왕 14년 웅천주 도독 김헌창이 반란을 일으킨 이유와 그 반란이 보여 주는 신라 말의 모습을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">김주원</span><span class="chip">왕</span><span class="chip">불만</span><span class="chip">왕위 쟁탈</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">19</span>조선 중앙 정치에서 의정부와 6조의 역할을 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">의정부</span><span class="chip">재상</span><span class="chip">합의</span><span class="chip">총괄</span><span class="chip">6조</span><span class="chip">집행</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">20</span>조선 6조의 이름과 각각 담당한 일을 쓰시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">이조</span><span class="chip">호조</span><span class="chip">예조</span><span class="chip">병조</span><span class="chip">형조</span><span class="chip">공조</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">21</span>조선의 3사를 구성하는 기구와 그 역할, 설치 의미를 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">사헌부</span><span class="chip">사간원</span><span class="chip">홍문관</span><span class="chip">언론</span><span class="chip">독점</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">22</span>승정원과 의금부의 역할을 쓰고, 두 기구의 공통된 기능을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">승정원</span><span class="chip">비서</span><span class="chip">의금부</span><span class="chip">사법</span><span class="chip">왕권</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">23</span>조선 지방 행정 조직의 특징을 고려와 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">8도</span><span class="chip">모든 군현</span><span class="chip">수령</span><span class="chip">향·부곡·소</span><span class="chip">향리</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">24</span>관찰사와 수령의 역할을 각각 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">관찰사</span><span class="chip">감독</span><span class="chip">수령</span><span class="chip">사법</span><span class="chip">군사</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">25</span>유향소의 구성과 기능을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">양반</span><span class="chip">자치</span><span class="chip">수령</span><span class="chip">향리</span><span class="chip">풍속</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">26</span>조선의 관리 선발 제도 세 가지를 쓰고, 음서의 특징을 고려와 비교하여 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">과거</span><span class="chip">천거</span><span class="chip">음서</span><span class="chip">줄</span><span class="chip">승진</span><span class="chip">능력</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">27</span>조선 과거 시험의 종류와 응시 자격, 실제 응시자의 모습을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">문과</span><span class="chip">무과</span><span class="chip">잡과</span><span class="chip">천인</span><span class="chip">양인</span><span class="chip">양반</span></div></div>
+<div class="card kwcard" data-u="u4" onclick="this.classList.toggle('open')"><div class="qq"><span class="num">28</span>상피제의 내용과 실시 목적을 서술하시오.</div><div class="kwhide">👆 눌러서 핵심어 보기</div><div class="kwshow"><span class="chip">친인척</span><span class="chip">관서</span><span class="chip">출신 지역</span><span class="chip">공정</span><span class="chip">부정</span></div></div>
+</div>
+<div class="spane" id="sp-mt"><div class="card"><div class="sumh">스스로 확인하기 · 왕과 업적 연결</div><p class="guide">왕을 누르고, 알맞은 설명을 누르세요.</p><div class="mt"><div id="mtL"></div><div id="mtR"></div></div><div class="fb" id="mtfb"></div><div class="row"><button class="btn b2" onclick="initMatch()">↺ 다시</button></div></div><div class="card"><details><summary>정답 보기</summary><div class="ans"><b>선왕</b> — ㉡ 발해의 영토를 크게 넓혀 고구려 옛 땅을 대부분 차지하였다.<br><b>신문왕</b> — ㉢ 김흠돌의 난을 계기로 귀족을 숙청하고 통치 체제를 정비하였다.<br><b>장수왕</b> — ㉣ 남쪽으로 영역을 확장하며 평양으로 천도하고 한강 유역을 차지하였다.<br><b>진흥왕</b> — ㉠ 한강 유역을 장악하고, 대가야를 정복하였다.</div></details></div></div>
+</section>
+<section id="sub-sci" class="subj">
+<header><h1>🔬 과학 · 기관계의 통합적 작용</h1><p>소화 · 순환 · 호흡 · 배설 (교과서 32~33쪽)</p></header>
+<nav class="snav xnav" data-g="sci"><button data-p="map" class="on">🗺️ 한눈에</button><button data-p="dig">🍚 소화</button><button data-p="cir">❤️ 순환·호흡</button><button data-p="exc">💧 배설</button><button data-p="quiz">🃏 빈칸퀴즈</button><button data-p="sq">✍️ 서술형</button></nav>
+<div class="xpane" data-g="sci" id="sci-map">
+<div class="card"><div class="sumh" style="color:#00897b">🧬 몸의 구성 단계</div>
+<div class="flow big"><span style="background:#e0f2f1">세포</span>→<span style="background:#b2dfdb">조직</span>→<span style="background:#80cbc4">기관</span>→<span style="background:#4db6ac;color:#fff"><b>기관계</b></span>→<span style="background:#00897b;color:#fff">개체</span></div>
+<p class="guide">기관계는 <b>동물에만</b> 있어요. 특정 기능을 하는 기관들의 모임!</p></div>
+<div class="card"><div class="sumh" style="color:#00897b">🎻 4개 기관계 오케스트라</div>
+<div class="sys4">
+<div style="background:#fff3e0"><b>🍚 소화계</b><br>영양소를 분해·흡수<br><small>입·위·작은창자·간·이자</small></div>
+<div style="background:#e3f2fd"><b>🫁 호흡계</b><br>산소 흡수, CO₂ 배출<br><small>코·기관·기관지·폐</small></div>
+<div style="background:#ffebee"><b>❤️ 순환계</b><br>영양소·산소·노폐물 운반<br><small>심장·혈관·혈액</small></div>
+<div style="background:#f3e5f5"><b>💧 배설계</b><br>요소를 오줌으로 배출<br><small>콩팥·오줌관·방광·요도</small></div>
+</div>
+<div class="center-cell">🔥 <b>세포</b>에서 세포호흡<br>영양소 + 산소 → <b>에너지</b> + 노폐물</div></div></div>
+<div class="xpane" data-g="sci" id="sci-dig">
+<div class="card"><div class="sumh" style="color:#ef6c00">🍚 3대 영양소 소화 → 흡수</div>
+<table class="dtab"><tr><th>영양소</th><th></th><th>최종 산물</th><th>흡수</th></tr>
+<tr><td>🍚 녹말</td><td>→</td><td><b>포도당</b></td><td rowspan="2" class="wat">💧 수용성<br><b>모세혈관</b></td></tr>
+<tr><td>🥩 단백질</td><td>→</td><td><b>아미노산</b></td></tr>
+<tr><td>🧈 지방</td><td>→</td><td><b>지방산 +<br>모노글리세리드</b></td><td class="oil">🛢️ 지용성<br><b>암죽관</b></td></tr></table>
+<p class="guide">흡수는 작은창자의 <b>융털</b>에서! 융털이 많아 표면적이 넓으면 흡수가 잘 돼요.<br>💡 "물은 혈관, 기름은 암죽관"</p></div>
+<div class="card"><div class="sumh" style="color:#ef6c00">🏭 소화 기관이 하는 일</div>
+<div class="organ"><span>👄 입</span><div>침의 <b>아밀레이스</b>: 녹말 → 엿당</div></div>
+<div class="organ"><span>🟤 간</span><div><b>쓸개즙</b>을 만듦 (소화 효소는 없음, 지방 소화를 도움) + 암모니아 → <b>요소</b></div></div>
+<div class="organ"><span>🟢 쓸개</span><div>쓸개즙을 <b>저장</b></div></div>
+<div class="organ"><span>🟡 이자</span><div><b>이자액</b>: 3대 영양소 소화 효소가 모두 들어 있음</div></div>
+<div class="organ"><span>🌀 작은창자</span><div>최종 소화 + 융털에서 <b>흡수</b></div></div>
+<div class="organ"><span>🟫 큰창자</span><div><b>수분</b> 흡수 → 항문으로 배출</div></div></div></div>
+<div class="xpane" data-g="sci" id="sci-cir">
+<div class="card"><div class="sumh" style="color:#c62828">❤️ 혈액 순환 그림</div><svg viewBox="0 0 380 440" class="circ" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<rect x="130" y="16" width="120" height="50" rx="22" fill="#f8d7d0" stroke="#c97b6b" stroke-width="2"/>
+<text x="190" y="47" text-anchor="middle" font-size="18" font-weight="800">🫁 폐</text>
+<rect x="125" y="372" width="130" height="50" rx="22" fill="#f3e5c9" stroke="#b8925a" stroke-width="2"/>
+<text x="190" y="403" text-anchor="middle" font-size="18" font-weight="800">🧍 온몸</text>
+<text x="190" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#555">❤️ 심장</text>
+<rect x="135" y="160" width="55" height="48" fill="#bbdefb" stroke="#1e63c6" stroke-width="2"/><text x="162" y="189" text-anchor="middle" font-size="13" font-weight="800">우심방</text>
+<rect x="135" y="208" width="55" height="58" fill="#90caf9" stroke="#1e63c6" stroke-width="2"/><text x="162" y="242" text-anchor="middle" font-size="13" font-weight="800">우심실</text>
+<rect x="190" y="160" width="55" height="48" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/><text x="217" y="189" text-anchor="middle" font-size="13" font-weight="800">좌심방</text>
+<rect x="190" y="208" width="55" height="58" fill="#ef9a9a" stroke="#c62828" stroke-width="2"/><text x="217" y="242" text-anchor="middle" font-size="13" font-weight="800">좌심실</text>
+<text x="190" y="284" text-anchor="middle" font-size="12" fill="#999">(그림을 마주 볼 때 왼쪽이 우심)</text>
+<path d="M135 240 C 95 230, 85 110, 128 54" fill="none" stroke="#1e63c6" stroke-width="6" marker-end="url(#ar)"/>
+<text x="4" y="112" font-size="15" font-weight="900" fill="#1e63c6">폐동맥★</text><text x="4" y="130" font-size="12" fill="#1e63c6">정맥혈</text><text x="4" y="146" font-size="12" fill="#1e63c6">CO₂ 많음</text>
+<path d="M252 54 C 295 90, 290 160, 250 182" fill="none" stroke="#c62828" stroke-width="6" marker-end="url(#ar)"/>
+<text x="304" y="98" font-size="15" font-weight="900" fill="#c62828">폐정맥★</text><text x="304" y="116" font-size="12" fill="#c62828">동맥혈</text><text x="304" y="132" font-size="12" fill="#c62828">O₂ 많음</text>
+<path d="M245 245 C 300 270, 300 340, 255 384" fill="none" stroke="#c62828" stroke-width="6" marker-end="url(#ar)"/>
+<text x="304" y="318" font-size="15" font-weight="900" fill="#c62828">대동맥</text><text x="304" y="336" font-size="12" fill="#c62828">O₂ 운반</text>
+<path d="M125 392 C 78 360, 75 220, 130 184" fill="none" stroke="#1e63c6" stroke-width="6" marker-end="url(#ar)"/>
+<text x="4" y="300" font-size="15" font-weight="900" fill="#1e63c6">대정맥</text><text x="4" y="318" font-size="12" fill="#1e63c6">CO₂ 운반</text>
+</svg>
+<p class="guide">💡 <b>동맥</b> = 심장에서 <b>나가는</b> 혈관 / <b>정맥</b> = 심장으로 <b>들어오는</b> 혈관<br>★ 함정: <b>폐동맥엔 정맥혈</b>, <b>폐정맥엔 동맥혈</b>이 흘러요!</p></div>
+<div class="card"><div class="sumh" style="color:#1e63c6">🫁 폐순환 (CO₂ 버리고 O₂ 받기)</div>
+<div class="flow"><span style="background:#90caf9">우심실</span>→<span style="background:#bbdefb">폐동맥</span>→<span style="background:#f8d7d0">폐 모세혈관</span>→<span style="background:#ffcdd2">폐정맥</span>→<span style="background:#ffcdd2">좌심방</span></div>
+<div class="sumh" style="color:#c62828;margin-top:14px">🧍 체순환 (온몸에 O₂ 주기)</div>
+<div class="flow"><span style="background:#ef9a9a">좌심실</span>→<span style="background:#ffcdd2">대동맥</span>→<span style="background:#f3e5c9">온몸 모세혈관</span>→<span style="background:#bbdefb">대정맥</span>→<span style="background:#bbdefb">우심방</span></div>
+<p class="guide">💡 "<b>우</b>에서 <b>폐</b>로, <b>좌</b>에서 <b>온몸</b>으로" — 실(室)에서 출발, 방(房)으로 도착</p></div>
+<div class="card"><div class="sumh" style="color:#1e63c6">🌬️ 호흡계와 기체 교환</div>
+<div class="flow"><span style="background:#e3f2fd">코</span>→<span style="background:#e3f2fd">기관</span>→<span style="background:#e3f2fd">기관지</span>→<span style="background:#e3f2fd">폐(폐포)</span></div>
+<div class="gas"><div>폐포 <b>→</b> 모세혈관<br><big style="color:#c62828">O₂</big></div><div>모세혈관 <b>→</b> 폐포<br><big style="color:#1e63c6">CO₂</big> → 날숨</div></div></div></div>
+<div class="xpane" data-g="sci" id="sci-exc">
+<div class="card"><div class="sumh" style="color:#6a1b9a">♻️ 노폐물은 어디서 생길까?</div>
+<div class="organ"><span>🍚🧈</span><div>탄수화물·지방 → <b>물 + 이산화 탄소</b></div></div>
+<div class="organ"><span>🥩</span><div>단백질 → 물 + 이산화 탄소 + <b>암모니아</b> (단백질만!)</div></div>
+<div class="flow big" style="margin-top:10px"><span style="background:#ffcdd2">☠️ 암모니아<br><small>독성 강함</small></span>→<span style="background:#fff3e0">🟤 간</span>→<span style="background:#e8f5e9">요소<br><small>독성 약함</small></span>→<span style="background:#f3e5f5">콩팥</span>→<span style="background:#fffde7">💧 오줌</span></div></div>
+<div class="card"><div class="sumh" style="color:#6a1b9a">🫘 오줌이 만들어지는 3단계 (네프론)</div>
+<div class="step3"><div style="background:#ffebee"><b>① 여과</b><br>사구체 → 보먼주머니<br><small>작은 물질이 걸러짐</small></div>
+<div style="background:#e8f5e9"><b>② 재흡수</b><br>세뇨관 → 모세혈관<br><small>포도당·아미노산·물 등 필요한 것 되찾기</small></div>
+<div style="background:#e3f2fd"><b>③ 분비</b><br>모세혈관 → 세뇨관<br><small>남은 노폐물 추가로 보내기</small></div></div>
+<p class="guide">💡 "거르고(여과) → 되찾고(재흡수) → 더 버리기(분비)"</p>
+<div class="sumh" style="color:#6a1b9a;margin-top:12px">🚽 오줌이 나가는 길</div>
+<div class="flow"><span style="background:#f3e5f5">콩팥</span>→<span style="background:#f3e5f5">오줌관</span>→<span style="background:#f3e5f5">방광</span>→<span style="background:#f3e5f5">요도</span></div></div></div>
+<div class="xpane" data-g="sci" id="sci-quiz"><p class="guide">문제를 보고 답을 떠올린 뒤 카드를 눌러 확인해요. 맞히면 ⭕를 눌러 표시!</p>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">1</span>세포 → ( ? ) → 기관 → ( ? ) → 개체</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">조직 · 기관계</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">2</span>기관계는 동물과 식물 중 어디에만 있을까?</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">동물</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">3</span>순환계를 이루는 세 가지</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">심장 · 혈관 · 혈액</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">4</span>침 속 소화 효소 ( ? )는 녹말을 엿당으로 분해</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">아밀레이스</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">5</span>녹말의 최종 소화 산물</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">포도당</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">6</span>단백질의 최종 소화 산물</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">아미노산</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">7</span>지방의 최종 소화 산물</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">지방산 · 모노글리세리드</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">8</span>수용성 영양소(포도당·아미노산)가 흡수되는 곳</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">융털의 모세혈관</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">9</span>지용성 영양소(지방산·모노글리세리드)가 흡수되는 곳</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">융털의 암죽관</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">10</span>쓸개즙을 만드는 곳 / 저장하는 곳</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">간 / 쓸개</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">11</span>3대 영양소의 소화 효소가 모두 들어 있는 소화액</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">이자액</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">12</span>큰창자의 주된 역할</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">수분 흡수</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">13</span>폐에서 기체 교환이 일어나는 곳</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">폐포(허파꽈리)와 모세혈관 사이</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">14</span>우심실 → 폐동맥 → 폐 → 폐정맥 → 좌심방</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">폐순환</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">15</span>좌심실 → 대동맥 → 온몸 → 대정맥 → 우심방</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">체순환 (온몸 순환)</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">16</span>폐동맥에 흐르는 피는? (산소 적고 CO₂ 많음)</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">정맥혈 ★</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">17</span>폐정맥에 흐르는 피는? (산소 많음)</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">동맥혈 ★</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">18</span>단백질이 세포호흡에 쓰일 때만 생기는 노폐물</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">암모니아</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">19</span>독성이 강한 암모니아를 독성이 약한 요소로 바꾸는 기관</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">간</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">20</span>오줌을 만드는 기관 / 오줌을 만드는 단위 구조</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">콩팥 / 네프론</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">21</span>사구체 → 보먼주머니로 물질이 이동하는 과정</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">여과</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">22</span>세뇨관 → 모세혈관으로 필요한 물질이 다시 이동</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">재흡수</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">23</span>모세혈관 → 세뇨관으로 노폐물이 더 이동</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">분비</span></div></div>
+<div class="card tq" onclick="this.classList.toggle('open')"><div class="qq"><span class="num" style="background:#00897b">24</span>오줌이 나가는 길</div><div class="kwhide">👆 눌러서 정답</div><div class="kwshow"><span class="chip" style="background:#e0f2f1;color:#00695c">콩팥 → 오줌관 → 방광 → 요도</span></div></div>
+</div>
+<div class="xpane" data-g="sci" id="sci-sq"><p class="guide">✍️ 답을 써 보고 채점을 누르면 핵심어를 확인해 줘요.</p>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">1</span>세포호흡과 관련하여 기관계의 통합적 작용을 서술하시오.</div>
+<textarea class="qa-in" id="sq0" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',0)">채점</button><button class="btn b2" onclick="document.getElementById('sq0').value='';document.getElementById('sqr0').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr0"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">세포가 세포호흡으로 에너지를 얻으려면 영양소와 산소가 공급되고 노폐물이 몸 밖으로 나가야 한다. 소화계는 영양소를, 호흡계는 산소를 흡수하고, 순환계는 이를 온몸의 세포로 운반한다. 세포호흡으로 생긴 이산화 탄소는 호흡계로, 요소는 배설계로 내보낸다. 이처럼 여러 기관계가 서로 협력한다.</div><div class="kwline">🔑 핵심어: 소화계 · 호흡계 · 순환계 · 배설계 · 영양소 · 산소 · 노폐물</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">2</span>3대 영양소의 최종 소화 산물을 쓰고, 이들이 흡수되는 경로를 서술하시오.</div>
+<textarea class="qa-in" id="sq1" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',1)">채점</button><button class="btn b2" onclick="document.getElementById('sq1').value='';document.getElementById('sqr1').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr1"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">녹말은 포도당, 단백질은 아미노산, 지방은 지방산과 모노글리세리드로 분해된다. 수용성인 포도당과 아미노산은 작은창자 융털의 모세혈관으로, 지용성인 지방산과 모노글리세리드는 융털의 암죽관으로 흡수된다.</div><div class="kwline">🔑 핵심어: 포도당 · 아미노산 · 지방산 · 모노글리세리드 · 모세혈관 · 암죽관</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">3</span>작은창자 안쪽에 융털이 많으면 좋은 점을 서술하시오.</div>
+<textarea class="qa-in" id="sq2" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',2)">채점</button><button class="btn b2" onclick="document.getElementById('sq2').value='';document.getElementById('sqr2').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr2"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">융털이 많으면 영양소와 닿는 표면적이 넓어져 영양소를 효율적으로 흡수할 수 있다.</div><div class="kwline">🔑 핵심어: 융털 · 표면적 · 흡수</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">4</span>폐포와 모세혈관 사이에서 일어나는 기체 교환을 서술하시오.</div>
+<textarea class="qa-in" id="sq3" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',3)">채점</button><button class="btn b2" onclick="document.getElementById('sq3').value='';document.getElementById('sqr3').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr3"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">산소는 폐포에서 모세혈관으로 이동하고, 이산화 탄소는 모세혈관에서 폐포로 이동한다. 이산화 탄소는 날숨을 통해 몸 밖으로 나간다.</div><div class="kwline">🔑 핵심어: 폐포 · 모세혈관 · 산소 · 이산화</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">5</span>폐순환과 체순환의 경로를 각각 서술하시오.</div>
+<textarea class="qa-in" id="sq4" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',4)">채점</button><button class="btn b2" onclick="document.getElementById('sq4').value='';document.getElementById('sqr4').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr4"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">폐순환: 우심실 → 폐동맥 → 폐의 모세혈관 → 폐정맥 → 좌심방. 체순환: 좌심실 → 대동맥 → 온몸의 모세혈관 → 대정맥 → 우심방.</div><div class="kwline">🔑 핵심어: 우심실 · 폐동맥 · 폐정맥 · 좌심방 · 좌심실 · 대동맥 · 대정맥 · 우심방</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">6</span>영양소가 세포호흡에 쓰일 때 생기는 노폐물과, 각각이 몸 밖으로 나가는 과정을 서술하시오.</div>
+<textarea class="qa-in" id="sq5" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',5)">채점</button><button class="btn b2" onclick="document.getElementById('sq5').value='';document.getElementById('sqr5').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr5"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">탄수화물과 지방은 물과 이산화 탄소, 단백질은 물·이산화 탄소·암모니아를 만든다. 이산화 탄소와 물의 일부는 호흡계를 통해 날숨으로 나간다. 독성이 강한 암모니아는 간에서 독성이 약한 요소로 바뀌고, 요소는 콩팥에서 걸러져 오줌으로 나간다.</div><div class="kwline">🔑 핵심어: 이산화 · 날숨 · 암모니아 · 간 · 요소 · 콩팥 · 오줌</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">7</span>콩팥에서 오줌이 만들어지는 과정을 세 단계로 서술하시오.</div>
+<textarea class="qa-in" id="sq6" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',6)">채점</button><button class="btn b2" onclick="document.getElementById('sq6').value='';document.getElementById('sqr6').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr6"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">여과: 사구체에서 보먼주머니로 크기가 작은 물질이 이동한다. 재흡수: 세뇨관에서 포도당·아미노산·물 등 필요한 물질이 모세혈관으로 다시 흡수된다. 분비: 모세혈관에 남은 노폐물이 세뇨관으로 더 이동한다.</div><div class="kwline">🔑 핵심어: 여과 · 사구체 · 보먼주머니 · 재흡수 · 세뇨관 · 분비</div></details></div>
+<div class="card qcard"><div class="qq"><span class="num" style="background:#00897b">8</span>간이 하는 일을 두 가지 서술하시오.</div>
+<textarea class="qa-in" id="sq7" placeholder="여기에 답을 써 보세요"></textarea>
+<div class="row"><button class="btn b1" onclick="gradeX('sq',7)">채점</button><button class="btn b2" onclick="document.getElementById('sq7').value='';document.getElementById('sqr7').innerHTML=''">지우기</button></div>
+<div class="kwres" id="sqr7"></div>
+<details><summary>모범 답안 보기</summary><div class="ans">간은 쓸개즙을 만들어 지방의 소화를 돕는다. 또 독성이 강한 암모니아를 독성이 약한 요소로 바꾼다.</div><div class="kwline">🔑 핵심어: 쓸개즙 · 지방 · 암모니아 · 요소</div></details></div>
+</div></section>
+<section id="sub-chn" class="subj">
+<header><h1>🇨🇳 중국어 핵심 단어</h1><p>한어병음 쓰기 · 평가 12/9(수)</p><div class="prog"><i id="cpbar"></i></div><div class="progtxt" id="cptxt">병음 쓰기 맞힘 0 / 12</div></header>
+<nav class="snav xnav" data-g="chn"><button data-p="tone" class="on">🎵 성조 익히기</button><button data-p="word">📖 단어</button><button data-p="listen">🎧 반복듣기</button><button data-p="tq">🎯 성조 맞히기</button><button data-p="write">⌨️ 병음 쓰기</button></nav>
+<div class="speed" id="zhspeed">🔊 속도: <button data-r="0.5">느리게</button><button data-r="0.75" class="on">보통</button><button data-r="1">빠르게</button></div>
+<div class="xpane" data-g="chn" id="chn-tone"><div class="card"><div class="sumh" style="color:#d32f2f">🎵 4가지 성조 = 4가지 색 + 4가지 손동작</div><p class="guide">이 페이지의 모든 병음은 <b style="color:#e53935">1성 빨강</b> · <b style="color:#fb8c00">2성 주황</b> · <b style="color:#2e9d4a">3성 초록</b> · <b style="color:#1e63c6">4성 파랑</b> · <b style="color:#9e9e9e">경성 회색</b>으로 칠했어요.</p><div class="tone4">
+<div class="tbox" style="border-color:#e53935" onclick="zhSay('妈')">
+<div class="tnum" style="background:#e53935">1성</div>
+<div class="tbig" style="color:#e53935">mā</div><svg width="60" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="thz">妈 <small>엄마</small></div>
+<div class="thow"><b>높고 평평하게 쭉~</b></div><div class="tcue">🎵 의사 선생님 앞에서 '아~'</div><div class="tcue">✋ 손을 수평으로 쭉</div><div class="tplay">🔊 눌러서 듣기</div></div>
+<div class="tbox" style="border-color:#fb8c00" onclick="zhSay('麻')">
+<div class="tnum" style="background:#fb8c00">2성</div>
+<div class="tbig" style="color:#fb8c00">má</div><svg width="60" height="32" viewBox="0 0 34 32"><path d="M3 26 L31 5" fill="none" stroke="#fb8c00" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="thz">麻 <small>삼</small></div>
+<div class="thow"><b>아래에서 위로 쑥!</b></div><div class="tcue">❓ 되물을 때 '응?'</div><div class="tcue">👆 손을 아래→위로</div><div class="tplay">🔊 눌러서 듣기</div></div>
+<div class="tbox" style="border-color:#2e9d4a" onclick="zhSay('马')">
+<div class="tnum" style="background:#2e9d4a">3성</div>
+<div class="tbig" style="color:#2e9d4a">mǎ</div><svg width="60" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="thz">马 <small>말</small></div>
+<div class="thow"><b>낮게 내려갔다 살짝 올리기</b></div><div class="tcue">🤔 고개 끄덕 '아~하'</div><div class="tcue">✔️ 손으로 체크 표시</div><div class="tplay">🔊 눌러서 듣기</div></div>
+<div class="tbox" style="border-color:#1e63c6" onclick="zhSay('骂')">
+<div class="tnum" style="background:#1e63c6">4성</div>
+<div class="tbig" style="color:#1e63c6">mà</div><svg width="60" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="thz">骂 <small>욕하다</small></div>
+<div class="thow"><b>위에서 아래로 뚝!</b></div><div class="tcue">😠 화낼 때 '야!'</div><div class="tcue">👇 손을 위→아래로 탁</div><div class="tplay">🔊 눌러서 듣기</div></div>
+</div><div class="row"><button class="btn b1" onclick="zhSeq(['妈','麻','马','骂'])">▶ mā má mǎ mà 연속 듣기</button></div><div class="tbox" style="border-color:#9e9e9e;margin-top:10px"><div class="tnum" style="background:#9e9e9e">경성</div><svg width="40" height="32" viewBox="0 0 34 32"><circle cx="17" cy="18" r="5" fill="#9e9e9e"/></svg> 짧고 가볍게 툭 — 성조 표시 없음 (筷<b>子</b> kuài<b style="color:#9e9e9e">zi</b>)</div></div><div class="card"><div class="sumh" style="color:#d32f2f">✏️ 성조 표시는 어디에? 우선순위</div><div class="flow big"><span style="background:#ffebee"><b>a</b></span>›<span style="background:#ffebee"><b>e</b></span>›<span style="background:#ffebee"><b>o</b></span>›<span style="background:#fff3e0">i · u · ü</span></div><p class="guide">💡 "<b>아에오</b>가 먼저!" a가 있으면 a 위, 없으면 e, 그다음 o<br>예: gu<b>ā</b>n · fē<b>i</b>→f<b>ē</b>i · ti<b>ě</b> · hu<b>ǒ</b><br>i와 u가 나란히 있으면 <b>뒤에 있는 쪽</b>: shu<b>ǐ</b>, ji<b>ǔ</b><br>i 위에 성조를 쓸 때는 점을 빼요: j<b>ī</b>, x<b>í</b>ng</p></div><div class="card"><div class="sumh" style="color:#d32f2f">🎨 이번 시험 단어 성조 지도</div><div class="tmap">
+<div onclick="zhSay('地铁')"><span class="emoji2">🚇</span><b>지하철</b> <span class="py t4">dì</span> <span class="py t3">tiě</span></div>
+<div onclick="zhSay('火车')"><span class="emoji2">🚆</span><b>기차</b> <span class="py t3">huǒ</span> <span class="py t1">chē</span></div>
+<div onclick="zhSay('飞机')"><span class="emoji2">✈️</span><b>비행기</b> <span class="py t1">fēi</span> <span class="py t1">jī</span></div>
+<div onclick="zhSay('自行车')"><span class="emoji2">🚲</span><b>자전거</b> <span class="py t4">zì</span> <span class="py t2">xíng</span> <span class="py t1">chē</span></div>
+<div onclick="zhSay('公交车')"><span class="emoji2">🚌</span><b>버스</b> <span class="py t1">gōng</span> <span class="py t1">jiāo</span> <span class="py t1">chē</span></div>
+<div onclick="zhSay('筷子')"><span class="emoji2">🥢</span><b>젓가락</b> <span class="py t4">kuài</span> <span class="py t0">zi</span></div>
+<div onclick="zhSay('面包')"><span class="emoji2">🍞</span><b>빵</b> <span class="py t4">miàn</span> <span class="py t1">bāo</span></div>
+<div onclick="zhSay('有名')"><span class="emoji2">⭐</span><b>유명하다</b> <span class="py t3">yǒu</span> <span class="py t2">míng</span></div>
+<div onclick="zhSay('咖啡')"><span class="emoji2">☕</span><b>커피</b> <span class="py t1">kā</span> <span class="py t1">fēi</span></div>
+<div onclick="zhSay('好吃')"><span class="emoji2">😋</span><b>맛있다</b> <span class="py t3">hǎo</span> <span class="py t1">chī</span></div>
+<div onclick="zhSay('没有')"><span class="emoji2">🙅</span><b>없다</b> <span class="py t2">méi</span> <span class="py t3">yǒu</span></div>
+<div onclick="zhSay('水')"><span class="emoji2">💧</span><b>물</b> <span class="py t3">shuǐ</span></div>
+</div><p class="guide">💡 같은 성조 묶음: <b style="color:#e53935">1+1</b> 飞机·公交车·咖啡 / <b>4+…</b> 地铁·自行车·筷子·面包 / <b style="color:#2e9d4a">3+…</b> 火车·有名·好吃·水</p></div></div>
+<div class="xpane" data-g="chn" id="chn-word"><p class="guide">한자를 누르면 발음이 나와요. 성조 그래프 모양을 따라 손을 움직이며 소리 내 보세요!</p>
+<div class="card wcard"><span class="emoji">🚇</span>
+<div class="wmean">1. 지하철</div>
+<div class="hzrow" onclick="zhSay(C[0].hz)"><span class="hz t4">地</span><span class="hz t3">铁</span></div>
+<div class="pyrow"><span class="py t4">dì</span> <span class="py t3">tiě</span></div>
+<div class="kr">[띠 티에]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div></div>
+<div class="tip">💡 地 땅 + 铁 쇠 = 땅속 쇠 차</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[0].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[0].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[0].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🚆</span>
+<div class="wmean">2. 기차</div>
+<div class="hzrow" onclick="zhSay(C[1].hz)"><span class="hz t3">火</span><span class="hz t1">车</span></div>
+<div class="pyrow"><span class="py t3">huǒ</span> <span class="py t1">chē</span></div>
+<div class="kr">[훠 처]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 火 불 + 车 차 = 불(증기)로 가는 차</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[1].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[1].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[1].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">✈️</span>
+<div class="wmean">3. 비행기</div>
+<div class="hzrow" onclick="zhSay(C[2].hz)"><span class="hz t1">飞</span><span class="hz t1">机</span></div>
+<div class="pyrow"><span class="py t1">fēi</span> <span class="py t1">jī</span></div>
+<div class="kr">[페이 지]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 飞 날다 + 机 기계 = 나는 기계</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[2].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[2].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[2].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🚲</span>
+<div class="wmean">4. 자전거</div>
+<div class="hzrow" onclick="zhSay(C[3].hz)"><span class="hz t4">自</span><span class="hz t2">行</span><span class="hz t1">车</span></div>
+<div class="pyrow"><span class="py t4">zì</span> <span class="py t2">xíng</span> <span class="py t1">chē</span></div>
+<div class="kr">[쯔 싱 처]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 26 L31 5" fill="none" stroke="#fb8c00" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#fb8c00">2성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 自 스스로 + 行 가다 + 车 차 · 骑(qí) 자전거를 타다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[3].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[3].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[3].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🚌</span>
+<div class="wmean">5. 버스</div>
+<div class="hzrow" onclick="zhSay(C[4].hz)"><span class="hz t1">公</span><span class="hz t1">交</span><span class="hz t1">车</span></div>
+<div class="pyrow"><span class="py t1">gōng</span> <span class="py t1">jiāo</span> <span class="py t1">chē</span></div>
+<div class="kr">[꽁 쟈오 처]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 车(chē)가 붙으면 탈것! 기차·자전거·버스</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[4].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[4].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[4].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🥢</span>
+<div class="wmean">6. 젓가락</div>
+<div class="hzrow" onclick="zhSay(C[5].hz)"><span class="hz t4">筷</span><span class="hz t0">子</span></div>
+<div class="pyrow"><span class="py t4">kuài</span> <span class="py t0">zi</span></div>
+<div class="kr">[콰이 쯔]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><circle cx="17" cy="18" r="5" fill="#9e9e9e"/></svg><small style="color:#9e9e9e">경성</small></div></div>
+<div class="tip">💡 子(zi)는 짧고 가볍게 — 경성</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[5].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[5].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[5].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🍞</span>
+<div class="wmean">7. 빵</div>
+<div class="hzrow" onclick="zhSay(C[6].hz)"><span class="hz t4">面</span><span class="hz t1">包</span></div>
+<div class="pyrow"><span class="py t4">miàn</span> <span class="py t1">bāo</span></div>
+<div class="kr">[미엔 빠오]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 面 밀가루 + 包 싸다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[6].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[6].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[6].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">⭐</span>
+<div class="wmean">8. 유명하다</div>
+<div class="hzrow" onclick="zhSay(C[7].hz)"><span class="hz t3">有</span><span class="hz t2">名</span></div>
+<div class="pyrow"><span class="py t3">yǒu</span> <span class="py t2">míng</span></div>
+<div class="kr">[요우 밍]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 26 L31 5" fill="none" stroke="#fb8c00" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#fb8c00">2성</small></div></div>
+<div class="tip">💡 有 있다 + 名 이름 = 이름이 있다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[7].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[7].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[7].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">☕</span>
+<div class="wmean">9. 커피</div>
+<div class="hzrow" onclick="zhSay(C[8].hz)"><span class="hz t1">咖</span><span class="hz t1">啡</span></div>
+<div class="pyrow"><span class="py t1">kā</span> <span class="py t1">fēi</span></div>
+<div class="kr">[카 페이]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 소리 그대로 &#x27;카페(커피)&#x27;</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[8].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[8].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[8].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">😋</span>
+<div class="wmean">10. 맛있다</div>
+<div class="hzrow" onclick="zhSay(C[9].hz)"><span class="hz t3">好</span><span class="hz t1">吃</span></div>
+<div class="pyrow"><span class="py t3">hǎo</span> <span class="py t1">chī</span></div>
+<div class="kr">[하오 츠]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div></div>
+<div class="tip">💡 好 좋다 + 吃 먹다 = 먹기 좋다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[9].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[9].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[9].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🙅</span>
+<div class="wmean">11. 없다</div>
+<div class="hzrow" onclick="zhSay(C[10].hz)"><span class="hz t2">没</span><span class="hz t3">有</span></div>
+<div class="pyrow"><span class="py t2">méi</span> <span class="py t3">yǒu</span></div>
+<div class="kr">[메이 요우]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 26 L31 5" fill="none" stroke="#fb8c00" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#fb8c00">2성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div></div>
+<div class="tip">💡 没 없다 + 有 있다 → 없다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[10].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[10].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[10].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">💧</span>
+<div class="wmean">12. 물</div>
+<div class="hzrow" onclick="zhSay(C[11].hz)"><span class="hz t3">水</span></div>
+<div class="pyrow"><span class="py t3">shuǐ</span></div>
+<div class="kr">[쉐이]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div></div>
+<div class="tip">💡 3성 — 낮게 내려갔다 올라오기</div>
+<div class="row"><button class="btn b1" onclick="zhSay(C[11].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(C[11].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(C[11].hz)">🔁 3번</button></div></div>
+<div class="card wcard"><span class="emoji">🤤</span>
+<div class="wmean">⭐ 보너스 너무 맛있다!</div>
+<div class="hzrow" onclick="zhSay(B[0].hz)"><span class="hz t4">太</span><span class="hz t3">好</span><span class="hz t1">吃</span><span class="hz t0">了</span></div>
+<div class="pyrow"><span class="py t4">tài</span> <span class="py t3">hǎo</span> <span class="py t1">chī</span> <span class="py t0">le</span></div>
+<div class="kr">[타이 하오 츠 러]</div>
+<div class="tcrow"><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 5 L31 27" fill="none" stroke="#1e63c6" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#1e63c6">4성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 12 Q 13 34 31 6" fill="none" stroke="#2e9d4a" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#2e9d4a">3성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 6 L31 6" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg><small style="color:#e53935">1성</small></div><div class="tc"><svg width="34" height="32" viewBox="0 0 34 32"><circle cx="17" cy="18" r="5" fill="#9e9e9e"/></svg><small style="color:#9e9e9e">경성</small></div></div>
+<div class="tip">💡 太 … 了 = 너무 ~하다</div>
+<div class="row"><button class="btn b1" onclick="zhSay(B[0].hz)">🔊 듣기</button><button class="btn b2" onclick="zhSay(B[0].hz,0.55)">🐢 천천히</button><button class="btn b2" onclick="zhRep(B[0].hz)">🔁 3번</button></div></div>
+</div>
+<div class="xpane" data-g="chn" id="chn-listen"><div class="card" style="text-align:center">
+<div style="font-size:56px" id="zle">🎧</div><div class="wmean" id="zlm">뜻 → 중국어 2번 순서로 12단어를 계속 들려줘요</div>
+<div class="hzrow" id="zlh" style="justify-content:center"></div><div class="pyrow" id="zlp"></div><div class="kr" id="zlk"></div>
+<label style="font-size:17px;color:#555"><input type="checkbox" id="zlHide"> 병음 가리고 먼저 말해 보기 (3초)</label>
+<div class="row"><button class="btn b1" id="zlgo" onclick="zhListen()">▶ 반복 듣기 시작</button></div></div></div>
+<div class="xpane" data-g="chn" id="chn-tq"><div class="card" style="text-align:center">
+<div class="progtxt" id="tqs"></div><div style="font-size:56px" id="tqe"></div><div class="wmean" id="tqm"></div>
+<div class="hzrow" id="tqh" style="justify-content:center"></div><div class="pyrow" id="tqp" style="color:#333"></div>
+<button class="btn b2" onclick="zhSay(TQ.cur.hz)">🔊 다시 듣기</button>
+<p class="guide">소리를 듣고 알맞은 성조 모양을 고르세요!</p><div id="tqo" class="tqo"></div><div class="fb" id="tqfb"></div>
+<div class="row"><button class="btn b1" onclick="tqNext()">다음 문제 ▶</button></div></div></div>
+<div class="xpane" data-g="chn" id="chn-write"><div class="card">
+<p class="guide">📱 성조는 <b>숫자</b>로 써도 돼요: <b>di4tie3</b> → dìtiě (경성은 숫자 없이)<br>아래 성조 키보드로 직접 넣어도 OK!</p>
+<div class="progtxt" id="pws"></div><div style="text-align:center"><span style="font-size:56px" id="pwe"></span><div class="wmean" id="pwm" style="font-size:28px"></div><div class="hzrow" id="pwh" style="justify-content:center"></div></div>
+<input class="t" id="pwi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="병음을 쓰세요 (예: di4tie3)" oninput="pwPreview()" onkeydown="if(event.key==='Enter')pwCheck()">
+<div class="pyprev" id="pwv"></div>
+<div class="tkb" id="tkb"></div>
+<div class="fb" id="pwfb"></div>
+<div class="row" id="pwbtn"><button class="btn b2" onclick="zhSay(PW.cur.hz)">🔊 힌트 듣기</button><button class="btn b1" onclick="pwCheck()">채점</button></div></div></div>
+</section>
+</div>
+
+<script>
+const S=[
+ {ko:"너는 왜 그렇게 행복해?",en:"Why are you so happy?",pr:"와이 아 유 쏘 해피?",emo:"😊",
+  ch:[["Why","왜"],["are you","너는 ~이니"],["so","그렇게"],["happy","행복한"]],
+  tip:"의문사 Why + are you ~? 순서! 질문이니까 물음표(?) 잊지 말기",blank:[0,2]},
+ {ko:"나는 영어 말하기를 잘한다.",en:"I am good at speaking English.",pr:"아이 엠 굿 앳 스피킹 잉글리시.",emo:"🗣️",
+  ch:[["I am","나는 ~이다"],["good at","~을 잘하는"],["speaking","말하는 것"],["English","영어"]],
+  tip:"good at 뒤에는 동사에 -ing! speak → speaking. English는 대문자 E",blank:[2,3]},
+ {ko:"나도 그렇게 느껴.",en:"I feel the same way.",pr:"아이 필 더 세임 웨이.",emo:"🤝",
+  ch:[["I","나는"],["feel","느끼다"],["the same","똑같은"],["way","방식"]],
+  tip:"'똑같은 방식으로 느껴' = 나도 그래! same 앞에 the 꼭 넣기",blank:[2,4]},
+ {ko:"조금 더 알려 줄래?",en:"Can you tell me about it?",pr:"캔 유 텔 미 어바웃 잇?",emo:"🙋",
+  ch:[["Can you","~해 줄래?"],["tell","말하다"],["me","나에게"],["about","~에 대하여"],["it","그것"]],
+  tip:"Can you ~? = ~해 줄래? 부탁하는 질문. 물음표(?) 잊지 말기",blank:[2,4]},
+ {ko:"잠시만 생각할 시간을 줘.",en:"Let me think.",pr:"렛 미 띵크.",emo:"🤔",
+  ch:[["Let","~하게 하다"],["me","내가"],["think","생각하다"]],
+  tip:"짧지만 중요! Let me + 동사 = 내가 ~할게. th는 혀를 살짝 물고 '띵크'",blank:[0,2]},
+ {ko:"나는 역사 시험을 망쳤어.",en:"I messed up my history test.",pr:"아이 메쓰드 업 마이 히스토리 테스트.",emo:"😵",tag:"괄호넣기",
+  ch:[["I","나는"],["messed up","~을 망쳤다"],["my","나의"],["history","역사"],["test","시험"]],
+  tip:"⭐ 괄호 넣기 문제! mess up(망치다)의 과거형 messed up — s가 두 개, 끝에 -ed",blank:[1,2]},
+ {ko:"우리는 플라스틱 병을 재활용해야 한다.",en:"We should recycle plastic bottles.",pr:"위 슈드 리싸이클 플래스틱 바틀즈.",emo:"♻️",tag:"순서배열",
+  ch:[["We","우리는"],["should","~해야 한다"],["recycle","재활용하다"],["plastic","플라스틱"],["bottles","병들"]],
+  tip:"⭐ 순서 배열 문제! 누가(We) → 해야 한다(should) → 무엇을 하다(recycle) → 무엇을(plastic bottles). 병이 여러 개라 bottles (s!)",blank:[1,2]}
+];
+
+/* 저장 */
+let mem={};try{mem=JSON.parse(localStorage.getItem("eng7mem")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("eng7mem",JSON.stringify(mem))}catch(e){}updProg()}
+function mark(i,v){mem[i]=v;save()}
+function updProg(){const n=Object.values(mem).filter(Boolean).length;
+ document.getElementById("pbar").style.width=(n/7*100)+"%";
+ document.getElementById("ptxt").textContent="외운 문장 "+n+" / 7"+(n==7?" 🎉 완벽해요!":"")}
+
+/* 발음 */
+let rate=0.8,voice=null;
+function pickVoice(){if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices();
+ voice=v.find(x=>/en-US/i.test(x.lang)&&/Samantha|Google|Female/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,lang,cb){if(!window.speechSynthesis){alert("이 화면에서는 소리가 지원되지 않아요. 다른 브라우저로 열어 주세요.");return}
+ const u=new SpeechSynthesisUtterance(t);
+ if(lang==="ko"){u.lang="ko-KR";u.rate=1}else{u.lang="en-US";u.rate=rate;if(voice)u.voice=voice}
+ if(cb)u.onend=cb;speechSynthesis.speak(u)}
+function stopSay(){if(window.speechSynthesis)speechSynthesis.cancel()}
+document.querySelectorAll(".speed button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".speed button").forEach(x=>x.classList.remove("on"));b.classList.add("on");rate=+b.dataset.r});
+
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/"/g,"&quot;");
+const app=document.getElementById("app");
+let mode="study";
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ stopSay();listenOn=false;mode=b.dataset.m;render();window.scrollTo(0,0)});
+
+function chunkHTML(s){return '<div class="chunks">'+s.ch.map((c,k)=>
+ `<button class="chunk c${k%6}" onclick="say('${c[0].replace(/'/g,"\\'")}')"><b>${c[0]}</b><small>${c[1]}</small></button>`).join("")+'</div>'}
+
+/* 1. 문장보기 */
+function study(){app.innerHTML=S.map((s,i)=>`
+ <div class="card"><span class="emoji">${s.emo}</span>
+  <div><span class="num">${i+1}</span><span class="ko">${s.ko}</span>${s.tag?`<span class="tag">${s.tag}</span>`:""}${mem[i]?'<span class="done">✔ 외움</span>':""}</div>
+  <div class="en">${s.en}</div><div class="pr">[${s.pr}]</div>
+  ${chunkHTML(s)}
+  <div class="tip">💡 ${s.tip}</div>
+  <div class="row"><button class="btn b1" onclick="say(S[${i}].en)">🔊 듣기</button>
+  <button class="btn b2" onclick="rep3(${i})">🔁 3번 듣기</button>
+  <button class="btn ${mem[i]?'b2':'b3'}" onclick="mark(${i},${!mem[i]});study()">${mem[i]?'다시 외울래':'✔ 외웠어요'}</button></div>
+ </div>`).join("")+`<p class="note">색깔 단어 조각을 누르면 그 부분만 발음해 줘요.</p>`}
+function rep3(i){stopSay();let n=0;const go=()=>{if(n++<3)say(S[i].en,"en",()=>setTimeout(go,700))};go()}
+
+/* 2. 반복듣기 */
+let listenOn=false,li=0;
+function listen(){app.innerHTML=`<div class="card" style="text-align:center">
+ <div style="font-size:50px" id="le">🎧</div>
+ <div class="listen-ko" id="lk">한국어 → 영어 순서로 7문장을 계속 들려줘요</div>
+ <div class="listen-now" id="ln"></div><div class="pr" id="lp"></div>
+ <label style="font-size:14px;color:#555"><input type="checkbox" id="hideEn"> 영어 가리고 먼저 말해보기 (3초 쉬고 정답)</label>
+ <div class="row"><button class="btn b1" id="lgo" onclick="toggleListen()">▶ 반복 듣기 시작</button></div></div>`}
+function toggleListen(){listenOn=!listenOn;document.getElementById("lgo").textContent=listenOn?"⏸ 멈추기":"▶ 반복 듣기 시작";
+ if(listenOn){li=0;playNext()}else stopSay()}
+function playNext(){if(!listenOn||mode!=="listen")return;const s=S[li],hide=document.getElementById("hideEn").checked;
+ document.getElementById("le").textContent=s.emo;document.getElementById("lk").textContent=(li+1)+". "+s.ko;
+ document.getElementById("ln").textContent=hide?"❓ 영어로 말해 보세요":s.en;document.getElementById("lp").textContent=hide?"":"["+s.pr+"]";
+ say(s.ko,"ko",()=>setTimeout(()=>{if(!listenOn)return;
+  const reveal=()=>{document.getElementById("ln").textContent=s.en;document.getElementById("lp").textContent="["+s.pr+"]";
+   say(s.en,"en",()=>setTimeout(()=>say(s.en,"en",()=>setTimeout(()=>{li=(li+1)%7;playNext()},1500)),900))};
+  hide?setTimeout(()=>listenOn&&reveal(),3000):reveal()},500))}
+
+/* 3. 플래시카드 */
+let fq=[],fi=0,flip=false;
+function flash(){fq=shuffle([0,1,2,3,4,5,6]);fi=0;flip=false;drawFlash()}
+function drawFlash(){if(fi>=fq.length){app.innerHTML=`<div class="card flash"><div style="font-size:50px">🎉</div><div class="big">한 바퀴 끝!</div><div class="row" style="width:100%"><button class="btn b1" onclick="flash()">다시 섞어서 하기</button></div></div>`;return}
+ const i=fq[fi],s=S[i];
+ app.innerHTML=`<div class="progtxt">${fi+1} / ${fq.length}</div>
+ <div class="card flash" onclick="flip=!flip;drawFlash();if(flip)say(S[${i}].en)">
+  <div style="font-size:46px">${s.emo}</div>
+  ${flip?`<div class="big" style="color:#1d3fa8">${s.en}</div><div class="pr">[${s.pr}]</div>${chunkHTML(s)}`
+        :`<div class="big">${s.ko}</div><div class="hint">머릿속으로 영어 문장을 말해 보고<br>카드를 눌러 정답 확인!</div>`}
+ </div>
+ ${flip?`<div class="row"><button class="btn b4" onclick="mark(${i},false);fq.push(${i});fi++;flip=false;drawFlash()">😅 아직 헷갈려 (다시)</button>
+ <button class="btn b3" onclick="mark(${i},true);fi++;flip=false;drawFlash()">😎 알았어!</button></div>`:""}`}
+
+/* 4. 순서배열 */
+let oi=6,picked=[],pool=[];
+function order(){app.innerHTML=`<div class="card">
+ <div class="row" style="margin-top:0">${S.map((s,i)=>`<button class="btn ${i==oi?'b1':'b2'}" style="flex:0 0 auto;padding:7px 11px" onclick="oi=${i};order()">${i+1}</button>`).join("")}</div>
+ <p style="margin:12px 0 0"><span class="emoji">${S[oi].emo}</span><span class="ko">${S[oi].ko}</span></p>
+ <div class="slot" id="slot"></div><div class="pool" id="pool"></div>
+ <div class="fb" id="ofb"></div>
+ <div class="row"><button class="btn b2" onclick="order()">↺ 다시</button><button class="btn b1" onclick="checkOrder()">정답 확인</button></div></div>
+ <p class="note">단어를 순서대로 눌러 문장을 만들어요. 위 칸의 단어를 누르면 빠져요.</p>`;
+ const words=S[oi].en.replace(/[.?]/g,"").split(" ");picked=[];pool=shuffle(words.map((w,k)=>({w,k})));drawOrder()}
+function drawOrder(){document.getElementById("slot").innerHTML=picked.map((o,k)=>`<button class="w" onclick="pool.push(picked.splice(${k},1)[0]);drawOrder()">${o.w}</button>`).join("");
+ document.getElementById("pool").innerHTML=pool.map((o,k)=>`<button class="w" onclick="picked.push(pool.splice(${k},1)[0]);drawOrder()">${o.w}</button>`).join("")}
+function checkOrder(){const fb=document.getElementById("ofb"),ans=norm(S[oi].en),me=norm(picked.map(o=>o.w).join(" "));
+ if(pool.length){fb.className="fb no";fb.textContent="단어를 모두 놓아 주세요!";return}
+ if(me===ans){fb.className="fb ok";fb.innerHTML="⭕ 정답! "+S[oi].en;say(S[oi].en);mark(oi,true)}
+ else{fb.className="fb no";fb.innerHTML="❌ 다시 해볼까요? 힌트: "+S[oi].ch.map(c=>c[1]).join(" → ")}}
+
+/* 5. 빈칸 */
+let bset=[];
+function blank(){bset=S.map((s,i)=>{const w=s.en.replace(/[.?]/g,"").split(" ");
+ // 6번은 messed up 두 칸 고정
+ let idx=i===5?[1,2]:shuffle(w.map((_,k)=>k)).slice(0,Math.min(2,w.length-1)).sort((a,b)=>a-b);return {w,idx}});
+ app.innerHTML=S.map((s,i)=>{const b=bset[i];const end=s.en.slice(-1);
+  return `<div class="card"><span class="emoji">${s.emo}</span><div><span class="num">${i+1}</span><span class="ko">${s.ko}</span>${s.tag?`<span class="tag">${s.tag}</span>`:""}</div>
+  <div style="font-size:23px;font-weight:700;margin-top:10px;line-height:2.2">${b.w.map((x,k)=>b.idx.includes(k)?`<input class="blank" id="b${i}_${k}" autocomplete="off" autocapitalize="off" spellcheck="false">`:x).join(" ")}${end}</div>
+  <div class="fb" id="bf${i}"></div></div>`}).join("")+
+ `<div class="row"><button class="btn b2" onclick="blank()">🔀 다른 빈칸</button><button class="btn b1" onclick="checkBlank()">채점하기</button></div>`}
+function checkBlank(){let score=0;S.forEach((s,i)=>{const b=bset[i];let ok=true;
+ b.idx.forEach(k=>{const el=document.getElementById(`b${i}_${k}`);const r=norm(el.value)===norm(b.w[k]);
+  el.style.borderBottomColor=r?"#18a35f":"#e04848";if(!r)ok=false});
+ const f=document.getElementById("bf"+i);f.className="fb "+(ok?"ok":"no");f.textContent=ok?"⭕ 정답":"❌ 정답: "+s.en;if(ok)score++});
+ setTimeout(()=>alert(`7문제 중 ${score}개 맞았어요! ${score==7?"🎉 완벽!":"틀린 문장은 다시 연습해요 💪"}`),100)}
+
+/* 6. 쓰기시험 */
+let wq=[],wi=0,wscore=0;
+function writeTest(){wq=shuffle([0,1,2,3,4,5,6]);wi=0;wscore=0;drawWrite()}
+function drawWrite(){if(wi>=7){app.innerHTML=`<div class="card flash"><div style="font-size:50px">${wscore==7?"🏆":"💪"}</div><div class="big">${wscore} / 7 점</div><div class="hint" style="color:#666">${wscore==7?"시험 준비 끝! 실전도 이렇게만!":"틀린 문장은 문장보기에서 다시 확인해요"}</div><div class="row" style="width:100%"><button class="btn b1" onclick="writeTest()">다시 시험 보기</button></div></div>`;return}
+ const i=wq[wi],s=S[i];
+ app.innerHTML=`<div class="progtxt">${wi+1} / 7 · 점수 ${wscore}</div><div class="card">
+ <span class="emoji">${s.emo}</span><div class="ko">${s.ko}</div>
+ <p style="font-size:16px;color:#888;margin:4px 0 0">영어 문장 전체를 써 보세요 (대문자·마침표까지!)</p>
+ <input class="t" id="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="여기에 영어로 쓰기" onkeydown="if(event.key==='Enter')checkWrite()">
+ <div class="fb" id="wfb"></div><div class="diff" id="wd" style="font-size:21px;margin-top:6px"></div>
+ <div class="row" id="wbtn"><button class="btn b2" onclick="hintW()">💡 첫 단어 힌트</button><button class="btn b1" onclick="checkWrite()">채점</button></div></div>`;
+ document.getElementById("wt").focus()}
+function hintW(){const s=S[wq[wi]];document.getElementById("wfb").className="fb";document.getElementById("wfb").textContent="힌트: "+s.ch.map(c=>c[0][0]+"…").join(" ")}
+function checkWrite(){const i=wq[wi],s=S[i],v=document.getElementById("wt").value.trim();if(!v)return;
+ const exact=v.replace(/\s+/g," ")===s.en,loose=norm(v)===norm(s.en);
+ const fb=document.getElementById("wfb");
+ if(exact){fb.className="fb ok";fb.textContent="⭕ 완벽해요!";wscore++;mark(i,true)}
+ else if(loose){fb.className="fb ok";fb.textContent="🔺 단어는 맞았어요! 대문자·문장부호를 확인해요";wscore++}
+ else{fb.className="fb no";fb.textContent="❌ 아쉬워요";mark(i,false)}
+ // 단어 비교
+ const a=s.en.replace(/[.?]/g,"").split(" "),m=v.replace(/[.?!,]/g,"").split(/\s+/);
+ document.getElementById("wd").innerHTML="정답: "+a.map((w,k)=>`<span class="${m[k]&&m[k].toLowerCase()===w.toLowerCase()?'g':'m'}">${w}</span>`).join("")+s.en.slice(-1)+
+  `<div class="pr" style="margin-top:4px">[${s.pr}]</div>`;
+ say(s.en);
+ document.getElementById("wbtn").innerHTML=`<button class="btn b1" onclick="wi++;drawWrite()">다음 문제 ▶</button>`}
+
+/* 7. 말하기 */
+let si=0,rec=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function speak(){const s=S[si];
+ app.innerHTML=`<div class="card" style="text-align:center">
+ <div class="row" style="margin-top:0;justify-content:center">${S.map((x,i)=>`<button class="btn ${i==si?'b1':'b2'}" style="flex:0 0 auto;padding:7px 11px" onclick="si=${i};speak()">${i+1}</button>`).join("")}</div>
+ <div style="font-size:46px;margin-top:10px">${s.emo}</div><div class="ko">${s.ko}</div>
+ <div class="listen-now">${s.en}</div><div class="pr">[${s.pr}]</div>
+ <button class="btn b2" onclick="say(S[si].en)">🔊 먼저 들어보기</button>
+ ${SR?`<button class="mic" id="mic" onclick="startRec()">🎤</button><div style="font-size:16px;color:#888">마이크를 누르고 영어로 말해 보세요</div>`
+     :`<div class="tip" style="text-align:left;margin-top:14px">🎤 이 화면(카톡)에서는 음성 인식이 안 돼요. 대신 <b>듣고 → 따라 말하고 → 스스로 체크</b>해요!<br>음성 채점을 쓰려면 ⋮ → "다른 브라우저로 열기"(크롬/사파리)</div>
+       <div class="row"><button class="btn b4" onclick="si=(si+1)%7;speak()">😅 아직 어려워</button><button class="btn b3" onclick="mark(si,true);si=(si+1)%7;speak()">😎 잘 말했어!</button></div>`}
+ <div class="fb" id="sfb"></div></div>`}
+function startRec(){if(rec){rec.abort();rec=null}
+ rec=new SR();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=3;
+ const mic=document.getElementById("mic"),fb=document.getElementById("sfb");mic.classList.add("rec");fb.className="fb";fb.textContent="듣고 있어요…";
+ rec.onresult=e=>{const alts=[...e.results[0]].map(r=>r.transcript);const ans=norm(S[si].en).split(" ");
+  let best=0,heard=alts[0];alts.forEach(t=>{const h=norm(t).split(" ");const hit=ans.filter(w=>h.includes(w)).length/ans.length;if(hit>best){best=hit;heard=t}});
+  const p=Math.round(best*100);fb.className="fb "+(p>=80?"ok":"no");
+  fb.innerHTML=`들린 말: "${heard}"<br>${p>=100?"🏆 완벽한 발음!":p>=80?"👍 아주 좋아요! ("+p+"%)":"🔁 다시 해볼까요? ("+p+"%)"}`;
+  if(p>=80)mark(si,true)};
+ rec.onerror=()=>{fb.className="fb no";fb.textContent="마이크 권한을 허용하고 다시 눌러 주세요"};
+ rec.onend=()=>mic&&mic.classList.remove("rec");
+ rec.start()}
+
+function render(){({study,listen,flash,order,blank,write:writeTest,speak})[mode]()}
+try{updProg();render();}catch(e){console.log(e)}
+
+/* ===== 과목 전환 + 한국사 ===== */
+(function(){
+document.documentElement.classList.add('js');
+const SQ=["신문왕이 왕권을 강화하기 위해 실시한 정책을 <b>세 가지</b> 서술하시오.", "관료전과 녹읍의 차이점을 쓰고, 녹읍 폐지가 왕권 강화에 도움이 된 이유를 서술하시오.", "통일 이후 신라 중앙 정치의 운영 방식과 감찰 제도의 정비에 대해 서술하시오.", "통일 신라의 지방 행정 조직인 9주 5소경 체제를 설명하고, 5소경을 둔 목적을 서술하시오.", "통일 신라의 중앙군인 9서당 구성의 특징과 그 의미를 서술하시오.", "발해의 건국 과정과, 이로써 전개된 시대의 이름을 서술하시오.", "발해 무왕과 문왕의 대외 정책을 비교하여 서술하시오.", "발해가 '해동성국'이라고 불리게 된 배경과 그 뜻을 서술하시오.", "발해 중앙 정치 기구의 특징을 당의 제도와 비교하여 서술하시오.", "발해의 지방 행정 조직을 서술하시오.", "발해가 멸망한 원인과 시기를 서술하시오.", "8세기 후반 이후 신라의 왕권이 약화된 과정을 서술하시오.", "〈자료〉 원종과 애노의 난(889)이 일어난 원인을 본문에서 찾아 서술하시오.", "신라 말 호족이 등장한 배경과 호족의 특징을 서술하시오.", "교종과 선종의 차이를 쓰고, 신라 말 선종을 후원한 세력을 쓰시오.", "신라 말 6두품 출신 학자들의 동향을 서술하시오.", "후삼국의 성립 과정을 서술하시오.", "〈사료〉 헌덕왕 14년 웅천주 도독 김헌창이 반란을 일으킨 이유와 그 반란이 보여 주는 신라 말의 모습을 서술하시오.", "조선 중앙 정치에서 의정부와 6조의 역할을 비교하여 서술하시오.", "조선 6조의 이름과 각각 담당한 일을 쓰시오.", "조선의 3사를 구성하는 기구와 그 역할, 설치 의미를 서술하시오.", "승정원과 의금부의 역할을 쓰고, 두 기구의 공통된 기능을 서술하시오.", "조선 지방 행정 조직의 특징을 고려와 비교하여 서술하시오.", "관찰사와 수령의 역할을 각각 서술하시오.", "유향소의 구성과 기능을 서술하시오.", "조선의 관리 선발 제도 세 가지를 쓰고, 음서의 특징을 고려와 비교하여 서술하시오.", "조선 과거 시험의 종류와 응시 자격, 실제 응시자의 모습을 서술하시오.", "상피제의 내용과 실시 목적을 서술하시오."], SKW=[["김흠돌", "숙청", "관료전", "녹읍", "국학"], ["조세", "노동력", "경제적 기반|경제 기반", "약화"], ["집사부", "중시|시중", "사정부", "감찰"], ["9주", "지방관", "촌주", "금성", "치우친|치우침", "균형"], ["신라인", "고구려", "백제", "포용|통합"], ["대조영", "고구려 유민|고구려유민", "말갈", "동모산", "남북국"], ["대립", "영토", "산둥반도", "친선", "문물"], ["선왕", "말갈", "고구려 옛 땅|고구려 옛땅", "동쪽", "융성"], ["3성 6부|3성6부", "독자", "정당성", "대내상", "유교"], ["5경", "15부", "62주", "지방관", "촌장"], ["내분", "거란", "926"], ["무열왕", "반란", "왕위 쟁탈|왕위쟁탈", "상대등"], ["수탈", "재정", "세금", "독촉|공물", "농민"], ["통제력", "성주", "장군", "행정권", "군사권", "선종"], ["교리", "참선", "깨달음", "호족"], ["유교", "골품제", "개혁", "은거|반신라", "호족"], ["견훤", "완산주", "후백제", "궁예", "송악", "후고구려"], ["김주원", "왕", "불만", "왕위 쟁탈|왕위쟁탈"], ["의정부", "재상", "합의", "총괄", "6조", "집행"], ["이조", "호조", "예조", "병조", "형조", "공조"], ["사헌부", "사간원", "홍문관", "언론", "독점|부정"], ["승정원", "비서", "의금부", "사법", "왕권"], ["8도", "모든 군현|모든군현", "수령", "향·부곡·소|향부곡소|부곡", "향리"], ["관찰사", "감독", "수령", "사법", "군사"], ["양반", "자치", "수령", "향리", "풍속"], ["과거", "천거", "음서", "줄|축소", "승진", "능력"], ["문과", "무과", "잡과", "천인", "양인", "양반"], ["친인척|가족", "관서", "출신 지역|출신지역", "공정", "부정|집중"]];
+let sm={};try{sm=JSON.parse(localStorage.getItem('socmem')||'{}')}catch(e){}
+function ssave(){try{localStorage.setItem('socmem',JSON.stringify(sm))}catch(e){}sprog()}
+function sprog(){const n=Object.values(sm).filter(Boolean).length,t=SKW.length;
+ document.getElementById('spbar').style.width=(n/t*100)+'%';
+ document.getElementById('sptxt').textContent='맞힌 서술형 '+n+' / '+t+(n==t?' 🎉':'')}
+const nz=s=>s.replace(/\s+/g,'').replace(/[·ㆍ.,()\-]/g,'');
+window.gradeQ=function(i){const v=nz(document.getElementById('qa'+i).value);const box=document.getElementById('kr'+i);
+ if(!v){box.innerHTML='<span class="miss">먼저 답을 써 주세요</span>';return}
+ let hit=0;const out=SKW[i].map(k=>{const alts=k.split('|');const ok=alts.some(a=>v.includes(nz(a)));if(ok)hit++;
+  return '<span class="'+(ok?'hit':'miss')+'">'+(ok?'✔ ':'✘ ')+alts[0]+'</span>'}).join('');
+ const p=Math.round(hit/SKW[i].length*100);
+ box.innerHTML='<div style="font-weight:800;margin-bottom:4px">'+(p==100?'🏆 핵심어 모두 포함!':p>=60?'👍 거의 다 왔어요 ('+hit+'/'+SKW[i].length+')':'🔁 핵심어를 더 넣어 봐요 ('+hit+'/'+SKW[i].length+')')+'</div>'+out;
+ sm[i]=(p==100);ssave();
+ try{const d=JSON.parse(localStorage.getItem('socdraft')||'{}');d[i]=document.getElementById('qa'+i).value;localStorage.setItem('socdraft',JSON.stringify(d))}catch(e){}};
+window.clearQ=function(i){document.getElementById('qa'+i).value='';document.getElementById('kr'+i).innerHTML=''};
+try{const d=JSON.parse(localStorage.getItem('socdraft')||'{}');Object.keys(d).forEach(i=>{const el=document.getElementById('qa'+i);if(el)el.value=d[i]})}catch(e){}
+
+/* 과목 탭 */
+function showSubj(s){document.querySelectorAll('.subjbar button').forEach(b=>b.classList.toggle('on',b.dataset.subj===s));
+ document.querySelectorAll('.subj').forEach(x=>x.classList.toggle('show',x.id==='sub-'+s));
+ if(window.speechSynthesis)speechSynthesis.cancel();if(window.zhStop)zhStop();
+ try{localStorage.setItem('hubsubj',s)}catch(e){};window.scrollTo(0,0)}
+document.querySelectorAll('.subjbar button').forEach(b=>b.onclick=()=>showSubj(b.dataset.subj));
+let start='eng';try{start=localStorage.getItem('hubsubj')||'eng'}catch(e){}
+if(['#soc','#sci','#chn','#eng'].includes(location.hash))start=location.hash.slice(1);if(location.hash==='#eng')start='eng';
+showSubj(start);
+
+/* 한국사 메뉴 */
+let cur='sum',unit='all';
+function showPane(){document.querySelectorAll('.spane').forEach(p=>p.classList.toggle('show',p.id==='sp-'+cur));
+ document.getElementById('ufilter').style.display=(cur==='mt'||cur==='rv')?'none':'flex';
+ document.querySelectorAll('#sub-soc [data-u]').forEach(el=>{if(el.tagName==='BUTTON')return;el.style.display=(unit==='all'||el.dataset.u===unit)?'':'none'})}
+document.querySelectorAll('#snav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#snav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.s;showPane();window.scrollTo(0,0)});
+document.querySelectorAll('#ufilter button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ufilter button').forEach(x=>x.classList.remove('on'));b.classList.add('on');unit=b.dataset.u;showPane()});
+showPane();sprog();
+
+
+window.toggleRvHide=function(){const l=document.getElementById('sp-rv');const on=l.classList.toggle('rvhide');
+ document.querySelectorAll('#sp-rv .rva').forEach(x=>x.classList.remove('peek'));
+ document.getElementById('rvHide').textContent=on?'👀 정답 보이기':'🙈 정답 가리기'};
+window.rvRestore=function(){const b=document.getElementById('rvList');if(window._rvOrig)b.innerHTML=window._rvOrig;window.scrollTo(0,0)};
+window.rvShuffle=function(){if(!window._rvOrig)window._rvOrig=document.getElementById('rvList').innerHTML;const l=document.getElementById('sp-rv');if(!l.classList.contains('rvhide'))toggleRvHide();
+ const box=document.getElementById('rvList');const all=[...box.querySelectorAll('.rv')].map(r=>{const c=r.cloneNode(true);c.style.setProperty('--ec',getComputedStyle(r.parentNode).getPropertyValue('--ec'));return c});
+ for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+ box.innerHTML='<div class="era" style="--ec:#333"><div class="erah">🔀 랜덤 퀴즈 <button class="btn b2" style="font-size:15px;padding:6px 10px" onclick="rvRestore()">시대순으로</button></div></div>';
+ all.forEach(c=>box.firstChild.appendChild(c));window.scrollTo(0,0)};
+
+/* 연결하기 */
+const M=[["선왕", "㉡ 발해의 영토를 크게 넓혀 고구려 옛 땅을 대부분 차지하였다."], ["신문왕", "㉢ 김흠돌의 난을 계기로 귀족을 숙청하고 통치 체제를 정비하였다."], ["장수왕", "㉣ 남쪽으로 영역을 확장하며 평양으로 천도하고 한강 유역을 차지하였다."], ["진흥왕", "㉠ 한강 유역을 장악하고, 대가야를 정복하였다."]];let mSel=null;
+window.initMatch=function(){mSel=null;const L=document.getElementById('mtL'),R=document.getElementById('mtR');
+ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ L.innerHTML=M.map((m,i)=>'<button data-i="'+i+'">'+m[0]+'</button>').join('');
+ R.innerHTML=sh(M.map((m,i)=>[m[1],i])).map(x=>'<button data-i="'+x[1]+'">'+x[0]+'</button>').join('');
+ document.getElementById('mtfb').textContent='';
+ L.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;L.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mSel=b});
+ R.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!mSel||b.classList.contains('done'))return;const fb=document.getElementById('mtfb');
+  if(b.dataset.i===mSel.dataset.i){b.classList.add('done');mSel.classList.add('done');mSel.classList.remove('sel');mSel=null;fb.className='fb ok';
+   fb.textContent=R.querySelectorAll('.done').length===M.length?'🎉 모두 맞혔어요!':'⭕ 정답!'}
+  else{fb.className='fb no';fb.textContent='❌ 다시 생각해 봐요'}})};
+initMatch();
+})();
+
+
+/* ===== 과학·중국어 공통 ===== */
+(function(){
+const SCIKW=[["소화계", "호흡계", "순환계", "배설계", "영양소", "산소", "노폐물"], ["포도당", "아미노산", "지방산", "모노글리세리드", "모세혈관", "암죽관"], ["융털", "표면적", "흡수"], ["폐포|허파꽈리", "모세혈관", "산소", "이산화"], ["우심실", "폐동맥", "폐정맥", "좌심방", "좌심실", "대동맥", "대정맥", "우심방"], ["이산화", "날숨", "암모니아", "간", "요소", "콩팥", "오줌"], ["여과", "사구체", "보먼주머니", "재흡수", "세뇨관", "분비"], ["쓸개즙", "지방", "암모니아", "요소"]], C=[{"hz": "地铁", "mean": "지하철", "py": [["dì", 4], ["tiě", 3]], "kr": "띠 티에", "emo": "🚇"}, {"hz": "火车", "mean": "기차", "py": [["huǒ", 3], ["chē", 1]], "kr": "훠 처", "emo": "🚆"}, {"hz": "飞机", "mean": "비행기", "py": [["fēi", 1], ["jī", 1]], "kr": "페이 지", "emo": "✈️"}, {"hz": "自行车", "mean": "자전거", "py": [["zì", 4], ["xíng", 2], ["chē", 1]], "kr": "쯔 싱 처", "emo": "🚲"}, {"hz": "公交车", "mean": "버스", "py": [["gōng", 1], ["jiāo", 1], ["chē", 1]], "kr": "꽁 쟈오 처", "emo": "🚌"}, {"hz": "筷子", "mean": "젓가락", "py": [["kuài", 4], ["zi", 0]], "kr": "콰이 쯔", "emo": "🥢"}, {"hz": "面包", "mean": "빵", "py": [["miàn", 4], ["bāo", 1]], "kr": "미엔 빠오", "emo": "🍞"}, {"hz": "有名", "mean": "유명하다", "py": [["yǒu", 3], ["míng", 2]], "kr": "요우 밍", "emo": "⭐"}, {"hz": "咖啡", "mean": "커피", "py": [["kā", 1], ["fēi", 1]], "kr": "카 페이", "emo": "☕"}, {"hz": "好吃", "mean": "맛있다", "py": [["hǎo", 3], ["chī", 1]], "kr": "하오 츠", "emo": "😋"}, {"hz": "没有", "mean": "없다", "py": [["méi", 2], ["yǒu", 3]], "kr": "메이 요우", "emo": "🙅"}, {"hz": "水", "mean": "물", "py": [["shuǐ", 3]], "kr": "쉐이", "emo": "💧"}], B=[{"hz": "太好吃了！", "mean": "너무 맛있다!", "py": [["tài", 4], ["hǎo", 3], ["chī", 1], ["le", 0]], "kr": "타이 하오 츠 러", "emo": "🤤"}];
+window.C=C;window.B=B;
+const nz=s=>s.replace(/\s+/g,'').replace(/[·ㆍ.,()\-→]/g,'');
+window.gradeX=function(pre,i){const v=nz(document.getElementById(pre+i).value);const box=document.getElementById(pre+'r'+i);const kw=SCIKW[i];
+ if(!v){box.innerHTML='<span class="miss">먼저 답을 써 주세요</span>';return}
+ let hit=0;const out=kw.map(k=>{const al=k.split('|');const ok=al.some(a=>v.includes(nz(a)));if(ok)hit++;return '<span class="'+(ok?'hit':'miss')+'">'+(ok?'✔ ':'✘ ')+al[0]+'</span>'}).join('');
+ box.innerHTML='<div style="font-weight:800;margin-bottom:4px">'+(hit==kw.length?'🏆 핵심어 모두 포함!':'핵심어 '+hit+' / '+kw.length)+'</div>'+out};
+/* 하위 메뉴 */
+document.querySelectorAll('.xnav').forEach(nav=>{const g=nav.dataset.g;
+ const show=pn=>{nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===pn));
+  document.querySelectorAll('.xpane[data-g="'+g+'"]').forEach(x=>x.classList.toggle('show',x.id===g+'-'+pn));
+  if(g==='chn'&&window.zhStop){zhStop();if(pn==='tq')tqNext();if(pn==='write')pwStart()}};
+ nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{show(b.dataset.p);window.scrollTo(0,0)});show(nav.querySelector('button').dataset.p)});
+
+/* 중국어 음성 */
+let zr=0.75,zv=null;
+function pickZh(){if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices();
+ zv=v.find(x=>/zh[-_]CN/i.test(x.lang)&&/Ting|Li-mu|Google|Female|Xiaoxiao/i.test(x.name))||v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
+if(window.speechSynthesis){pickZh();speechSynthesis.addEventListener('voiceschanged',pickZh)}
+window.zhSay=function(t,r,cb){if(!window.speechSynthesis){alert('이 화면에서는 소리가 지원되지 않아요. 다른 브라우저로 열어 주세요.');return}
+ if(!cb)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=r||zr;if(zv)u.voice=zv;if(cb)u.onend=cb;speechSynthesis.speak(u)};
+window.koSay=function(t,cb){const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(cb)u.onend=cb;speechSynthesis.speak(u)};
+window.zhStop=function(){zl=false;if(window.speechSynthesis)speechSynthesis.cancel();const b=document.getElementById('zlgo');if(b)b.textContent='▶ 반복 듣기 시작'};
+window.zhRep=function(t){speechSynthesis.cancel();let n=0;const go=()=>{if(n++<3)zhSay(t,null,()=>setTimeout(go,600))};go()};
+window.zhSeq=function(a){speechSynthesis.cancel();let i=0;const go=()=>{if(i<a.length)zhSay(a[i++],0.6,()=>setTimeout(go,450))};go()};
+document.querySelectorAll('#zhspeed button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#zhspeed button').forEach(x=>x.classList.remove('on'));b.classList.add('on');zr=+b.dataset.r});
+
+const COL={1:'#e53935',2:'#fb8c00',3:'#2e9d4a',4:'#1e63c6',0:'#9e9e9e'};
+const pyH=s=>s.map(x=>'<span class="py t'+x[1]+'">'+x[0]+'</span>').join(' ');
+const hzH=w=>[...w.hz.replace(/[！!]/g,'')].map((c,i)=>'<span class="hz t'+w.py[i][1]+'">'+c+'</span>').join('');
+function curve(t,w){w=w||34;const c=COL[t];const P={1:'M3 6 L31 6',2:'M3 26 L31 5',3:'M3 12 Q 13 34 31 6',4:'M3 5 L31 27'};
+ return t?'<svg width="'+w+'" height="32" viewBox="0 0 34 32"><path d="'+P[t]+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/></svg>':'<svg width="'+w+'" height="32" viewBox="0 0 34 32"><circle cx="17" cy="18" r="5" fill="'+c+'"/></svg>'}
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* 반복듣기 */
+let zl=false,zi=0;
+window.zhListen=function(){if(zl){zhStop();return}zl=true;zi=0;document.getElementById('zlgo').textContent='⏸ 멈추기';step()};
+function step(){if(!zl)return;const w=C[zi],hide=document.getElementById('zlHide').checked;
+ document.getElementById('zle').textContent=w.emo;document.getElementById('zlm').textContent=(zi+1)+'. '+w.mean;
+ document.getElementById('zlh').innerHTML=hzH(w);
+ const reveal=()=>{document.getElementById('zlp').innerHTML=pyH(w.py);document.getElementById('zlk').textContent='['+w.kr+']'};
+ if(hide){document.getElementById('zlp').innerHTML='❓';document.getElementById('zlk').textContent=''}else reveal();
+ speechSynthesis.cancel();
+ koSay(w.mean,()=>setTimeout(()=>{if(!zl)return;const go=()=>{reveal();zhSay(w.hz,null,()=>setTimeout(()=>zhSay(w.hz,null,()=>setTimeout(()=>{zi=(zi+1)%C.length;step()},1400)),800))};
+  hide?setTimeout(()=>zl&&go(),3000):go()},400))}
+
+/* 성조 맞히기 */
+window.TQ={cur:null,n:0,ok:0,order:[]};
+const pat=w=>w.py.map(x=>x[1]).join('-');
+window.tqNext=function(){if(!TQ.order.length){TQ.order=sh(C.map((_,i)=>i))}const w=C[TQ.order.pop()];TQ.cur=w;TQ.n++;
+ document.getElementById('tqs').textContent=TQ.n+'번째 · 맞힘 '+TQ.ok;document.getElementById('tqe').textContent=w.emo;document.getElementById('tqm').textContent=w.mean;
+ document.getElementById('tqh').innerHTML=hzH(w);
+ document.getElementById('tqp').textContent=w.py.map(x=>x[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'')).join(' ');
+ document.getElementById('tqfb').textContent='';
+ const right=pat(w);const L=w.py.length;const opts=new Set([right]);let guard=0;
+ while(opts.size<4&&guard++<200){const a=w.py.map(x=>x[1]===0?0:1+Math.floor(Math.random()*4));opts.add(a.join('-'))}
+ const box=document.getElementById('tqo');
+ box.innerHTML=sh([...opts]).map(p=>'<button data-p="'+p+'">'+p.split('-').map(t=>curve(+t,30)).join('')+'<br><b>'+p.split('-').map(t=>t==='0'?'경':t).join(' · ')+'</b></button>').join('');
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(box.dataset.done==='1')return;box.dataset.done='1';const fb=document.getElementById('tqfb');
+  if(b.dataset.p===right){b.classList.add('right');TQ.ok++;fb.className='fb ok';fb.innerHTML='⭕ 정답! '+pyH(w.py)}
+  else{b.classList.add('wrong');box.querySelector('[data-p="'+right+'"]').classList.add('right');fb.className='fb no';fb.innerHTML='❌ 정답: '+pyH(w.py)}
+  document.getElementById('tqs').textContent=TQ.n+'번째 · 맞힘 '+TQ.ok;zhSay(w.hz)});
+ box.dataset.done='0';setTimeout(()=>zhSay(w.hz),300)};
+
+/* 병음 쓰기 */
+const MK={'ā':'a1','á':'a2','ǎ':'a3','à':'a4','ē':'e1','é':'e2','ě':'e3','è':'e4','ī':'i1','í':'i2','ǐ':'i3','ì':'i4','ō':'o1','ó':'o2','ǒ':'o3','ò':'o4','ū':'u1','ú':'u2','ǔ':'u3','ù':'u4','ǖ':'v1','ǘ':'v2','ǚ':'v3','ǜ':'v4'};
+const TM={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù',v:'ǖǘǚǜ'};
+function parse(s){s=s.toLowerCase().normalize('NFC').replace(/ü/g,'v').replace(/u:/g,'v');let b='',t='';for(const ch of s){if(MK[ch]){b+=MK[ch][0];t+=MK[ch][1]}else if(/[1-4]/.test(ch))t+=ch;else if(/[a-z]/.test(ch))b+=ch}return b+'|'+t}
+function num2mark(s){return s.toLowerCase().replace(/([a-zü:v]+)([0-5])/g,(m,sy,t)=>{sy=sy.replace(/u:|ü/g,'v');t=+t;if(!t||t==5)return sy.replace(/v/g,'ü');
+ let idx=-1;if(sy.includes('a'))idx=sy.indexOf('a');else if(sy.includes('e'))idx=sy.indexOf('e');else if(sy.includes('ou'))idx=sy.indexOf('o');
+ else{for(let k=sy.length-1;k>=0;k--)if('iouv'.includes(sy[k])){idx=k;break}}
+ if(idx<0)return sy;return (sy.slice(0,idx)+TM[sy[idx]][t-1]+sy.slice(idx+1)).replace(/v/g,'ü')})}
+let pm={};try{pm=JSON.parse(localStorage.getItem('zhmem')||'{}')}catch(e){}
+function cprog(){const n=Object.values(pm).filter(Boolean).length;document.getElementById('cpbar').style.width=(n/C.length*100)+'%';document.getElementById('cptxt').textContent='병음 쓰기 맞힘 '+n+' / '+C.length+(n==C.length?' 🎉':'')}
+window.PW={cur:null,i:0,order:[],score:0};
+window.pwStart=function(){PW.order=sh(C.map((_,i)=>i));PW.i=0;PW.score=0;pwShow()};
+window.pwShow=function(){if(PW.i>=PW.order.length){document.getElementById('pws').textContent='';document.getElementById('pwe').textContent=PW.score==C.length?'🏆':'💪';
+  document.getElementById('pwm').textContent=PW.score+' / '+C.length+' 점';document.getElementById('pwh').innerHTML='';document.getElementById('pwi').style.display='none';document.getElementById('pwv').innerHTML='';document.getElementById('tkb').style.display='none';
+  document.getElementById('pwfb').textContent='';document.getElementById('pwbtn').innerHTML='<button class="btn b1" onclick="pwRestart()">다시 하기</button>';return}
+ const w=C[PW.order[PW.i]];PW.cur=w;document.getElementById('pws').textContent=(PW.i+1)+' / '+C.length+' · 점수 '+PW.score;
+ document.getElementById('pwe').textContent=w.emo;document.getElementById('pwm').textContent=w.mean;document.getElementById('pwh').innerHTML=[...w.hz].map(c=>'<span class="hz">'+c+'</span>').join('');
+ const i=document.getElementById('pwi');i.style.display='';i.value='';document.getElementById('tkb').style.display='';document.getElementById('pwv').innerHTML='';document.getElementById('pwfb').textContent='';
+ document.getElementById('pwbtn').innerHTML='<button class="btn b2" onclick="zhSay(PW.cur.hz)">🔊 힌트 듣기</button><button class="btn b1" onclick="pwCheck()">채점</button>'}
+window.pwRestart=function(){pwStart()};
+window.pwPreview=function(){const v=document.getElementById('pwi').value;document.getElementById('pwv').textContent=/\d/.test(v)?num2mark(v):''};
+window.pwCheck=function(){const w=PW.cur,v=document.getElementById('pwi').value.trim();if(!v)return;const ans=w.py.map(x=>x[0]).join('');const fb=document.getElementById('pwfb');
+ const me=parse(num2mark(v)),ok=parse(ans);const meB=me.split('|')[0],okB=ok.split('|')[0];
+ if(me===ok){fb.className='fb ok';fb.innerHTML='⭕ 정답! '+pyH(w.py);PW.score++;pm[w.hz]=true}
+ else if(meB===okB){fb.className='fb no';fb.innerHTML='🔺 철자는 맞았어요! 성조를 확인해요 → '+pyH(w.py)+'<div class="tcrow" style="justify-content:center;margin-top:6px">'+w.py.map(x=>curve(x[1])).join('')+'</div>';pm[w.hz]=false}
+ else{fb.className='fb no';fb.innerHTML='❌ 정답: '+pyH(w.py)+' ['+w.kr+']';pm[w.hz]=false}
+ try{localStorage.setItem('zhmem',JSON.stringify(pm))}catch(e){};cprog();zhSay(w.hz);
+ document.getElementById('pwbtn').innerHTML='<button class="btn b1" onclick="PW.i++;pwShow()">다음 ▶</button>'};
+/* 성조 키보드 */
+(function(){const k=document.getElementById('tkb');if(!k)return;const ks='āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ'.split('');ks.push('ü','⌫');
+ k.innerHTML=ks.map(c=>'<button type="button">'+c+'</button>').join('');k.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=document.getElementById('pwi');
+  if(b.textContent==='⌫')i.value=i.value.slice(0,-1);else i.value+=b.textContent;pwPreview();i.focus()})})();
+cprog();
+})();
+
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
